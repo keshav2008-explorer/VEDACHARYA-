@@ -2,208 +2,383 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VEDACHARYA | Vedic Pandit Services</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<title>VEDACHARYA | Authentic Vedic Pandits</title>
 
-    body {
-      font-family: Georgia, serif;
-      background: #fffaf2;
-      color: #292015;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    header {
-      background: #40200f;
-      color: #fff;
-      padding: 20px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    .logo {
-      font-size: 25px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      color: #e9bd70;
-    }
+body {
+  font-family: Georgia, serif;
+  background: #fffaf1;
+  color: #382316;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 15px;
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-    }
+header {
+  background: #351b10;
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
 
-    .hero {
-      text-align: center;
-      padding: 85px 20px;
-      background: linear-gradient(135deg, #fff1d8, #f4dfbb);
-    }
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #e7bd72;
+}
 
-    .hero small {
-      color: #a45c20;
-      letter-spacing: 3px;
-      font-weight: bold;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 22px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
 
-    .hero h1 {
-      font-size: 45px;
-      margin: 20px 0;
-      color: #542b12;
-    }
+.hero {
+  min-height: 570px;
+  padding: 110px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #f9e7c7, #fff4df);
+}
 
-    .hero p {
-      max-width: 600px;
-      margin: auto;
-      font-family: Arial, sans-serif;
-      line-height: 1.7;
-      color: #66513d;
-    }
+.eyebrow {
+  color: #a15e2c;
+  letter-spacing: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
 
-    .btn {
-      display: inline-block;
-      margin-top: 28px;
-      background: #a85d22;
-      color: white;
-      padding: 14px 27px;
-      text-decoration: none;
-      border-radius: 5px;
-      font-family: Arial, sans-serif;
-    }
+.hero h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  margin: 25px auto;
+  color: #482514;
+}
 
-    .section {
-      padding: 60px 7%;
-      text-align: center;
-    }
+.hero p {
+  max-width: 680px;
+  margin: auto;
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+  color: #70563e;
+}
 
-    .section h2 {
-      color: #542b12;
-      font-size: 30px;
-      margin-bottom: 15px;
-    }
+.btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 28px;
+  background: #a45c27;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+}
 
-    .section p {
-      font-family: Arial, sans-serif;
-      color: #6c5a48;
-      line-height: 1.7;
-    }
+.btn:hover {
+  background: #753d19;
+}
 
-    .services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 20px;
-      margin-top: 35px;
-    }
+section {
+  padding: 75px 7%;
+  text-align: center;
+}
 
-    .service {
-      background: white;
-      padding: 30px 15px;
-      border: 1px solid #ead9bd;
-      border-radius: 10px;
-    }
+.section-title {
+  font-size: 34px;
+  color: #512b17;
+  margin-bottom: 15px;
+}
 
-    .service h3 {
-      color: #8d4b1b;
-      margin: 12px 0;
-    }
+.section-subtitle {
+  color: #79634d;
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+  max-width: 700px;
+  margin: auto;
+}
 
-    footer {
-      background: #40200f;
-      color: #fff;
-      text-align: center;
-      padding: 30px 15px;
-      line-height: 1.8;
-    }
+.about {
+  background: white;
+}
 
-    @media(max-width: 600px) {
-      header {
-        flex-direction: column;
-        gap: 15px;
-      }
+.features, .services, .steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin-top: 40px;
+}
 
-      .hero h1 {
-        font-size: 34px;
-      }
-    }
-  </style>
+.card {
+  background: #fffaf1;
+  padding: 30px 22px;
+  border: 1px solid #ead8ba;
+  border-radius: 9px;
+}
+
+.card .symbol {
+  font-size: 35px;
+}
+
+.card h3 {
+  margin: 17px 0 12px;
+  color: #884b22;
+}
+
+.card p {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #78624e;
+}
+
+.services {
+  text-align: center;
+}
+
+.services .card {
+  background: white;
+}
+
+.booking {
+  background: #432416;
+  color: white;
+}
+
+.booking h2 {
+  color: #f0c77e;
+}
+
+.booking p {
+  color: #ead9c6;
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: auto;
+}
+
+footer {
+  background: #26130c;
+  color: #d9c4a5;
+  text-align: center;
+  padding: 35px 15px;
+  font-family: Arial, sans-serif;
+  line-height: 2;
+}
+
+footer h2 {
+  color: #e7bd72;
+  font-family: Georgia, serif;
+  letter-spacing: 3px;
+}
+
+@media(max-width: 650px) {
+  header {
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  nav a {
+    margin: 0 8px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 85px 20px;
+  }
+
+  section {
+    padding: 60px 20px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">VEDACHARYA</div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-    </nav>
-  </header>
+<header>
+  <div class="logo">VEDACHARYA</div>
 
-  <section class="hero" id="home">
-    <small>AUTHENTIC VEDIC TRADITION</small>
-    <h1>Welcome to VEDACHARYA</h1>
-    <p>
-      Connect with traditionally trained Vedic Pandits
-      for authentic pujas, rituals and religious ceremonies.
-      Preserving our sacred traditions with trust.
-    </p>
-    <a href="#services" class="btn">Explore Our Services</a>
-  </section>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#booking">Booking</a>
+  </nav>
+</header>
 
-  <section class="section" id="about">
-    <h2>Our Vision</h2>
-    <p>
-      VEDACHARYA aims to connect households with qualified
-      Vedic Pandits educated in traditional Ved Pathshalas
-      and Gurukuls, making authentic Vedic services accessible.
-    </p>
-  </section>
+<main>
 
-  <section class="section" id="services">
-    <h2>Our Vedic Services</h2>
-    <p>Traditional rituals performed with Vedic knowledge.</p>
+<section class="hero" id="home">
+  <div class="eyebrow">॥ AUTHENTIC VEDIC TRADITION ॥</div>
 
-    <div class="services">
-      <div class="service">
-        <div>🪔</div>
-        <h3>Satyanarayan Puja</h3>
-        <p>Traditional puja services.</p>
-      </div>
+  <h1>Connecting Tradition<br>with Trust</h1>
 
-      <div class="service">
-        <div>🏡</div>
-        <h3>Griha Pravesh</h3>
-        <p>Vedic housewarming ceremonies.</p>
-      </div>
+  <p>
+    Discover traditionally educated Vedic Pandits
+    for authentic religious ceremonies, sacred rituals
+    and Vedic Anushthans.
+  </p>
 
-      <div class="service">
-        <div>🔥</div>
-        <h3>Havan</h3>
-        <p>Traditional Vedic rituals.</p>
-      </div>
+  <a href="#services" class="btn">Explore Vedic Services</a>
+</section>
 
-      <div class="service">
-        <div>🙏</div>
-        <h3>Ganesh Puja</h3>
-        <p>Traditional Ganesh worship.</p>
-      </div>
+<section class="about" id="about">
+  <h2 class="section-title">The VEDACHARYA Vision</h2>
+
+  <p class="section-subtitle">
+    Our vision is to connect households with knowledgeable
+    Vedic Pandits who have pursued traditional learning
+    through Ved Pathshalas and Gurukuls.
+    We aim to preserve Vedic knowledge and traditions
+    through a trusted digital platform.
+  </p>
+
+  <div class="features">
+
+    <div class="card">
+      <div class="symbol">📖</div>
+      <h3>Vedic Education</h3>
+      <p>
+        Highlighting traditional Vedic learning
+        and educational backgrounds.
+      </p>
     </div>
-  </section>
 
-  <footer>
-    <h2>VEDACHARYA</h2>
-    <p>॥ वेदोऽखिलो धर्ममूलम् ॥</p>
-    <p>Connecting Tradition with Trust.</p>
-  </footer>
+    <div class="card">
+      <div class="symbol">🙏</div>
+      <h3>Traditional Knowledge</h3>
+      <p>
+        Promoting authentic Vedic rituals
+        and religious practices.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🤝</div>
+      <h3>Trusted Connections</h3>
+      <p>
+        Helping families connect with
+        suitable Vedic Pandits.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="services">
+  <h2 class="section-title">Our Vedic Services</h2>
+
+  <p class="section-subtitle">
+    Explore traditional ceremonies and religious rituals.
+  </p>
+
+  <div class="services">
+
+    <div class="card">
+      <div class="symbol">🪔</div>
+      <h3>Satyanarayan Puja</h3>
+      <p>Traditional Satyanarayan worship and ceremony.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🏡</div>
+      <h3>Griha Pravesh</h3>
+      <p>Traditional housewarming rituals.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🔥</div>
+      <h3>Vedic Havan</h3>
+      <p>Traditional Vedic fire ceremonies.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🐘</div>
+      <h3>Ganesh Puja</h3>
+      <p>Traditional Ganesh worship ceremonies.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🌺</div>
+      <h3>Lakshmi Puja</h3>
+      <p>Traditional Lakshmi worship.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">📿</div>
+      <h3>Vedic Anushthan</h3>
+      <p>Traditional Vedic religious observances.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="about">
+  <h2 class="section-title">How It Works</h2>
+
+  <p class="section-subtitle">
+    A simple way to discover and connect with Vedic Pandits.
+  </p>
+
+  <div class="steps">
+
+    <div class="card">
+      <div class="symbol">01</div>
+      <h3>Explore</h3>
+      <p>Discover available Vedic services.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">02</div>
+      <h3>Choose</h3>
+      <p>Explore Pandit profiles and their qualifications.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">03</div>
+      <h3>Connect</h3>
+      <p>Get in touch to discuss your ceremony.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <h2 class="section-title">Begin Your Vedic Journey</h2>
+
+  <p>
+    Discover the knowledge and traditions of the Vedas.
+    VEDACHARYA aims to bring authentic Vedic services
+    closer to every household.
+  </p>
+
+  <a href="#services" class="btn">Discover Our Services</a>
+</section>
+
+</main>
+
+<footer>
+  <h2>VEDACHARYA</h2>
+  <p>॥ वेदोऽखिलो धर्ममूलम् ॥</p>
+  <p>Connecting Tradition with Trust.</p>
+  <p>© 2026 VEDACHARYA. All Rights Reserved.</p>
+</footer>
 
 </body>
 </html>
