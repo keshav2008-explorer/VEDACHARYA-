@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Reviews & Ratings</title>
+<style>
+:root{--maroon:#641b2b;--saffron:#d88a24;--cream:#fff8e9;--ink:#39251e;--muted:#806d60;--line:#eadbc5}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:linear-gradient(120deg,#571526,#812d35);color:#fff4df;padding:25px 6%;border-bottom:5px solid var(--saffron)}
+.brand{font-size:27px;letter-spacing:2px;font-weight:bold}.tag{font:13px Arial,sans-serif;color:#f3d9b2;margin-top:5px}
+main{max-width:1000px;margin:28px auto;padding:0 18px}h1,h2{color:var(--maroon)}h1{font-size:28px;margin-bottom:7px}.sub{font:14px Arial,sans-serif;color:var(--muted)}
+.notice{background:#fff0d6;border:1px solid #e9c78f;border-radius:10px;padding:12px 15px;margin:20px 0;font:13px/1.5 Arial,sans-serif;color:#68451d}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel{background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:0 4px 14px #5b2b1510}
+h2{font-size:20px;margin:0 0 15px}.review{border-top:1px solid var(--line);padding:15px 0}.review:first-of-type{border-top:0;padding-top:0}
+.name{font-weight:bold;color:var(--maroon)}.stars{color:#c17a13;letter-spacing:2px;margin:5px 0}.meta{font:12px Arial,sans-serif;color:var(--muted)}.review p{font:14px/1.55 Arial,sans-serif;margin:8px 0 0}
+label{display:block;font:13px Arial,sans-serif;color:var(--muted);margin:12px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid #ddcbb1;border-radius:7px;background:#fff;font:14px Arial,sans-serif;color:var(--ink)}textarea{min-height:95px;resize:vertical}
+button{margin-top:14px;background:var(--maroon);color:#fff;border:0;border-radius:7px;padding:11px 17px;font:14px Arial,sans-serif;cursor:pointer}
+.fav{display:inline-block;margin-top:10px;background:#f5e5c9;color:#642b26;padding:7px 10px;border-radius:18px;font:12px Arial,sans-serif}
+#preview{display:none;margin-top:14px;padding:12px;background:#f8edda;border-radius:8px;font:13px/1.5 Arial,sans-serif}
+footer{text-align:center;color:var(--muted);font:12px Arial,sans-serif;padding:30px 10px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="brand">VEDACHARYA</div><div class="tag">REVIEWS • RATINGS • TRUST</div></header>
+<main>
+<h1>Reviews & Ratings</h1><div class="sub">Read sample experiences and preview how feedback will appear on VEDACHARYA.</div>
+<div class="notice"><b>Demo notice:</b> The reviews below are fictional examples. Submitting feedback only creates a preview on this device; it is not saved or sent. Real reviews will need a secure backend and booking verification.</div>
+<div class="layout">
+<section class="panel"><h2>Sample Reviews</h2>
+<div class="review"><div class="name">Sample Yajman 1</div><div class="stars">★★★★★</div><div class="meta">Griha Pravesh Pooja · Pune · Sample review</div><p>Clear communication and a well-organised pooja experience.</p><span class="fav">♡ Favourite preview</span></div>
+<div class="review"><div class="name">Sample Yajman 2</div><div class="stars">★★★★☆</div><div class="meta">Satyanarayan Pooja · Mumbai · Sample review</div><p>The arrangements were explained clearly before the ceremony.</p><span class="fav">♡ Favourite preview</span></div>
+<div class="review"><div class="name">Sample Yajman 3</div><div class="stars">★★★★★</div><div class="meta">Ganesh Pooja · Nashik · Sample review</div><p>A positive experience with helpful guidance about the rituals.</p><span class="fav">♡ Favourite preview</span></div>
+</section>
+<section class="panel"><h2>Write a Review</h2>
+<form id="reviewForm">
+<label for="person">Pandit / Service name</label><input id="person" placeholder="Enter name (demo)" required>
+<label for="pooja">Pooja performed</label><input id="pooja" placeholder="e.g. Satyanarayan Pooja" required>
+<label for="rating">Your rating</label><select id="rating"><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Needs improvement</option><option value="1">★☆☆☆☆ — Poor</option></select>
+<label for="message">Your feedback</label><textarea id="message" placeholder="Write your experience..." required></textarea>
+<button type="submit">Preview Review</button>
+</form><div id="preview"></div>
+</section>
+</div>
+</main>
+<footer>© 2026 VEDACHARYA • Reviews & ratings preview</footer>
+<script>
+document.getElementById('reviewForm').addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('person').value.trim();
+const pooja=document.getElementById('pooja').value.trim();
+const rating=Number(document.getElementById('rating').value);
+const message=document.getElementById('message').value.trim();
+const box=document.getElementById('preview');
+box.style.display='block';
+box.textContent='Preview only — '+name+' | '+pooja+' | '+'★'.repeat(rating)+'☆'.repeat(5-rating)+' | '+message+' (Not saved or submitted.)';
+});
+</script>
+</body></html>
