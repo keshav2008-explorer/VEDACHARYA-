@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Poojas | VEDACHARYA</title>
+<style>
+:root{--maroon:#641b27;--saffron:#d58a25;--cream:#fff8eb;--ink:#35251f;--muted:#78685e;--line:#eadbc5}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink)}
+header{background:var(--maroon);color:#fff;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:bold;letter-spacing:1px;color:#ffe2a9}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:15px}nav a:hover{color:#ffd18a}
+.hero{padding:48px 6% 38px;text-align:center;background:linear-gradient(135deg,#fff4dc,#f5dfbd)}.eyebrow{color:var(--maroon);font-size:13px;letter-spacing:2px;font-weight:bold}.hero h1{font-size:clamp(32px,5vw,48px);margin:10px 0;color:var(--maroon)}.hero p{max-width:680px;margin:0 auto;color:#655044;line-height:1.65}
+main{max-width:1120px;margin:30px auto;padding:0 20px}.notice{background:#fff1d5;border:1px solid #e8c98d;border-radius:12px;padding:12px 16px;color:#67451c;font:14px Arial,sans-serif;margin-bottom:22px}
+.filters{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end;box-shadow:0 5px 18px #4a2b1010}
+label{display:block;font:600 13px Arial,sans-serif;color:#5a453a;margin-bottom:7px}input,select{width:100%;padding:12px;border:1px solid #d9c8b3;border-radius:9px;background:#fffdf9;font:15px Arial,sans-serif;color:var(--ink)}
+button{border:0;border-radius:9px;background:var(--maroon);color:white;padding:13px 20px;font-weight:bold;cursor:pointer}button:hover{background:#842b38}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 16px;gap:12px;flex-wrap:wrap}.section-head h2{margin:0;color:var(--maroon);font-size:26px}.count{font:13px Arial,sans-serif;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 5px 16px #4a2b100b}.symbol{height:112px;background:linear-gradient(135deg,#f6dfb7,#fcefd9);display:grid;place-items:center;font-size:48px}.content{padding:17px}.content h3{color:var(--maroon);margin:0 0 8px;font-size:20px}.content p{font:14px/1.5 Arial,sans-serif;color:var(--muted);margin:0 0 13px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tag{font:12px Arial,sans-serif;background:#fff2dc;color:#79501e;border-radius:20px;padding:6px 9px}.card button{width:100%}
+.empty{display:none;text-align:center;padding:35px;background:white;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+footer{text-align:center;padding:30px 15px;color:#806e61;font:13px Arial,sans-serif}
+@media(max-width:800px){.filters{grid-template-columns:1fr 1fr}.filters .wide{grid-column:span 2}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.filters,.cards{grid-template-columns:1fr}.filters .wide{grid-column:auto}.hero{padding:35px 6%}}
+</style>
+</head>
+<body>
+<header><div class="brand">🪔 VEDACHARYA</div><nav><a href="index.html">Home</a><a href="pandit-registration.html">Pandit Registration</a><a href="yajman-registration.html">Yajman Registration</a></nav></header>
+<section class="hero"><div class="eyebrow">YOUR TRADITIONS, OUR GUIDANCE</div><h1>Explore Poojas & Rituals</h1><p>Discover traditional poojas and ceremonies, learn when they are performed, and find the right guidance for your family’s occasion.</p></section>
+<main>
+<div class="notice"><strong>Frontend demo:</strong> Search and filters work on this page. Booking and live Pandit availability will be connected after the backend is ready.</div>
+<section class="filters" aria-label="Pooja search filters">
+<div class="wide"><label for="search">Search pooja</label><input id="search" type="search" placeholder="Example: Griha Pravesh, Satyanarayan..."></div>
+<div><label for="category">Category</label><select id="category"><option value="all">All categories</option><option value="home">Home & family</option><option value="festival">Festival</option><option value="wellbeing">Well-being</option><option value="life">Life ceremonies</option></select></div>
+<div><label for="region">Tradition / region</label><select id="region"><option value="all">All regions</option><option value="north">North Indian</option><option value="south">South Indian</option><option value="pan">Pan-Indian</option></select></div>
+<button id="reset" type="button">Reset</button>
+</section>
+<div class="section-head"><h2>Popular Poojas</h2><span class="count" id="count">6 poojas</span></div>
+<section class="cards" id="cards">
+<article class="card" data-name="satyanarayan katha pooja" data-category="home" data-region="pan"><div class="symbol">🪷</div><div class="content"><h3>Satyanarayan Katha</h3><p>A devotional ceremony commonly performed for gratitude, auspicious beginnings and family well-being.</p><div class="tags"><span class="tag">Home & family</span><span class="tag">Pan-Indian</span></div><button type="button" class="details" data-title="Satyanarayan Katha">View details</button></div></article>
+<article class="card" data-name="griha pravesh housewarming pooja" data-category="home" data-region="pan"><div class="symbol">🏡</div><div class="content"><h3>Griha Pravesh</h3><p>A traditional house-entry ceremony performed when moving into a new home.</p><div class="tags"><span class="tag">Home & family</span><span class="tag">Pan-Indian</span></div><button type="button" class="details" data-title="Griha Pravesh">View details</button></div></article>
+<article class="card" data-name="rudrabhishek shiva pooja" data-category="wellbeing" data-region="north"><div class="symbol">🔱</div><div class="content"><h3>Rudrabhishek</h3><p>A worship ritual dedicated to Lord Shiva, with practices that may vary by tradition.</p><div class="tags"><span class="tag">Well-being</span><span class="tag">North Indian</span></div><button type="button" class="details" data-title="Rudrabhishek">View details</button></div></article>
+<article class="card" data-name="lakshmi pooja diwali festival" data-category="festival" data-region="pan"><div class="symbol">🪔</div><div class="content"><h3>Lakshmi Pooja</h3><p>A worship ceremony dedicated to Goddess Lakshmi, especially associated with Diwali.</p><div class="tags"><span class="tag">Festival</span><span class="tag">Pan-Indian</span></div><button type="button" class="details" data-title="Lakshmi Pooja">View details</button></div></article>
+<article class="card" data-name="namkaran naming ceremony" data-category="life" data-region="south"><div class="symbol">🌼</div><div class="content"><h3>Namkaran Sanskar</h3><p>A traditional naming ceremony for a child, observed according to family customs.</p><div class="tags"><span class="tag">Life ceremonies</span><span class="tag">South Indian</span></div><button type="button" class="details" data-title="Namkaran Sanskar">View details</button></div></article>
+<article class="card" data-name="vivah marriage wedding pooja" data-category="life" data-region="pan"><div class="symbol">💐</div><div class="content"><h3>Vivah Sanskar</h3><p>Traditional Hindu wedding rites guided by the customs and practices of the families.</p><div class="tags"><span class="tag">Life ceremonies</span><span class="tag">Pan-Indian</span></div><button type="button" class="details" data-title="Vivah Sanskar">View details</button></div></article>
+</section>
+<div class="empty" id="empty">No matching pooja found. Try another search or reset the filters.</div>
+</main>
+<footer>© 2026 VEDACHARYA · Preserving traditions with thoughtful guidance</footer>
+<script>
+const search=document.getElementById('search'), category=document.getElementById('category'), region=document.getElementById('region');
+const cards=[...document.querySelectorAll('.card')], count=document.getElementById('count'), empty=document.getElementById('empty');
+function filter(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=card.dataset.name.includes(q)&& (category.value==='all'||card.dataset.category===category.value)&&(region.value==='all'||card.dataset.region===region.value);card.style.display=match?'':'none';if(match)shown++});count.textContent=shown+' pooja'+(shown===1?'':'s');empty.style.display=shown?'none':'block'}
+[search,category,region].forEach(el=>el.addEventListener('input',filter));
+document.getElementById('reset').addEventListener('click',()=>{search.value='';category.value='all';region.value='all';filter()});
+document.querySelectorAll('.details').forEach(btn=>btn.addEventListener('click',()=>alert(btn.dataset.title+'\\n\\nThis is an introductory demo. Pandit matching and booking will be available after backend integration.')));
+</script>
+</body>
+</html>
