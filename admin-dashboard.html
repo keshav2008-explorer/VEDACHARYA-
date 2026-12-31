@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Admin Dashboard</title>
+<style>
+:root{--maroon:#641b2b;--saffron:#d88a24;--cream:#fff8e9;--ink:#39251e;--muted:#806d60;--line:#eadbc5}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:linear-gradient(120deg,#571526,#812d35);color:#fff4df;padding:25px 6%;border-bottom:5px solid var(--saffron)}
+.brand{font-size:27px;letter-spacing:2px;font-weight:bold}.tag{font:13px Arial,sans-serif;color:#f3d9b2;margin-top:5px}
+main{max-width:1100px;margin:28px auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{color:var(--maroon);font-size:28px;margin:0 0 8px}.sub{color:var(--muted);font:14px Arial,sans-serif}
+.demo{background:#fff0d6;border:1px solid #e9c78f;border-radius:10px;padding:12px 15px;margin:20px 0;font:13px/1.5 Arial,sans-serif;color:#68451d}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.card{background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 4px 14px #5b2b1510}
+.card small{font:12px Arial,sans-serif;color:var(--muted)}.num{font-size:30px;color:var(--maroon);font-weight:bold;margin:8px 0 2px}.desc{font:12px Arial,sans-serif;color:var(--muted)}
+section{margin-top:25px}h2{font-size:20px;color:var(--maroon);border-bottom:1px solid var(--line);padding-bottom:9px}
+.tablewrap{overflow-x:auto;background:#fffdf8;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:600px;font:13px Arial,sans-serif}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid #eee2d0}th{background:#f7ead5;color:var(--maroon)}tr:last-child td{border-bottom:0}
+.status{display:inline-block;border-radius:20px;padding:5px 9px;background:#f7e8c9;color:#765018;font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:7px;padding:8px 11px;background:var(--maroon);color:white;font:12px Arial,sans-serif}.btn.alt{background:#e9d5b8;color:#542a24}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.quick .card{font:13px Arial,sans-serif}.quick strong{display:block;color:var(--maroon);font: bold 16px Georgia;margin-bottom:6px}
+footer{text-align:center;color:var(--muted);font:12px Arial,sans-serif;padding:30px 10px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:1fr}h1{font-size:24px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand">VEDACHARYA</div><div class="tag">ADMINISTRATION • SEVA • SANATAN PARAMPARA</div></header>
+<main>
+<div class="top"><div><h1>Admin Dashboard</h1><div class="sub">Platform overview and management preview</div></div><span class="status">FRONTEND DEMO</span></div>
+<div class="demo"><b>Demo notice:</b> This is a sample dashboard for design preview only. Numbers and records below are fictional. No real user data is shown, and the buttons do not approve, reject, or change anything. Real admin access must be protected by a secure backend.</div>
+<div class="grid">
+<div class="card"><small>Registered Pandits</small><div class="num">128</div><div class="desc">Sample count</div></div>
+<div class="card"><small>Yajman Accounts</small><div class="num">346</div><div class="desc">Sample count</div></div>
+<div class="card"><small>Booking Requests</small><div class="num">24</div><div class="desc">Sample count</div></div>
+<div class="card"><small>Store Products</small><div class="num">52</div><div class="desc">Sample count</div></div>
+</div>
+<section><h2>Pending Pandit Registrations</h2><div class="tablewrap"><table><thead><tr><th>Name</th><th>Speciality</th><th>Location</th><th>Review status</th><th>Demo actions</th></tr></thead><tbody>
+<tr><td>Sample Pandit A</td><td>Griha Pravesh</td><td>Pune</td><td><span class="status">Needs review</span></td><td><div class="actions"><button class="btn" type="button" onclick="alert('Demo only — no action was taken.')">Review</button><button class="btn alt" type="button" onclick="alert('Demo only — no action was taken.')">Details</button></div></td></tr>
+<tr><td>Sample Pandit B</td><td>Satyanarayan Pooja</td><td>Nashik</td><td><span class="status">Needs review</span></td><td><div class="actions"><button class="btn" type="button" onclick="alert('Demo only — no action was taken.')">Review</button><button class="btn alt" type="button" onclick="alert('Demo only — no action was taken.')">Details</button></div></td></tr>
+</tbody></table></div></section>
+<section><h2>Recent Booking Requests</h2><div class="tablewrap"><table><thead><tr><th>Request ID</th><th>Pooja</th><th>City</th><th>Status</th></tr></thead><tbody>
+<tr><td>DEMO-001</td><td>Griha Pravesh</td><td>Mumbai</td><td><span class="status">Awaiting response</span></td></tr>
+<tr><td>DEMO-002</td><td>Satyanarayan Pooja</td><td>Thane</td><td><span class="status">New request</span></td></tr>
+<tr><td>DEMO-003</td><td>Ganesh Pooja</td><td>Pune</td><td><span class="status">Awaiting response</span></td></tr>
+</tbody></table></div></section>
+<section><h2>Management Sections</h2><div class="quick">
+<div class="card"><strong>Pandit Management</strong>Review profiles and verification requests when backend is connected.</div>
+<div class="card"><strong>Yajman & Accounts</strong>Manage account support and user records securely.</div>
+<div class="card"><strong>Bookings</strong>Track booking requests, schedules, and service status.</div>
+<div class="card"><strong>Vedic Store</strong>Manage books, pooja samagri, clothing, and catalogue details.</div>
+<div class="card"><strong>Reviews & Support</strong>Review feedback and respond to customer support queries.</div>
+<div class="card"><strong>Platform Settings</strong>Configure service charges and platform information securely.</div>
+</div></section>
+</main>
+<footer>© 2026 VEDACHARYA • Admin dashboard preview</footer>
+</body></html>
