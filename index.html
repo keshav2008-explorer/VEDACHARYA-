@@ -1,384 +1,228 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>VEDACHARYA | Authentic Vedic Pandits</title>
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VEDACHARYA — Connecting Tradition with Trust</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --site-primary: #7b2d27;
+  --site-on-primary: #fffaf2;
+  --site-secondary: #d99a35;
+  --site-on-secondary: #28170c;
+  --site-background: #fbf5e9;
+  --site-on-background: #30231c;
+  --site-font-body: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --site-font-heading: Georgia, "Times New Roman", serif;
+  --site-heading-scale: 1;
+  --site-spacing-scale: 1;
+  --site-radius-scale: 1;
+  --site-decoration-opacity: 1;
+  color-scheme: light dark;
 }
-
-html {
-  scroll-behavior: smooth;
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--site-font-body); background: var(--site-background); color: var(--site-on-background); }
+button, input { font: inherit; }
+#app { min-height: 100vh; width: 100%; background-color: var(--site-background); color: var(--site-on-background); overflow: hidden; }
+.site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--site-background) 93%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid color-mix(in srgb, var(--site-primary) 15%, transparent); }
+.nav-wrap { max-width: 1180px; margin: auto; padding: calc(15px * var(--site-spacing-scale)) 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 11px; color: var(--site-primary); text-decoration: none; min-width: max-content; }
+.brand-mark { width: 42px; height: 42px; border: 1px solid var(--site-secondary); border-radius: 50%; display: grid; place-items: center; color: var(--site-secondary); font-family: var(--site-font-heading); font-size: 24px; background: color-mix(in srgb, var(--site-secondary) 12%, var(--site-background)); }
+.brand-name { font-family: var(--site-font-heading); font-size: 21px; letter-spacing: .14em; font-weight: 700; }
+.brand-tag { display: block; font-size: 9px; letter-spacing: .19em; margin-top: 2px; color: color-mix(in srgb, var(--site-on-background) 65%, transparent); }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { text-decoration: none; color: var(--site-on-background); font-size: 13px; font-weight: 600; }
+.nav-links a:hover { color: var(--site-primary); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border-radius: calc(999px * var(--site-radius-scale)); text-decoration: none; font-size: 13px; font-weight: 700; border: 1px solid transparent; cursor: pointer; transition: transform .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--site-primary); color: var(--site-on-primary); }
+.btn-outline { border-color: color-mix(in srgb, var(--site-primary) 40%, transparent); color: var(--site-primary); background: transparent; }
+.menu-toggle { display: none; border: 1px solid color-mix(in srgb, var(--site-primary) 25%, transparent); color: var(--site-primary); background: transparent; border-radius: 12px; padding: 9px 12px; }
+.hero { position: relative; background: var(--site-primary); color: #fff8ed; isolation: isolate; }
+.hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border: 1px solid rgba(239,190,105,.28); border-radius: 50%; opacity: var(--site-decoration-opacity); }
+.hero::before { width: 520px; height: 520px; right: -160px; top: -180px; }
+.hero::after { width: 390px; height: 390px; right: -95px; top: -115px; }
+.hero-inner { max-width: 1180px; margin: auto; padding: 88px 28px 94px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 52px; }
+.eyebrow { color: var(--site-secondary); text-transform: uppercase; letter-spacing: .22em; font-size: 10px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 30px; height: 1px; background: currentColor; }
+h1,h2,h3,p { margin-top: 0; }
+h1,h2,h3 { font-family: var(--site-font-heading); font-weight: 500; }
+h1 { font-size: calc(clamp(48px, 6vw, 76px) * var(--site-heading-scale)); line-height: .99; letter-spacing: -.045em; margin: 22px 0; }
+h1 em { color: #efc276; font-style: italic; }
+.hero-copy { max-width: 520px; color: rgba(255,248,237,.78); font-size: 16px; line-height: 1.85; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hero .btn-primary { background: var(--site-secondary); color: #2e1b0f; }
+.hero .btn-outline { color: #fff8ed; border-color: rgba(255,248,237,.4); }
+.hero-note { margin-top: 30px; font-size: 11px; letter-spacing: .05em; color: rgba(255,248,237,.6); }
+.hero-art { min-height: 390px; position: relative; display: grid; place-items: center; }
+.mandala { width: min(100%, 420px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(239,194,118,.55); display: grid; place-items: center; position: relative; background: radial-gradient(circle, rgba(217,154,53,.19), rgba(255,255,255,.025) 60%, transparent 61%); }
+.mandala::before,.mandala::after { content:""; position:absolute; inset: 22px; border:1px dashed rgba(239,194,118,.5); border-radius:50%; }
+.mandala::after { inset: 54px; border-style: solid; opacity: .65; }
+.mandala-center { width: 56%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #f6d99e, #d99a35 58%, #8b4b23); display:grid; place-items:center; color:#612b21; font-family:var(--site-font-heading); font-size: clamp(75px, 10vw, 125px); box-shadow: 0 20px 60px rgba(0,0,0,.22); }
+.mandala-label { position:absolute; bottom: -20px; background: #f8edd9; color: #713128; padding: 11px 18px; border-radius: 99px; font-family: var(--site-font-heading); font-size: 14px; letter-spacing: .08em; box-shadow: 0 8px 25px rgba(0,0,0,.14); }
+.trust-strip { background: #f0e4d1; border-bottom: 1px solid rgba(123,45,39,.1); }
+.trust-inner { max-width: 1180px; margin: auto; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.trust-item { display:flex; align-items:center; gap:10px; color:#6e4a37; font-size:12px; font-weight:700; }
+.trust-icon { color: var(--site-primary); font-size:18px; }
+.section { max-width: 1180px; margin: auto; padding: 86px 28px; }
+.section-head { text-align: center; max-width: 650px; margin: 0 auto 42px; }
+.section-head .eyebrow { justify-content: center; }
+.section-head .eyebrow::after { content:""; width:30px; height:1px; background:currentColor; }
+h2 { font-size: calc(clamp(34px, 4vw, 48px) * var(--site-heading-scale)); line-height: 1.08; color: var(--site-primary); margin: 14px 0; letter-spacing: -.025em; }
+.section-head p { color: color-mix(in srgb, var(--site-on-background) 68%, transparent); line-height:1.8; font-size:14px; }
+.service-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:16px; }
+.service-card { background: #fffaf2; border:1px solid #eadcc8; border-radius: calc(18px * var(--site-radius-scale)); padding:26px; min-height:210px; transition: transform .2s, box-shadow .2s; }
+.service-card:hover { transform:translateY(-5px); box-shadow:0 16px 35px rgba(78,42,24,.09); }
+.service-symbol { width:48px; height:48px; border-radius:15px; display:grid; place-items:center; background:#f3e5ce; color:var(--site-primary); font-size:24px; margin-bottom:20px; }
+.service-card h3 { color:var(--site-primary); font-size:23px; margin-bottom:9px; }
+.service-card p { color:#76675a; font-size:13px; line-height:1.7; margin-bottom:0; }
+.text-link { display:inline-flex; gap:8px; align-items:center; margin-top:17px; color:var(--site-primary); text-decoration:none; font-size:12px; font-weight:800; }
+.vision { background:#f1e6d5; }
+.vision-inner { max-width:1180px; margin:auto; padding:76px 28px; display:grid; grid-template-columns:.9fr 1.1fr; gap:70px; align-items:center; }
+.vision-seal { min-height:340px; border-radius:24px; background:linear-gradient(145deg,#7b2d27,#4d201d); display:grid; place-items:center; position:relative; overflow:hidden; color:#f3cc8c; }
+.vision-seal::before { content:"ॐ"; font-family:serif; font-size:180px; opacity:.9; }
+.vision-seal::after { content:"॥ वेदोऽखिलो धर्ममूलम् ॥"; position:absolute; bottom:35px; letter-spacing:.12em; font-family:var(--site-font-heading); font-size:14px; }
+.vision-copy p { color:#6e5a4c; font-size:14px; line-height:1.9; }
+.vision-points { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:26px; }
+.vision-point { border-left:2px solid var(--site-secondary); padding-left:13px; }
+.vision-point strong { display:block; color:var(--site-primary); font-family:var(--site-font-heading); font-size:18px; margin-bottom:5px; }
+.vision-point span { color:#78685b; font-size:12px; line-height:1.6; }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.step { padding:25px; border-top:1px solid #d8c6ac; }
+.step-num { color:var(--site-secondary); font-family:var(--site-font-heading); font-size:38px; }
+.step h3 { color:var(--site-primary); font-size:23px; margin:10px 0; }
+.step p { color:#76675a; font-size:13px; line-height:1.75; }
+.join-band { margin:0 28px 80px; border-radius:24px; background:var(--site-primary); color:#fff8ed; overflow:hidden; }
+.join-inner { max-width:1124px; margin:auto; padding:54px 42px; display:flex; align-items:center; justify-content:space-between; gap:30px; }
+.join-inner h2 { color:#fff8ed; font-size:clamp(32px,4vw,44px); max-width:600px; }
+.join-inner p { color:rgba(255,248,237,.7); font-size:13px; line-height:1.7; margin-bottom:0; }
+.join-actions { display:flex; flex-wrap:wrap; gap:10px; min-width:max-content; }
+.join-actions .btn-primary { background:var(--site-secondary); color:#2e1b0f; }
+.join-actions .btn-outline { color:#fff8ed; border-color:rgba(255,255,255,.45); }
+.footer { background:#321b18; color:#f9edda; }
+.footer-inner { max-width:1180px; margin:auto; padding:42px 28px 25px; display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; }
+.footer .brand { color:#f3cc8c; }
+.footer .brand-tag { color:rgba(249,237,218,.6); }
+.footer p { color:rgba(249,237,218,.62); font-size:12px; line-height:1.7; max-width:330px; margin:13px 0 0; }
+.footer-links { display:flex; gap:22px; flex-wrap:wrap; align-items:center; }
+.footer-links a { color:rgba(249,237,218,.8); text-decoration:none; font-size:12px; }
+.copyright { border-top:1px solid rgba(255,255,255,.12); max-width:1124px; margin:auto; padding:18px 0; color:rgba(249,237,218,.48); font-size:10px; letter-spacing:.04em; }
+.modal-backdrop { display:none; position:fixed; inset:0; z-index:50; background:rgba(27,15,12,.58); padding:20px; align-items:center; justify-content:center; }
+.modal-backdrop.open { display:flex; }
+.modal { width:min(100%,440px); background:#fffaf2; color:#30231c; border-radius:20px; padding:28px; box-shadow:0 25px 80px rgba(0,0,0,.28); position:relative; }
+.modal h3 { color:var(--site-primary); font-size:28px; margin:0 0 10px; }
+.modal p { color:#756456; font-size:13px; line-height:1.7; }
+.modal-close { position:absolute; top:14px; right:15px; border:0; background:transparent; font-size:23px; cursor:pointer; color:#7b2d27; }
+.role-choice { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+.role-choice button { border:1px solid #e5d4bd; background:#f7eddd; border-radius:14px; padding:18px 12px; cursor:pointer; color:#713128; font-weight:800; }
+.role-choice button span { display:block; font-size:24px; margin-bottom:8px; }
+.toast { position:fixed; z-index:60; bottom:22px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:#30231c; color:#fff8ed; border-radius:99px; padding:12px 18px; font-size:12px; transition:.25s; }
+.toast.show { opacity:1; transform:translate(-50%,0); }
+@media (prefers-color-scheme: dark) {
+  :root { --site-background:#201a17; --site-on-background:#f5eadd; }
+  .site-header { background:rgba(32,26,23,.93); }
+  .trust-strip { background:#2b211b; }
+  .trust-item { color:#e5c8a0; }
+  .service-card { background:#2b211d; border-color:#49372c; }
+  .service-card p,.section-head p,.step p { color:#c4b4a5; }
+  .vision { background:#29211c; }
+  .vision-copy p,.vision-point span { color:#c4b4a5; }
+  .vision-seal { background:linear-gradient(145deg,#692a25,#351b19); }
+  .modal { background:#2b211d; color:#f5eadd; }
+  .modal p { color:#c4b4a5; }
+  .role-choice button { background:#3a2a22; border-color:#5a4031; color:#f1d6b2; }
 }
-
-body {
-  font-family: Georgia, serif;
-  background: #fffaf1;
-  color: #382316;
+@media (max-width:800px) {
+  .nav-links { display:none; position:absolute; top:72px; left:0; right:0; background:var(--site-background); padding:20px 28px; border-bottom:1px solid #d8c6ac; flex-direction:column; align-items:flex-start; gap:18px; }
+  .nav-links.open { display:flex; }
+  .nav-actions .btn { display:none; }
+  .menu-toggle { display:block; }
+  .hero-inner { grid-template-columns:1fr; padding-top:66px; gap:28px; }
+  .hero-art { min-height:300px; }
+  .mandala { width:min(80%,340px); }
+  .service-grid { grid-template-columns:repeat(2,1fr); }
+  .vision-inner { grid-template-columns:1fr; gap:35px; }
+  .vision-seal { min-height:260px; }
+  .join-inner { align-items:flex-start; flex-direction:column; padding:38px 28px; }
+  .copyright { margin:0 28px; }
 }
-
-header {
-  background: #351b10;
-  color: white;
-  padding: 20px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  color: #e7bd72;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 22px;
-  font-family: Arial, sans-serif;
-  font-size: 14px;
-}
-
-.hero {
-  min-height: 570px;
-  padding: 110px 20px;
-  text-align: center;
-  background: linear-gradient(135deg, #f9e7c7, #fff4df);
-}
-
-.eyebrow {
-  color: #a15e2c;
-  letter-spacing: 4px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.hero h1 {
-  font-size: clamp(38px, 7vw, 65px);
-  margin: 25px auto;
-  color: #482514;
-}
-
-.hero p {
-  max-width: 680px;
-  margin: auto;
-  font-family: Arial, sans-serif;
-  line-height: 1.8;
-  color: #70563e;
-}
-
-.btn {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 15px 28px;
-  background: #a45c27;
-  color: white;
-  border-radius: 5px;
-  text-decoration: none;
-  font-family: Arial, sans-serif;
-}
-
-.btn:hover {
-  background: #753d19;
-}
-
-section {
-  padding: 75px 7%;
-  text-align: center;
-}
-
-.section-title {
-  font-size: 34px;
-  color: #512b17;
-  margin-bottom: 15px;
-}
-
-.section-subtitle {
-  color: #79634d;
-  font-family: Arial, sans-serif;
-  line-height: 1.7;
-  max-width: 700px;
-  margin: auto;
-}
-
-.about {
-  background: white;
-}
-
-.features, .services, .steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-  margin-top: 40px;
-}
-
-.card {
-  background: #fffaf1;
-  padding: 30px 22px;
-  border: 1px solid #ead8ba;
-  border-radius: 9px;
-}
-
-.card .symbol {
-  font-size: 35px;
-}
-
-.card h3 {
-  margin: 17px 0 12px;
-  color: #884b22;
-}
-
-.card p {
-  font-family: Arial, sans-serif;
-  font-size: 14px;
-  line-height: 1.7;
-  color: #78624e;
-}
-
-.services {
-  text-align: center;
-}
-
-.services .card {
-  background: white;
-}
-
-.booking {
-  background: #432416;
-  color: white;
-}
-
-.booking h2 {
-  color: #f0c77e;
-}
-
-.booking p {
-  color: #ead9c6;
-  font-family: Arial, sans-serif;
-  line-height: 1.8;
-  max-width: 650px;
-  margin: auto;
-}
-
-footer {
-  background: #26130c;
-  color: #d9c4a5;
-  text-align: center;
-  padding: 35px 15px;
-  font-family: Arial, sans-serif;
-  line-height: 2;
-}
-
-footer h2 {
-  color: #e7bd72;
-  font-family: Georgia, serif;
-  letter-spacing: 3px;
-}
-
-@media(max-width: 650px) {
-  header {
-    flex-direction: column;
-    gap: 17px;
-  }
-
-  nav a {
-    margin: 0 8px;
-    font-size: 12px;
-  }
-
-  .hero {
-    padding: 85px 20px;
-  }
-
-  section {
-    padding: 60px 20px;
-  }
+@media (max-width:520px) {
+  .nav-wrap { padding:12px 18px; }
+  .brand-name { font-size:18px; }
+  .hero-inner,.section,.vision-inner { padding-left:20px; padding-right:20px; }
+  h1 { font-size:48px; }
+  .hero-copy { font-size:14px; }
+  .service-grid,.steps { grid-template-columns:1fr; }
+  .service-card { min-height:0; }
+  .trust-inner { padding:16px 20px; gap:13px; }
+  .trust-item { width:calc(50% - 8px); font-size:11px; }
+  .vision-points { grid-template-columns:1fr; }
+  .join-band { margin:0 16px 55px; }
+  .join-actions { min-width:0; }
+  .footer-inner { padding:35px 20px 20px; }
+  .copyright { margin:0 20px; }
 }
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">VEDACHARYA</div>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#booking">Booking</a>
-  </nav>
-</header>
-
-<main>
-
-<section class="hero" id="home">
-  <div class="eyebrow">॥ AUTHENTIC VEDIC TRADITION ॥</div>
-
-  <h1>Connecting Tradition<br>with Trust</h1>
-
-  <p>
-    Discover traditionally educated Vedic Pandits
-    for authentic religious ceremonies, sacred rituals
-    and Vedic Anushthans.
-  </p>
-
-  <a href="#services" class="btn">Explore Vedic Services</a>
-</section>
-
-<section class="about" id="about">
-  <h2 class="section-title">The VEDACHARYA Vision</h2>
-
-  <p class="section-subtitle">
-    Our vision is to connect households with knowledgeable
-    Vedic Pandits who have pursued traditional learning
-    through Ved Pathshalas and Gurukuls.
-    We aim to preserve Vedic knowledge and traditions
-    through a trusted digital platform.
-  </p>
-
-  <div class="features">
-
-    <div class="card">
-      <div class="symbol">📖</div>
-      <h3>Vedic Education</h3>
-      <p>
-        Highlighting traditional Vedic learning
-        and educational backgrounds.
-      </p>
+<div id="app">
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="VEDACHARYA home">
+        <span class="brand-mark">ॐ</span>
+        <span><span class="brand-name">VEDACHARYA</span><span class="brand-tag">CONNECTING TRADITION WITH TRUST</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#services">Pooja Services</a><a href="#vision">Our Vision</a><a href="#how">How It Works</a>
+      </nav>
+      <div class="nav-actions"><button class="btn btn-outline" data-role-open>Join as Pandit</button><button class="btn btn-primary" data-role-open>Find a Pandit</button></div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     </div>
+  </header>
 
-    <div class="card">
-      <div class="symbol">🙏</div>
-      <h3>Traditional Knowledge</h3>
-      <p>
-        Promoting authentic Vedic rituals
-        and religious practices.
-      </p>
-    </div>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Authentic Vedic Tradition</div>
+          <h1>Where ancient wisdom meets <em>trusted connections.</em></h1>
+          <p class="hero-copy">Discover traditionally educated Vedic Pandits for sacred ceremonies, meaningful rituals and Vedic Anushthans. A thoughtful bridge between households and the living traditions of the Vedas.</p>
+          <div class="hero-buttons"><button class="btn btn-primary" data-role-open>Find Your Pandit <span>↗</span></button><a class="btn btn-outline" href="#services">Explore Pooja Services <span>↓</span></a></div>
+          <div class="hero-note">॥ श्रद्धया देयम् ॥ &nbsp; A journey rooted in knowledge, faith and trust.</div>
+        </div>
+        <div class="hero-art" aria-label="Om symbol surrounded by a traditional circular motif">
+          <div class="mandala"><div class="mandala-center">ॐ</div><div class="mandala-label">परम्परा • ज्ञान • विश्वास</div></div>
+        </div>
+      </div>
+    </section>
 
-    <div class="card">
-      <div class="symbol">🤝</div>
-      <h3>Trusted Connections</h3>
-      <p>
-        Helping families connect with
-        suitable Vedic Pandits.
-      </p>
-    </div>
+    <div class="trust-strip"><div class="trust-inner">
+      <div class="trust-item"><span class="trust-icon">✧</span> Traditional Vedic learning</div>
+      <div class="trust-item"><span class="trust-icon">◈</span> Thoughtful Pandit discovery</div>
+      <div class="trust-item"><span class="trust-icon">❖</span> Ceremony-focused profiles</div>
+      <div class="trust-item"><span class="trust-icon">ૐ</span> Rooted in tradition</div>
+    </div></div>
 
-  </div>
-</section>
+    <section class="section" id="services">
+      <div class="section-head"><div class="eyebrow">Our Services</div><h2>Make every sacred occasion meaningful.</h2><p>Explore traditional ceremonies and rituals. Find the right service for your occasion and connect with a Pandit who understands its significance.</p></div>
+      <div class="service-grid">
+        <article class="service-card"><div class="service-symbol">🪔</div><h3>Satyanarayan Puja</h3><p>A traditional worship ceremony performed with devotion and customary rituals.</p><a class="text-link" href="#how">Explore service <span>→</span></a></article>
+        <article class="service-card"><div class="service-symbol">🏡</div><h3>Griha Pravesh</h3><p>Sacred house-entry rituals to mark the beginning of a new chapter at home.</p><a class="text-link" href="#how">Explore service <span>→</span></a></article>
+        <article class="service-card"><div class="service-symbol">🔥</div><h3>Vedic Havan</h3><p>Traditional Vedic fire ceremonies conducted with care and understanding.</p><a class="text-link" href="#how">Explore service <span>→</span></a></article>
+        <article class="service-card"><div class="service-symbol">🐘</div><h3>Ganesh Puja</h3><p>Worship dedicated to Shri Ganesh, traditionally associated with auspicious beginnings.</p><a class="text-link" href="#how">Explore service <span>→</span></a></article>
+        <article class="service-card"><div class="service-symbol">🌺</div><h3>Lakshmi Puja</h3><p>A devotional ceremony honouring Maa Lakshmi through traditional worship.</p><a class="text-link" href="#how">Explore service <span>→</span></a></article>
+        <article class="service-card"><div class="service-symbol">📿</div><h3>Vedic Anushthan</h3><p>Explore traditional observances and other ceremonies suited to your needs.</p><a class="text-link" href="#how">Explore service <span>→</span></a></article>
+      </div>
+    </section>
 
-<section id="services">
-  <h2 class="section-title">Our Vedic Services</h2>
+    <section class="vision" id="vision"><div class="vision-inner">
+      <div class="vision-seal" aria-label="Om symbol and Vedic motto"></div>
+      <div class="vision-copy"><div class="eyebrow">The VEDACHARYA Vision</div><h2>Preserving knowledge. Building trust.</h2><p>VEDACHARYA aims to connect households with knowledgeable Vedic Pandits who have pursued traditional learning through Ved Pathshalas and Gurukuls. Our vision is to make it easier to discover traditional knowledge and connect with the right guidance for sacred occasions.</p>
+        <div class="vision-points"><div class="vision-point"><strong>Vedic Education</strong><span>Highlighting traditional learning and educational backgrounds.</span></div><div class="vision-point"><strong>Traditional Knowledge</strong><span>Respecting the depth and diversity of Vedic practices.</span></div><div class="vision-point"><strong>Trusted Connections</strong><span>Helping families discover suitable Vedic Pandits.</span></div><div class="vision-point"><strong>Living Tradition</strong><span>Bringing heritage and contemporary discovery together.</span></div></div>
+      </div>
+    </div></section>
 
-  <p class="section-subtitle">
-    Explore traditional ceremonies and religious rituals.
-  </p>
-
-  <div class="services">
-
-    <div class="card">
-      <div class="symbol">🪔</div>
-      <h3>Satyanarayan Puja</h3>
-      <p>Traditional Satyanarayan worship and ceremony.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">🏡</div>
-      <h3>Griha Pravesh</h3>
-      <p>Traditional housewarming rituals.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">🔥</div>
-      <h3>Vedic Havan</h3>
-      <p>Traditional Vedic fire ceremonies.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">🐘</div>
-      <h3>Ganesh Puja</h3>
-      <p>Traditional Ganesh worship ceremonies.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">🌺</div>
-      <h3>Lakshmi Puja</h3>
-      <p>Traditional Lakshmi worship.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">📿</div>
-      <h3>Vedic Anushthan</h3>
-      <p>Traditional Vedic religious observances.</p>
-    </div>
-
-  </div>
-</section>
-
-<section class="about">
-  <h2 class="section-title">How It Works</h2>
-
-  <p class="section-subtitle">
-    A simple way to discover and connect with Vedic Pandits.
-  </p>
-
-  <div class="steps">
-
-    <div class="card">
-      <div class="symbol">01</div>
-      <h3>Explore</h3>
-      <p>Discover available Vedic services.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">02</div>
-      <h3>Choose</h3>
-      <p>Explore Pandit profiles and their qualifications.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">03</div>
-      <h3>Connect</h3>
-      <p>Get in touch to discuss your ceremony.</p>
-    </div>
-
-  </div>
-</section>
-
-<section class="booking" id="booking">
-  <h2 class="section-title">Begin Your Vedic Journey</h2>
-
-  <p>
-    Discover the knowledge and traditions of the Vedas.
-    VEDACHARYA aims to bring authentic Vedic services
-    closer to every household.
-  </p>
-
-  <a href="#services" class="btn">Discover Our Services</a>
-</section>
-
-</main>
-
-<footer>
-  <h2>VEDACHARYA</h2>
-  <p>॥ वेदोऽखिलो धर्ममूलम् ॥</p>
-  <p>Connecting Tradition with Trust.</p>
-  <p>© 2026 VEDACHARYA. All Rights Reserved.</p>
-</footer>
-
-</body>
-</html>
+    <section class="section" id="how"><div class="section-head"><div class="eyebrow">A Simple Journey</div><h2>From discovery to connection.</h2><p>A clear starting point for households looking for traditional Vedic services.</p></div>
+      <div class="steps"><article class="step"><div class="step-num">01</div><h3>Explore</h3><p>Discover Pooja services and learn about the ceremonies that match your occasion.</p></article><article class="step"><div class="step-num">02</div><h3>Choose</h3><p>Review Pandit profiles, traditional education, specialities and service details.
