@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Pricing & Availability</title>
+<style>
+:root{--maroon:#641b2b;--saffron:#d88a24;--cream:#fff8e9;--ink:#39251e;--muted:#806d60;--line:#eadbc5}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:linear-gradient(120deg,#571526,#812d35);color:#fff4df;padding:25px 6%;border-bottom:5px solid var(--saffron)}
+.brand{font-size:27px;letter-spacing:2px;font-weight:bold}.tag{font:13px Arial,sans-serif;color:#f3d9b2;margin-top:5px}
+main{max-width:1000px;margin:28px auto;padding:0 18px}h1{font-size:28px;color:var(--maroon);margin:0 0 7px}h2{font-size:20px;color:var(--maroon)}.sub{font:14px Arial,sans-serif;color:var(--muted)}
+.notice{background:#fff0d6;border:1px solid #e9c78f;border-radius:10px;padding:12px 15px;margin:20px 0;font:13px/1.5 Arial,sans-serif;color:#68451d}
+.panel{background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:18px;margin-top:17px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:580px;font:13px Arial,sans-serif}th,td{text-align:left;padding:12px;border-bottom:1px solid #eee2d0}th{background:#f7ead5;color:var(--maroon)}
+label{display:block;font:13px Arial,sans-serif;color:var(--muted);margin:12px 0 6px}select,input{width:100%;padding:11px;border:1px solid #ddcbb1;border-radius:7px;background:white;font:14px Arial,sans-serif;color:var(--ink)}
+button{margin-top:14px;background:var(--maroon);color:white;border:0;border-radius:7px;padding:11px 16px;font:14px Arial,sans-serif;cursor:pointer}
+.result{display:none;margin-top:14px;background:#f8edda;border-radius:8px;padding:13px;font:13px/1.5 Arial,sans-serif}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+footer{text-align:center;color:var(--muted);font:12px Arial,sans-serif;padding:30px 10px}
+@media(max-width:650px){.cols{grid-template-columns:1fr}h1{font-size:24px}}
+</style></head><body>
+<header><div class="brand">VEDACHARYA</div><div class="tag">CLEAR INFORMATION • BETTER PLANNING</div></header>
+<main>
+<h1>Pricing & Availability</h1><div class="sub">Understand sample service charges and preview an availability enquiry.</div>
+<div class="notice"><b>Demo notice:</b> All prices, time slots, and availability shown here are fictional examples only. They are not quotes or confirmed appointments. Actual charges must be agreed directly with the service provider through a secure booking system.</div>
+<div class="panel"><h2>Sample Pooja Service Charges</h2>
+<table><thead><tr><th>Service</th><th>Sample charge range</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Satyanarayan Pooja</td><td>₹2,000 – ₹4,000</td><td>Illustrative only; samagri may vary</td></tr>
+<tr><td>Griha Pravesh Pooja</td><td>₹3,000 – ₹6,000</td><td>Depends on ceremony requirements</td></tr>
+<tr><td>Ganesh Pooja</td><td>₹1,500 – ₹3,000</td><td>Illustrative only</td></tr>
+<tr><td>Rudrabhishek</td><td>₹2,500 – ₹5,000</td><td>Materials and duration may vary</td></tr>
+</tbody></table></div>
+<div class="cols">
+<div class="panel"><h2>Availability Enquiry</h2>
+<form id="availabilityForm">
+<label for="service">Select a pooja</label><select id="service"><option>Satyanarayan Pooja</option><option>Griha Pravesh Pooja</option><option>Ganesh Pooja</option><option>Rudrabhishek</option></select>
+<label for="date">Preferred date</label><input id="date" type="date" required>
+<label for="slot">Preferred time</label><select id="slot"><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+<label for="city">City</label><input id="city" placeholder="Enter city" required>
+<button type="submit">Preview Enquiry</button></form><div class="result" id="result"></div>
+</div>
+<div class="panel"><h2>What Can Affect Charges?</h2>
+<p style="font:14px/1.65 Arial,sans-serif;color:#5e4a3e">• Type and duration of the pooja<br>• Number of rituals included<br>• Samagri and other arrangements<br>• Travel distance and location<br>• Pandit's experience and agreed terms</p>
+<h2>Platform Service Fee</h2><p style="font:14px/1.65 Arial,sans-serif;color:#5e4a3e">VEDACHARYA may introduce a clearly disclosed platform service fee in the future. Any fee, taxes, cancellation terms, and payment details must be shown before a real booking is confirmed.</p>
+</div></div>
+</main><footer>© 2026 VEDACHARYA • Pricing & availability preview</footer>
+<script>
+document.getElementById('availabilityForm').addEventListener('submit',function(e){e.preventDefault();const date=document.getElementById('date').value;const city=document.getElementById('city').value.trim();const box=document.getElementById('result');box.style.display='block';box.textContent='Enquiry preview: '+document.getElementById('service').value+' | '+date+' | '+document.getElementById('slot').value+' | '+city+'. This is not a booking and availability has not been checked.';});
+</script></body></html>

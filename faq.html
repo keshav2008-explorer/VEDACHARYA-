@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | FAQ</title>
+<style>
+:root{--maroon:#641d27;--saffron:#d98a22;--cream:#fff8eb;--ink:#35251f;--muted:#76665c}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:linear-gradient(120deg,#571923,#842d32);color:#fff;padding:28px 18px;text-align:center;border-bottom:5px solid var(--saffron)}
+.brand{font-size:30px;letter-spacing:3px;font-weight:bold}.tag{margin:8px 0 0;color:#f6d9a8}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;padding:13px;background:#fff1d8;border-bottom:1px solid #ead4ad}
+nav a{color:var(--maroon);text-decoration:none;font-weight:bold;font-size:14px}
+main{max-width:900px;margin:34px auto;padding:0 18px}.intro{text-align:center;margin-bottom:25px}
+h1{color:var(--maroon);font-size:30px;margin-bottom:8px}p{line-height:1.6}.intro p{color:var(--muted)}
+.search{width:100%;padding:14px 16px;border:1px solid #d8bd91;border-radius:10px;font:16px Georgia;background:#fff;margin:12px 0 22px}
+.group-title{color:var(--maroon);font-size:20px;margin:24px 0 10px}
+.faq{background:#fff;border:1px solid #ead9bd;border-radius:12px;margin:10px 0;overflow:hidden;box-shadow:0 3px 12px #5a2b1710}
+.question{width:100%;border:0;background:#fff;text-align:left;padding:17px 18px;font: bold 16px Georgia;color:var(--maroon);cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.answer{display:none;padding:0 18px 17px;color:#514239;line-height:1.6}.faq.open .answer{display:block}
+footer{text-align:center;padding:24px;color:#f9e8ce;background:#571923;margin-top:45px;font-size:14px}
+.empty{display:none;text-align:center;color:var(--muted);padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand">VEDACHARYA</div><div class="tag">A bridge between tradition and devotion</div></header>
+<nav><a href="index.html">Home</a><a href="about.html">About</a><a href="pooja-explorer.html">Explore Pooja</a><a href="pandit-search.html">Find Pandit</a><a href="support-contact.html">Support</a></nav>
+<main>
+<section class="intro"><h1>Frequently Asked Questions</h1><p>Quick answers to common questions about using VEDACHARYA.</p></section>
+<input class="search" id="search" type="search" placeholder="Search a question..." aria-label="Search frequently asked questions">
+<h2 class="group-title">Getting started</h2>
+<div class="faq"><button class="question">What is VEDACHARYA? <span>＋</span></button><div class="answer">VEDACHARYA is a platform concept to help people discover traditional pooja services, connect with Pandits, and explore Vedic books and related items.</div></div>
+<div class="faq"><button class="question">How do I create an account? <span>＋</span></button><div class="answer">Use the Pandit Registration or Yajman Registration page to preview the registration process. These pages are currently frontend demos; account details are not saved or submitted.</div></div>
+<h2 class="group-title">Pooja and Pandit services</h2>
+<div class="faq"><button class="question">How can I find a pooja? <span>＋</span></button><div class="answer">Open Pooja Explorer and browse the sample categories and filters. The listings are illustrative and may not represent live availability.</div></div>
+<div class="faq"><button class="question">How can I find a Pandit? <span>＋</span></button><div class="answer">Open Find Pandit to view sample profiles and try the search filters. The profiles are demo content, not verified service providers.</div></div>
+<div class="faq"><button class="question">Does a booking request reach a Pandit? <span>＋</span></button><div class="answer">Not yet. The current booking page only previews the information entered. A secure backend and provider workflow are needed before real booking requests can be sent.</div></div>
+<h2 class="group-title">Store, payments and support</h2>
+<div class="faq"><button class="question">Can I buy products from the Vedic Store? <span>＋</span></button><div class="answer">The store currently displays sample products and illustrative prices. Checkout, orders, inventory and delivery are not active.</div></div>
+<div class="faq"><button class="question">Are payments enabled? <span>＋</span></button><div class="answer">No. Do not enter payment details on this demo website. A trusted payment provider and secure backend would be required for real transactions.</div></div>
+<div class="faq"><button class="question">How can I contact support? <span>＋</span></button><div class="answer">Visit the Support & Contact page to see the support information and preview the message form. The form does not currently send messages.</div></div>
+<div class="empty" id="empty">No matching questions found.</div>
+</main>
+<footer>© 2026 VEDACHARYA · Built with respect for tradition</footer>
+<script>
+document.querySelectorAll('.question').forEach(button=>button.addEventListener('click',()=>{const item=button.parentElement;item.classList.toggle('open');button.querySelector('span').textContent=item.classList.contains('open')?'－':'＋'}));
+const search=document.getElementById('search'), faqs=[...document.querySelectorAll('.faq')], empty=document.getElementById('empty');
+search.addEventListener('input',()=>{const term=search.value.trim().toLowerCase();let shown=0;faqs.forEach(item=>{const match=item.textContent.toLowerCase().includes(term);item.style.display=match?'':'none';if(match)shown++});document.querySelectorAll('.group-title').forEach(h=>{let next=h.nextElementSibling,any=false;while(next&&next.classList.contains('faq')){if(next.style.display!=='none')any=true;next=next.nextElementSibling}h.style.display=any?'':'none'});empty.style.display=shown?'none':'block'});
+</script>
+</body>
+</html>

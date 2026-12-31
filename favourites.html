@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Favourites</title>
+<style>
+:root{--maroon:#641b2b;--saffron:#d88a24;--cream:#fff8e9;--ink:#39251e;--muted:#806d60;--line:#eadbc5}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:linear-gradient(120deg,#571526,#812d35);color:#fff4df;padding:25px 6%;border-bottom:5px solid var(--saffron)}
+.brand{font-size:27px;letter-spacing:2px;font-weight:bold}.tag{font:13px Arial,sans-serif;color:#f3d9b2;margin-top:5px}
+main{max-width:1000px;margin:28px auto;padding:0 18px}h1{font-size:28px;color:var(--maroon);margin:0 0 7px}.sub{font:14px Arial,sans-serif;color:var(--muted)}
+.notice{background:#fff0d6;border:1px solid #e9c78f;border-radius:10px;padding:12px 15px;margin:20px 0;font:13px/1.5 Arial,sans-serif;color:#68451d}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid #d9c5a8;border-radius:20px;padding:9px 14px;background:#fffdf8;color:var(--maroon);font:13px Arial,sans-serif;cursor:pointer}.tab.active{background:var(--maroon);color:white;border-color:var(--maroon)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.item{background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:18px}.kind{font:11px Arial,sans-serif;letter-spacing:1px;color:#a46b20;font-weight:bold}.item h2{font-size:19px;color:var(--maroon);margin:8px 0}.item p{font:13px/1.5 Arial,sans-serif;color:var(--muted);margin:0 0 12px}.remove{background:#f1dfc4;color:#622a28;border:0;border-radius:7px;padding:9px 12px;font:12px Arial,sans-serif;cursor:pointer}.empty{display:none;padding:22px;text-align:center;background:#fffdf8;border:1px dashed #d9c5a8;border-radius:12px;color:var(--muted);font:14px Arial,sans-serif}
+footer{text-align:center;color:var(--muted);font:12px Arial,sans-serif;padding:30px 10px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}h1{font-size:24px}}
+</style></head><body>
+<header><div class="brand">VEDACHARYA</div><div class="tag">YOUR SAVED DISCOVERIES</div></header>
+<main><h1>My Favourites</h1><div class="sub">Keep useful pooja services and Pandit profiles together for quick reference.</div>
+<div class="notice"><b>Demo notice:</b> These are sample favourite items. You can hide them on this page, but changes are not saved after refresh. Real favourites linked to your account need a secure backend.</div>
+<div class="tabs"><button class="tab active" data-filter="all">All</button><button class="tab" data-filter="pandit">Pandits</button><button class="tab" data-filter="pooja">Poojas</button></div>
+<div class="grid" id="items">
+<article class="item" data-kind="pandit"><div class="kind">PANDIT PROFILE · SAMPLE</div><h2>Sample Pandit Sharma</h2><p>Speciality: Griha Pravesh and Ganesh Pooja<br>Location: Pune</p><button class="remove" type="button">Remove from preview</button></article>
+<article class="item" data-kind="pandit"><div class="kind">PANDIT PROFILE · SAMPLE</div><h2>Sample Pandit Joshi</h2><p>Speciality: Satyanarayan Pooja<br>Location: Mumbai</p><button class="remove" type="button">Remove from preview</button></article>
+<article class="item" data-kind="pooja"><div class="kind">POOJA SERVICE · SAMPLE</div><h2>Satyanarayan Pooja</h2><p>A devotional pooja commonly performed for blessings and well-being.</p><button class="remove" type="button">Remove from preview</button></article>
+<article class="item" data-kind="pooja"><div class="kind">POOJA SERVICE · SAMPLE</div><h2>Griha Pravesh Pooja</h2><p>A traditional ceremony associated with entering a new home.</p><button class="remove" type="button">Remove from preview</button></article>
+</div><div class="empty" id="empty">No items in this preview category.</div></main>
+<footer>© 2026 VEDACHARYA • Favourites preview</footer>
+<script>
+const tabs=[...document.querySelectorAll('.tab')],items=[...document.querySelectorAll('.item')],empty=document.getElementById('empty');
+function update(filter){let visible=0;items.forEach(item=>{const show=filter==='all'||item.dataset.kind===filter;item.style.display=show?'block':'none';if(show)visible++});empty.style.display=visible?'none':'block'}
+tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>t.classList.remove('active'));tab.classList.add('active');update(tab.dataset.filter)}));
+items.forEach(item=>item.querySelector('.remove').addEventListener('click',()=>{item.remove();update(document.querySelector('.tab.active').dataset.filter)}));
+</script></body></html>
