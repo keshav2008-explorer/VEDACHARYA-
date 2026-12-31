@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Pandit Registration</title>
+<style>
+:root{--maroon:#651c25;--maroon2:#842b32;--saffron:#d88a24;--cream:#fff9ef;--ink:#35251f;--muted:#786b60;--line:#eadcc9;--white:#fff;--green:#286747}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}a{color:inherit;text-decoration:none}.topbar{background:var(--maroon);color:#fff;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:23px;letter-spacing:2px;font-weight:bold}.brand small{display:block;font:10px Arial,sans-serif;letter-spacing:3px;color:#f0c77e;margin-top:3px}.nav{display:flex;gap:22px;font:13px Arial,sans-serif}.nav a:hover{color:#ffd18a}.hero{background:linear-gradient(115deg,#5b1721,#812c31);color:white;padding:48px 6% 42px;position:relative;overflow:hidden}.hero:after{content:'ॐ';position:absolute;right:8%;top:-30px;font-size:190px;color:#fff;opacity:.06}.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;color:#f2c477;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,48px);font-weight:normal;margin:12px 0}.hero p{max-width:620px;line-height:1.7;color:#f7e9dc;margin:0}.wrap{max-width:980px;margin:-18px auto 55px;padding:0 18px;position:relative}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 14px 40px #4c20100d;padding:28px}.notice{background:#fff5e4;border-left:4px solid var(--saffron);padding:12px 15px;font:13px/1.55 Arial,sans-serif;color:#61452a;border-radius:5px;margin-bottom:25px}.section{margin:28px 0 12px;color:var(--maroon);font-size:20px;border-bottom:1px solid var(--line);padding-bottom:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font:600 12px Arial,sans-serif;color:#55443a}input,select,textarea{width:100%;border:1px solid #ddcfbd;border-radius:7px;padding:12px 13px;background:#fffdfa;color:var(--ink);font:14px Arial,sans-serif;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--saffron);box-shadow:0 0 0 3px #d88a241c}textarea{min-height:90px;resize:vertical}.hint{font:11px Arial,sans-serif;color:var(--muted)}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:7px;padding:13px 22px;background:var(--maroon);color:white;font:600 13px Arial,sans-serif;cursor:pointer}.btn:hover{background:var(--maroon2)}.btn.secondary{background:#f5eadb;color:var(--maroon);border:1px solid var(--line)}.status{font:13px Arial,sans-serif;color:var(--green);min-height:18px}.foot{text-align:center;padding:25px;color:#806f62;font:12px Arial,sans-serif}.required{color:#a33}.preview{display:none;background:#f0f7f1;border:1px solid #cfe2d2;color:#24583b;padding:12px;border-radius:7px;font:13px Arial,sans-serif;margin-top:15px}
+@media(max-width:650px){.nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}.nav a{font-size:11px}.topbar{padding:13px 5%}.brand{font-size:19px}.hero{padding:38px 6%}.panel{padding:19px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">VEDACHARYA<small>KNOWLEDGE • TRADITION • SERVICE</small></a><nav class="nav"><a href="index.html">Home</a><a href="#registration">Register</a><a href="#about">About</a></nav></header>
+<section class="hero"><div class="eyebrow">Join our Vedic community</div><h1>Pandit Registration</h1><p>Apni vidya, anubhav aur seva ko VEDACHARYA par parichit karayein. Apni jaankari bharein; aapka profile preview yahin taiyaar hoga.</p></section>
+<main class="wrap" id="registration"><form class="panel" id="panditForm">
+<div class="notice"><strong>Prototype notice:</strong> Yeh abhi frontend registration form hai. Submit karne par data kisi server par save nahi hota. Backend connect hone ke baad real registration enable hoga.</div>
+<h2 class="section">Personal Details</h2><div class="grid">
+<div class="field"><label for="name">Full Name <span class="required">*</span></label><input id="name" required placeholder="Your full name"></div>
+<div class="field"><label for="photo">Profile Photo (optional)</label><input id="photo" type="file" accept="image/*"><span class="hint">Image selection is for this demo only.</span></div>
+<div class="field"><label for="email">Email Address <span class="required">*</span></label><input id="email" type="email" required placeholder="name@example.com"></div>
+<div class="field"><label for="phone">Mobile Number <span class="required">*</span></label><input id="phone" type="tel" required inputmode="tel" placeholder="10-digit mobile number"></div>
+<div class="field"><label for="state">State <span class="required">*</span></label><input id="state" required placeholder="Your state"></div>
+<div class="field"><label for="district">District <span class="required">*</span></label><input id="district" required placeholder="Your district"></div>
+<div class="field full"><label for="address">Full Address</label><textarea id="address" placeholder="House / street / town / PIN code"></textarea></div>
+</div>
+<h2 class="section">Vedic Education & Experience</h2><div class="grid">
+<div class="field"><label for="veda">Veda / Shakha studied</label><select id="veda"><option value="">Select (if applicable)</option><option>Rigveda</option><option>Yajurveda</option><option>Samaveda</option><option>Atharvaveda</option><option>Other / Multiple</option></select></div>
+<div class="field"><label for="gurukul">Gurukul / Ved Pathshala</label><input id="gurukul" placeholder="Institution name"></div>
+<div class="field"><label for="experience">Years of experience</label><input id="experience" type="number" min="0" max="80" placeholder="e.g. 8"></div>
+<div class="field"><label for="languages">Languages known</label><input id="languages" placeholder="Hindi, Sanskrit, Marathi..."></div>
+<div class="field full"><label for="speciality">Pooja / Ritual Speciality</label><textarea id="speciality" placeholder="Describe the poojas or Vedic services you perform"></textarea></div>
+<div class="field full"><label for="bio">About yourself</label><textarea id="bio" placeholder="A short introduction about your learning and experience"></textarea></div>
+</div>
+<div class="actions"><button class="btn" type="submit">Preview Registration</button><button class="btn secondary" type="reset">Clear Form</button><span class="status" id="status" aria-live="polite"></span></div><div class="preview" id="preview" aria-live="polite"></div>
+</form></main><footer class="foot" id="about">© 2026 VEDACHARYA · Preserving Vedic knowledge and connecting communities.</footer>
+<script>
+document.getElementById('panditForm').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('name').value.trim();const email=document.getElementById('email').value.trim();const phone=document.getElementById('phone').value.trim();const state=document.getElementById('state').value.trim();const district=document.getElementById('district').value.trim();const box=document.getElementById('preview');box.textContent='Registration preview ready for '+name+'. Contact: '+email+' · '+phone+' · '+district+', '+state+'. No information has been uploaded or saved.';box.style.display='block';document.getElementById('status').textContent='Preview generated.';});
+document.getElementById('panditForm').addEventListener('reset',function(){document.getElementById('preview').style.display='none';document.getElementById('status').textContent='';});
+</script></body></html>
