@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pooja Booking | VEDACHARYA</title>
+<style>
+:root{--maroon:#641b27;--saffron:#d58a25;--cream:#fff8eb;--ink:#35251f;--muted:#78685e;--line:#eadbc5}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:var(--maroon);color:white;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:25px;font-weight:bold;letter-spacing:1px;color:#ffe2a9}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font:15px Arial,sans-serif}nav a:hover{color:#ffd18a}
+.hero{text-align:center;padding:40px 6%;background:linear-gradient(135deg,#fff4dc,#f5dfbd)}.eyebrow{font:bold 13px Arial,sans-serif;letter-spacing:2px;color:var(--maroon)}h1{font-size:clamp(32px,5vw,45px);color:var(--maroon);margin:10px 0}.hero p{max-width:700px;margin:auto;color:#655044;line-height:1.6}
+main{max-width:980px;margin:28px auto;padding:0 20px}.notice{background:#fff1d5;border:1px solid #e8c98d;border-radius:12px;padding:13px 16px;color:#67451c;font:14px/1.5 Arial,sans-serif;margin-bottom:20px}
+.layout{display:grid;grid-template-columns:1.5fr .8fr;gap:20px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 18px #4a2b1010}.panel h2{color:var(--maroon);margin:0 0 18px;font-size:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field.full{grid-column:1/-1}label{display:block;font:600 13px Arial,sans-serif;color:#5a453a;margin-bottom:7px}input,select,textarea{width:100%;padding:12px;border:1px solid #d9c8b3;border-radius:9px;background:#fffdf9;font:14px Arial,sans-serif;color:var(--ink)}textarea{min-height:82px;resize:vertical}.hint{font:12px Arial,sans-serif;color:var(--muted);margin-top:6px}.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}button{border:0;border-radius:9px;background:var(--maroon);color:white;padding:13px 19px;font-weight:bold;cursor:pointer}button:hover{background:#842b38}.secondary{background:#f5e8d6;color:var(--maroon)}
+.summary{background:linear-gradient(145deg,#fff2d9,#fffaf0);border:1px solid #e8d1a9;border-radius:14px;padding:18px}.summary h3{margin:0 0 12px;color:var(--maroon);font-size:20px}.summary p{font:14px/1.55 Arial,sans-serif;color:#66574c}.summary ul{padding-left:19px;font:14px/1.8 Arial,sans-serif;color:#66574c}.summary .small{font-size:12px;color:#897767}
+#result{display:none;margin-top:18px;padding:15px;border-radius:10px;background:#f1f7ed;border:1px solid #cbdcbd;color:#31502b;font:14px/1.5 Arial,sans-serif}
+footer{text-align:center;padding:30px 15px;color:#806e61;font:13px Arial,sans-serif}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:17px}}
+</style></head>
+<body>
+<header><div class="brand">🪔 VEDACHARYA</div><nav><a href="index.html">Home</a><a href="pooja-explorer.html">Explore Poojas</a><a href="pandit-search.html">Find a Pandit</a><a href="yajman-registration.html">Yajman Registration</a></nav></header>
+<section class="hero"><div class="eyebrow">PLAN YOUR SACRED OCCASION</div><h1>Pooja Booking Request</h1><p>Share the basic details of your pooja requirement. This demo shows how a booking request form will work.</p></section>
+<main>
+<div class="notice"><strong>Demo only:</strong> This form does not send a booking or save personal details. Do not enter sensitive information. Real Pandit selection, price confirmation and booking will be added with the backend.</div>
+<div class="layout">
+<section class="panel"><h2>Booking Details</h2>
+<form id="bookingForm">
+<div class="grid">
+<div class="field"><label for="name">Yajman name *</label><input id="name" name="name" required maxlength="70" placeholder="Enter your name"></div>
+<div class="field"><label for="pooja">Select pooja *</label><select id="pooja" required><option value="">Choose a pooja</option><option>Satyanarayan Katha</option><option>Griha Pravesh</option><option>Rudrabhishek</option><option>Lakshmi Pooja</option><option>Namkaran Sanskar</option><option>Vivah Sanskar</option><option>Other</option></select></div>
+<div class="field"><label for="date">Preferred date *</label><input id="date" type="date" required></div>
+<div class="field"><label for="time">Preferred time</label><select id="time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Flexible</option></select></div>
+<div class="field"><label for="state">State *</label><select id="state" required><option value="">Select state</option><option>Maharashtra</option><option>Uttar Pradesh</option><option>Delhi</option><option>Karnataka</option><option>Gujarat</option><option>Other</option></select></div>
+<div class="field"><label for="city">City / district *</label><input id="city" required maxlength="70" placeholder="Enter city or district"></div>
+<div class="field full"><label for="location">General area (optional)</label><input id="location" maxlength="100" placeholder="Example: Andheri, Mumbai"></div>
+<div class="field"><label for="language">Preferred language</label><select id="language"><option>Hindi</option><option>Marathi</option><option>English</option><option>Sanskrit</option><option>Kannada</option><option>Other</option></select></div>
+<div class="field"><label for="pandit">Pandit preference</label><select id="pandit"><option>No preference</option><option>I have a Pandit in mind</option><option>Help me find a Pandit</option></select></div>
+<div class="field full"><label for="notes">Additional requirements (optional)</label><textarea id="notes" maxlength="350" placeholder="Mention any general arrangements or tradition preferences. Avoid private or sensitive details."></textarea><div class="hint">Maximum 350 characters.</div></div>
+</div>
+<div class="actions"><button type="submit">Preview Request</button><button type="reset" class="secondary">Clear form</button></div>
+</form><div id="result" role="status"></div>
+</section>
+<aside class="summary"><h3>How booking will work</h3><ul><li>Choose your pooja and preferred date.</li><li>Share the city and general area.</li><li>VEDACHARYA will help match a suitable Pandit.</li><li>Confirm availability and charges before booking.</li></ul><p><strong>Transparent charges</strong><br>Final Pandit dakshina, travel and platform charges will be shown clearly before confirmation.</p><p class="small">No booking is confirmed on this demo page. A real request system will be connected later.</p></aside>
+</div></main>
+<footer>© 2026 VEDACHARYA · Preserving traditions with thoughtful guidance</footer>
+<script>
+const dateInput=document.getElementById('date');
+const now=new Date();const localToday=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);dateInput.min=localToday;
+const form=document.getElementById('bookingForm'),result=document.getElementById('result');
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const name=document.getElementById('name').value.trim(),pooja=document.getElementById('pooja').value,date=document.getElementById('date').value,city=document.getElementById('city').value.trim();result.innerHTML='<strong>Request preview ready!</strong><br>'+name.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+' · '+pooja+'<br>Preferred date: '+date+'<br>Location: '+city.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'<br><span>This is only a local preview. Nothing has been sent or saved.</span>';result.style.display='block';result.scrollIntoView({behavior:'smooth',block:'nearest'});});
+form.addEventListener('reset',()=>{result.style.display='none';});
+</script></body></html>
