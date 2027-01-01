@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puja Booking | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#38231e;font-family:Georgia,serif;line-height:1.6}
+header{background:linear-gradient(120deg,#501b18,#a64b20);color:white;text-align:center;padding:28px 15px}
+header h1{margin:0;letter-spacing:3px}
+nav{background:#501b18;text-align:center;padding:12px}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+main{max-width:850px;margin:30px auto;padding:20px}
+.panel{background:white;padding:25px;border-radius:14px;box-shadow:0 5px 20px #501b1815}
+h2,h3{color:#7b251d}
+label{display:block;font-weight:bold;margin:15px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddcdb8;border-radius:7px;background:#fffdf9;font-family:Georgia,serif}
+textarea{resize:vertical}
+.section{margin-top:25px;padding-top:15px;border-top:1px solid #ead8bd}
+.option{background:#fffaf0;padding:14px;border-radius:9px;margin-top:12px}
+.option label{font-weight:normal;margin:7px 0}
+.option input[type=radio]{width:auto;margin-right:8px}
+button{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;border:0;padding:13px 22px;border-radius:7px;cursor:pointer;font-family:Georgia,serif;margin-top:20px}
+.note{background:#fff3dc;padding:14px;border-left:4px solid #d59a36;margin-top:20px}
+#supportInfo{color:#725b50;font-size:14px}
+footer{text-align:center;background:#501b18;color:#f5dfbd;padding:20px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Puja Booking Request</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="pandit-search.html">Find Pandit</a>
+<a href="my-bookings.html">My Bookings</a>
+</nav>
+
+<main>
+<div class="panel">
+
+<h2>Book Your Puja 🙏</h2>
+<p>Enter your ceremony details and Pandit requirements.</p>
+
+<form id="bookingForm">
+
+<div class="section">
+<h3>1. Yajman Details</h3>
+
+<label>Full Name</label>
+<input type="text" placeholder="Enter your name" required>
+
+<label>Mobile Number</label>
+<input type="tel" placeholder="Enter mobile number" required>
+
+<label>City / Location</label>
+<input type="text" placeholder="Enter your location" required>
+</div>
+
+<div class="section">
+<h3>2. Puja Details</h3>
+
+<label>Select Puja</label>
+<select required>
+<option value="">Choose Puja</option>
+<option>Ganesh Puja</option>
+<option>Satyanarayan Puja</option>
+<option>Griha Pravesh Puja</option>
+<option>Navgraha Shanti</option>
+<option>Rudrabhishek</option>
+<option>Other</option>
+</select>
+
+<label>Preferred Puja Date</label>
+<input type="date" required>
+
+<label>Preferred Time</label>
+<input type="time" required>
+
+<label>Additional Requirements</label>
+<textarea rows="3" placeholder="Mention ceremony details or special requirements"></textarea>
+</div>
+
+<div class="section">
+<h3>3. Puja Venue</h3>
+
+<label>Select Venue</label>
+<select required>
+<option value="">Choose venue</option>
+<option>Yajman's Home</option>
+<option>Temple (subject to permission)</option>
+<option>Society / Community Hall</option>
+<option>Other mutually agreed venue</option>
+</select>
+
+<label>Complete Venue Address</label>
+<textarea rows="3" placeholder="Enter complete address" required></textarea>
+</div>
+
+<div class="section">
+<h3>4. Pandit Requirements</h3>
+
+<label>How many Pandits are required?</label>
+<select id="panditCount">
+<option value="1">1 Pandit</option>
+<option value="2">2 Pandits</option>
+<option value="3">3 Pandits</option>
+<option value="4">4 Pandits</option>
+<option value="5">5 Pandits</option>
+<option value="6">6 Pandits</option>
+<option value="7">7 Pandits</option>
+<option value="8">8 Pandits</option>
+<option value="9">9 Pandits</option>
+<option value="10">10 Pandits</option>
+</select>
+
+<div class="option">
+<strong>Main Pandit Selection</strong>
+<p>Who should lead your puja?</p>
+
+<label>
+<input type="radio" name="mainChoice" value="self" checked>
+I want to select my Main Pandit.
+</label>
+
+<label>
+<input type="radio" name="mainChoice" value="platform">
+Suggest a suitable Main Pandit through VEDACHARYA.
+</label>
+
+<div id="mainSelection">
+<label>Preferred Main Pandit</label>
+<input type="text" placeholder="Enter Pandit name or preferred Pandit">
+<p id="supportInfo">You can select your preferred Main Pandit from the verified Pandit list once the booking system is connected.</p>
+</div>
+</div>
+
+<div class="option">
+<strong>Supporting Pandits</strong>
+<p id="supportCount">Supporting Pandits required: 0</p>
+
+<label>
+<input type="radio" name="supportChoice" value="self" checked>
+I want to choose supporting Pandits.
+</label>
+
+<label>
+<input type="radio" name="supportChoice" value="platform">
+VEDACHARYA / Main Pandit can arrange supporting Pandits.
+</label>
+
+<p id="supportInfo2">
+Supporting Pandit profiles and availability will be shown after backend integration.
+</p>
+</div>
+</div>
+
+<div class="section">
+<h3>5. Final Booking Request</h3>
+
+<label>Any other instructions?</label>
+<textarea rows="3" placeholder="Write additional requirements here"></textarea>
+
+<button type="submit">Submit Booking Request</button>
+</div>
+
+<div class="note">
+<strong>Booking Confirmation:</strong>
+Your request is not an official booking confirmation. All selected Pandits must confirm their availability. VEDACHARYA will then send an official WhatsApp confirmation to both the Yajman and the Pandits.
+</div>
+
+<div class="note">
+<strong>Demo Notice:</strong> This form is currently frontend-only. It does not send or store booking information. Real Pandit selection, availability checking and booking submission will work after backend integration.
+</div>
+
+</form>
+</div>
+</main>
+
+<footer>
+<p>© 2027 VEDACHARYA. All Rights Reserved.</p>
+</footer>
+
+<script>
+const count = document.getElementById("panditCount");
+const supportCount = document.getElementById("supportCount");
+const mainSelection = document.getElementById("mainSelection");
+
+function updatePandits(){
+ const total = Number(count.value);
+ supportCount.textContent =
+ "Supporting Pandits required: " + (total - 1);
+}
+
+count.addEventListener("change",updatePandits);
+
+document.querySelectorAll('input[name="mainChoice"]').forEach(radio=>{
+ radio.addEventListener("change",()=>{
+  mainSelection.style.display =
+   document.querySelector('input[name="mainChoice"]:checked').value === "self"
+   ? "block" : "none";
+ });
+});
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ alert("This is a frontend demo. Real booking submission will be enabled after backend integration.");
+});
+
+updatePandits();
+</script>
+
+</body>
+</html>
