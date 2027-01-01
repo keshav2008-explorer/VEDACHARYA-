@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Yajman Profile Settings</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:#fffaf0;
+ color:#501b18;
+}
+header{
+ background:linear-gradient(135deg,#7b251d,#a64b20);
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+}
+nav{
+ background:#501b18;
+ padding:13px;
+ text-align:center;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:0 9px;
+ font-size:14px;
+}
+main{
+ max-width:850px;
+ margin:30px auto;
+ padding:20px;
+}
+.panel{
+ background:white;
+ border:1px solid #ead8b9;
+ border-radius:14px;
+ padding:22px;
+ margin-bottom:20px;
+}
+h2{color:#7b251d}
+label{
+ display:block;
+ margin-top:14px;
+ font-weight:bold;
+}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ margin-top:7px;
+ border:1px solid #d8c5a6;
+ border-radius:8px;
+ font-family:Arial,sans-serif;
+}
+button{
+ background:#7b251d;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:8px;
+ margin-top:17px;
+ cursor:pointer;
+}
+button:hover{background:#a64b20}
+.note{
+ background:#fff4dc;
+ border-left:4px solid #d59a36;
+ padding:13px;
+ border-radius:7px;
+ line-height:1.5;
+}
+.small{font-size:13px;color:#755b50}
+footer{
+ background:#501b18;
+ color:white;
+ text-align:center;
+ padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🕉 VEDACHARYA</h1>
+ <p>Yajman Profile Settings</p>
+</header>
+
+<nav>
+ <a href="index.html">Home</a>
+ <a href="yajman-dashboard.html">Dashboard</a>
+ <a href="my-bookings.html">My Bookings</a>
+ <a href="yajman-tracking.html">Track Booking</a>
+</nav>
+
+<main>
+
+<section class="panel">
+ <h2>Personal Information</h2>
+ <p>Apni basic profile details enter karein.</p>
+
+ <label>Full Name</label>
+ <input type="text" placeholder="Enter your full name">
+
+ <label>Email Address</label>
+ <input type="email" placeholder="Enter email address">
+
+ <label>Mobile Number</label>
+ <input type="tel" placeholder="Enter mobile number">
+
+ <label>City</label>
+ <input type="text" placeholder="Enter city">
+
+ <label>State</label>
+ <input type="text" placeholder="Enter state">
+
+ <label>Address</label>
+ <textarea rows="3" placeholder="Enter your address"></textarea>
+</section>
+
+<section class="panel">
+ <h2>Puja Preferences</h2>
+
+ <label>Preferred Puja Venue</label>
+ <select>
+  <option>Home</option>
+  <option>Temple (subject to permission)</option>
+  <option>Society / Community Hall</option>
+  <option>Other</option>
+ </select>
+
+ <label>Preferred Language</label>
+ <select>
+  <option>Hindi</option>
+  <option>Sanskrit</option>
+  <option>Marathi</option>
+  <option>English</option>
+  <option>Other</option>
+ </select>
+
+ <label>Preferred Pandit Coordination</label>
+ <select>
+  <option>Main Pandit coordinates the team</option>
+  <option>Ask VEDACHARYA for assistance</option>
+ </select>
+
+ <label>Additional Preferences</label>
+ <textarea rows="4" placeholder="Enter your Puja preferences"></textarea>
+</section>
+
+<section class="panel">
+ <h2>Save Profile</h2>
+
+ <div class="note">
+  This is a frontend demo. Profile details are not saved or
+  transmitted. Real profile editing will require secure login
+  and backend integration.
+ </div>
+
+ <button onclick="alert('Demo only: Profile has not been saved.')">
+  Save Profile
+ </button>
+</section>
+
+<section class="panel">
+ <h2>Account Safety</h2>
+ <ul>
+  <li>Apna password aur OTP kisi ke saath share na karein.</li>
+  <li>Personal details sirf official secure platform par update karein.</li>
+  <li>Profile information ko accurate rakhein.</li>
+  <li>Account-related issue ke liye official support se contact karein.</li>
+ </ul>
+</section>
+
+</main>
+
+<footer>
+ <p>© 2027 VEDACHARYA | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
