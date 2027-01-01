@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Pandit Team</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:#fffaf0;
+ color:#501b18;
+}
+header{
+ background:linear-gradient(135deg,#7b251d,#a64b20);
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+}
+header h1{margin:0;font-size:30px}
+nav{
+ background:#501b18;
+ padding:13px;
+ text-align:center;
+}
+nav a{
+ color:#fff;
+ text-decoration:none;
+ margin:0 9px;
+ font-size:14px;
+}
+main{
+ max-width:900px;
+ margin:30px auto;
+ padding:25px;
+}
+.panel{
+ background:white;
+ border:1px solid #ead8b9;
+ border-radius:15px;
+ padding:22px;
+ margin-bottom:20px;
+ box-shadow:0 4px 14px #501b1810;
+}
+h2{color:#7b251d}
+label{
+ display:block;
+ margin-top:13px;
+ font-weight:bold;
+}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ margin-top:7px;
+ border:1px solid #d8c5a6;
+ border-radius:8px;
+ font-family:Arial;
+}
+button{
+ background:#7b251d;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:8px;
+ cursor:pointer;
+ margin-top:15px;
+}
+button:hover{background:#a64b20}
+.note{
+ background:#fff4dc;
+ border-left:4px solid #d59a36;
+ padding:12px;
+ border-radius:6px;
+ line-height:1.5;
+}
+.member{
+ border:1px solid #ead8b9;
+ border-radius:10px;
+ padding:14px;
+ margin-top:12px;
+}
+.member strong{color:#7b251d}
+.small{font-size:13px;color:#755b50}
+footer{
+ background:#501b18;
+ color:white;
+ text-align:center;
+ padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🕉 VEDACHARYA</h1>
+ <p>Pandit Team Management</p>
+</header>
+
+<nav>
+ <a href="index.html">Home</a>
+ <a href="pandit-dashboard.html">Dashboard</a>
+ <a href="pooja-booking2.html">Book Puja</a>
+ <a href="support-contact.html">Support</a>
+</nav>
+
+<main>
+
+ <section class="panel">
+  <h2>Main Pandit – Team Coordination</h2>
+  <p>
+   Main Pandit apni Puja team ke Supporting Pandits ko
+   coordinate karega aur sabhi ki availability confirm karega.
+  </p>
+  <div class="note">
+   Main Pandit team coordination ke liye responsible hoga.
+   Final booking confirmation VEDACHARYA verification ke baad hi hogi.
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Booking Details</h2>
+
+  <label>Booking ID</label>
+  <input type="text" placeholder="Example: VEDA-1001">
+
+  <label>Puja Name</label>
+  <input type="text" placeholder="Enter Puja name">
+
+  <label>Puja Date</label>
+  <input type="date">
+
+  <label>Total Pandits Required</label>
+  <select id="total" onchange="updateCount()">
+   <option value="1">1 Pandit</option>
+   <option value="2">2 Pandits</option>
+   <option value="3">3 Pandits</option>
+   <option value="4">4 Pandits</option>
+   <option value="5">5 Pandits</option>
+   <option value="6">6 Pandits</option>
+   <option value="7">7 Pandits</option>
+   <option value="8">8 Pandits</option>
+   <option value="9">9 Pandits</option>
+   <option value="10">10 Pandits</option>
+  </select>
+
+  <p id="count" class="note">Supporting Pandits: 0</p>
+ </section>
+
+ <section class="panel">
+  <h2>Supporting Pandit Details</h2>
+  <p class="small">
+   Supporting Pandits ki details Main Pandit yahan note kar sakta hai.
+  </p>
+
+  <div id="members">
+   <div class="member">
+    <label>Supporting Pandit Name</label>
+    <input type="text" placeholder="Pandit name">
+
+    <label>Contact Number</label>
+    <input type="tel" placeholder="Contact number">
+
+    <label>Availability</label>
+    <select>
+     <option>Not Confirmed</option>
+     <option>Available</option>
+     <option>Unavailable</option>
+    </select>
+   </div>
+  </div>
+
+  <button onclick="addMember()">+ Add Supporting Pandit</button>
+ </section>
+
+ <section class="panel">
+  <h2>Team Coordination Notes</h2>
+
+  <label>Instructions for Supporting Pandits</label>
+  <textarea rows="4" placeholder="Enter coordination instructions"></textarea>
+
+  <label>Team Status</label>
+  <select>
+   <option>Team Formation Pending</option>
+   <option>Waiting for Availability</option>
+   <option>All Pandits Confirmed</option>
+  </select>
+
+  <button onclick="demoMessage()">Save Team Details</button>
+
+  <p class="small">
+   Demo only: details are not saved or sent to anyone.
+   Backend connection will be required for real team management.
+  </p>
+ </section>
+
+</main>
+
+<footer>
+ <p>© 2027 VEDACHARYA | Multi-Pandit Coordination</p>
+</footer>
+
+<script>
+function updateCount(){
+ const total = Number(document.getElementById("total").value);
+ document.getElementById("count").innerText =
+ "Supporting Pandits: " + (total - 1);
+}
+
+function addMember(){
+ const total = Number(document.getElementById("total").value);
+ const members = document.getElementById("members");
+
+ if(members.children.length >= total - 1){
+  alert("Required Supporting Pandit limit reached.");
+  return;
+ }
+
+ const div = document.createElement("div");
+ div.className = "member";
+ div.innerHTML = `
+  <label>Supporting Pandit Name</label>
+  <input type="text" placeholder="Pandit name">
+  <label>Contact Number</label>
+  <input type="tel" placeholder="Contact number">
+  <label>Availability</label>
+  <select>
+   <option>Not Confirmed</option>
+   <option>Available</option>
+   <option>Unavailable</option>
+  </select>
+ `;
+ members.appendChild(div);
+}
+
+function demoMessage(){
+ alert("Demo only: Team details are not saved. Backend connection is required.");
+}
+</script>
+
+</body>
+</html>
