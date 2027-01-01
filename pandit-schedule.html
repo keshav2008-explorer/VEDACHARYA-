@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Pandit Schedule</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:#fffaf0;
+ color:#501b18;
+}
+header{
+ background:linear-gradient(135deg,#7b251d,#a64b20);
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+}
+nav{
+ background:#501b18;
+ padding:13px;
+ text-align:center;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:0 9px;
+ font-size:14px;
+}
+main{
+ max-width:900px;
+ margin:30px auto;
+ padding:20px;
+}
+.panel{
+ background:white;
+ border:1px solid #ead8b9;
+ border-radius:14px;
+ padding:22px;
+ margin-bottom:20px;
+}
+h2{color:#7b251d}
+label{
+ display:block;
+ margin-top:13px;
+ font-weight:bold;
+}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ margin-top:7px;
+ border:1px solid #d8c5a6;
+ border-radius:8px;
+}
+button{
+ background:#7b251d;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:8px;
+ margin-top:15px;
+ cursor:pointer;
+}
+button:hover{background:#a64b20}
+.event{
+ border:1px solid #ead8b9;
+ border-left:5px solid #d59a36;
+ border-radius:9px;
+ padding:15px;
+ margin-top:13px;
+}
+.note{
+ background:#fff4dc;
+ padding:13px;
+ border-radius:8px;
+ line-height:1.5;
+}
+.small{font-size:13px;color:#755b50}
+footer{
+ background:#501b18;
+ color:white;
+ text-align:center;
+ padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🕉 VEDACHARYA</h1>
+ <p>Pandit Schedule & Availability</p>
+</header>
+
+<nav>
+ <a href="index.html">Home</a>
+ <a href="pandit-dashboard.html">Dashboard</a>
+ <a href="pandit-team.html">My Team</a>
+ <a href="my-bookings.html">Bookings</a>
+</nav>
+
+<main>
+
+<section class="panel">
+ <h2>My Availability</h2>
+ <p>Apni Puja availability ki details enter karein.</p>
+
+ <label>Date</label>
+ <input type="date" id="date">
+
+ <label>Availability Status</label>
+ <select id="status">
+  <option>Available</option>
+  <option>Unavailable</option>
+  <option>Limited Availability</option>
+ </select>
+
+ <label>Time Details</label>
+ <input type="text" id="time" placeholder="Example: 8 AM to 2 PM">
+
+ <button onclick="demo()">Update Availability</button>
+ <p class="small">Demo only: Availability server par save nahi hoti.</p>
+</section>
+
+<section class="panel">
+ <h2>Upcoming Puja Schedule</h2>
+
+ <div class="event">
+  <strong>Example Booking – VEDA-1001</strong>
+  <p>Puja: Satyanarayan Puja</p>
+  <p>Date: To be confirmed</p>
+  <p>Role: Main Pandit</p>
+  <p>Status: Sample entry</p>
+ </div>
+
+ <div class="event">
+  <strong>Example Booking – VEDA-1002</strong>
+  <p>Puja: Griha Pravesh</p>
+  <p>Date: To be confirmed</p>
+  <p>Role: Supporting Pandit</p>
+  <p>Status: Sample entry</p>
+ </div>
+
+ <div class="note">
+  Real bookings backend connect hone ke baad automatically yahan show hongi.
+ </div>
+</section>
+
+<section class="panel">
+ <h2>Team Coordination Reminder</h2>
+ <ul>
+  <li>Main Pandit supporting Pandits ki availability confirm karega.</li>
+  <li>Team ko Puja date, venue aur reporting time batayega.</li>
+  <li>Availability change hone par VEDACHARYA ko inform karega.</li>
+  <li>Final booking confirmation VEDACHARYA verification ke baad hi hogi.</li>
+ </ul>
+</section>
+
+</main>
+
+<footer>
+ <p>© 2027 VEDACHARYA | All Rights Reserved</p>
+</footer>
+
+<script>
+function demo(){
+ const date=document.getElementById("date").value;
+ const status=document.getElementById("status").value;
+ const time=document.getElementById("time").value;
+
+ if(!date){
+  alert("Please select a date.");
+  return;
+ }
+ alert("Demo only. Your availability has not been saved.");
+}
+</script>
+
+</body>
+</html>
