@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Booking Tracking</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:#fffaf0;
+ color:#501b18;
+}
+header{
+ background:linear-gradient(135deg,#7b251d,#a64b20);
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+}
+nav{
+ background:#501b18;
+ padding:13px;
+ text-align:center;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:0 9px;
+ font-size:14px;
+}
+main{
+ max-width:850px;
+ margin:30px auto;
+ padding:20px;
+}
+.panel{
+ background:white;
+ border:1px solid #ead8b9;
+ border-radius:14px;
+ padding:22px;
+ margin-bottom:20px;
+}
+h2{color:#7b251d}
+label{
+ display:block;
+ margin-top:13px;
+ font-weight:bold;
+}
+input{
+ width:100%;
+ padding:12px;
+ margin-top:7px;
+ border:1px solid #d8c5a6;
+ border-radius:8px;
+}
+button{
+ background:#7b251d;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:8px;
+ margin-top:15px;
+ cursor:pointer;
+}
+button:hover{background:#a64b20}
+.status{
+ padding:14px;
+ background:#fff4dc;
+ border-left:5px solid #d59a36;
+ border-radius:8px;
+ margin:15px 0;
+}
+.step{
+ border:1px solid #ead8b9;
+ border-radius:9px;
+ padding:14px;
+ margin:12px 0;
+}
+.pending{color:#8a6b4b}
+.done{color:#357347}
+.note{
+ background:#fff4dc;
+ padding:13px;
+ border-radius:8px;
+ line-height:1.5;
+}
+.small{font-size:13px;color:#755b50}
+footer{
+ background:#501b18;
+ color:white;
+ text-align:center;
+ padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🕉 VEDACHARYA</h1>
+ <p>Yajman Booking Tracking</p>
+</header>
+
+<nav>
+ <a href="index.html">Home</a>
+ <a href="yajman-dashboard.html">Dashboard</a>
+ <a href="pooja-booking2.html">Book Puja</a>
+ <a href="my-bookings.html">My Bookings</a>
+</nav>
+
+<main>
+
+<section class="panel">
+ <h2>Track Your Puja Booking</h2>
+ <p>Apna Booking ID enter karke booking details check karein.</p>
+
+ <label>Booking ID</label>
+ <input type="text" id="bookingId" placeholder="Example: VEDA-1001">
+
+ <button onclick="trackBooking()">Track Booking</button>
+
+ <div id="result" style="display:none">
+  <div class="status">
+   <strong>Demo Booking Status: Verification Pending</strong>
+   <p id="bookingText"></p>
+  </div>
+ </div>
+ <p class="small">
+  Demo mode: Actual booking data abhi connected nahi hai.
+ </p>
+</section>
+
+<section class="panel">
+ <h2>Booking Progress</h2>
+
+ <div class="step">
+  <strong>1. Booking Request Submitted</strong>
+  <p class="done">Booking request received</p>
+ </div>
+
+ <div class="step">
+  <strong>2. Main Pandit Selection</strong>
+  <p class="pending">Waiting for confirmation</p>
+ </div>
+
+ <div class="step">
+  <strong>3. Supporting Pandit Team</strong>
+  <p class="pending">Team coordination pending</p>
+ </div>
+
+ <div class="step">
+  <strong>4. VEDACHARYA Verification</strong>
+  <p class="pending">Verification pending</p>
+ </div>
+
+ <div class="step">
+  <strong>5. Official Booking Confirmation</strong>
+  <p class="pending">Pending</p>
+ </div>
+
+ <div class="note">
+  Important: Booking tabhi confirmed maani jayegi jab
+  VEDACHARYA ki official WhatsApp confirmation Yajman
+  aur Main Pandit ko mil jayegi.
+ </div>
+</section>
+
+<section class="panel">
+ <h2>Pandit Team Information</h2>
+ <p><strong>Main Pandit:</strong> To be assigned</p>
+ <p><strong>Supporting Pandits:</strong> Team formation pending</p>
+ <p><strong>Total Pandits:</strong> As per Puja requirement</p>
+ <p class="small">
+  Actual verified Pandit details booking confirmation ke baad
+  backend se display hongi.
+ </p>
+</section>
+
+</main>
+
+<footer>
+ <p>© 2027 VEDACHARYA | All Rights Reserved</p>
+</footer>
+
+<script>
+function trackBooking(){
+ const id=document.getElementById("bookingId").value.trim();
+
+ if(!id){
+  alert("Please enter your Booking ID.");
+  return;
+ }
+
+ document.getElementById("result").style.display="block";
+ document.getElementById("bookingText").innerText=
+ "Entered Booking ID: "+id+
+ ". This is a sample status, not a live booking record.";
+}
+</script>
+
+</body>
+</html>
