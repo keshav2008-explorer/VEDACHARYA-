@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Receipt | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#38231e;font-family:Georgia,serif;line-height:1.6}
+header{background:linear-gradient(120deg,#501b18,#a64b20);color:white;text-align:center;padding:28px 15px}
+header h1{margin:0;letter-spacing:3px}
+nav{background:#501b18;text-align:center;padding:12px}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+main{max-width:750px;margin:30px auto;padding:20px}
+.receipt{background:white;border-radius:14px;padding:28px;box-shadow:0 5px 22px #501b1815}
+.top{text-align:center;border-bottom:2px dashed #e5d3b7;padding-bottom:20px}
+.symbol{font-size:38px}
+h2,h3{color:#7b251d}
+.status{display:inline-block;background:#fff0cf;color:#80530b;padding:5px 13px;border-radius:20px;font-size:13px}
+.row{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid #eee5d8}
+.row span:last-child{text-align:right}
+.total{font-weight:bold;color:#7b251d;font-size:18px}
+.notice{background:#fff3dc;padding:14px;border-left:4px solid #d59a36;margin-top:22px}
+button{background:#7b251d;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer;font-family:Georgia,serif;margin:8px 5px 0 0}
+.actions{text-align:center;margin-top:20px}
+footer{text-align:center;background:#501b18;color:#f5dfbd;padding:20px;margin-top:30px}
+@media(max-width:500px){.receipt{padding:18px}.row{font-size:14px}}
+@media print{
+body{background:white}
+nav,.actions,footer{display:none}
+main{margin:0;padding:0}
+.receipt{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Booking Receipt</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="my-bookings.html">My Bookings</a>
+<a href="support-contact.html">Support</a>
+</nav>
+
+<main>
+<div class="receipt">
+
+<div class="top">
+<div class="symbol">🕉️</div>
+<h2>Booking Receipt</h2>
+<p>Thank you for choosing VEDACHARYA.</p>
+<span class="status">DEMO RECEIPT — NOT CONFIRMED</span>
+</div>
+
+<h3>Booking Information</h3>
+<div class="row"><span>Booking ID</span><span>Not Generated</span></div>
+<div class="row"><span>Yajman Name</span><span>Not Available</span></div>
+<div class="row"><span>Pandit Name</span><span>Not Assigned</span></div>
+<div class="row"><span>Puja Name</span><span>Not Selected</span></div>
+<div class="row"><span>Puja Date</span><span>Not Scheduled</span></div>
+<div class="row"><span>Venue</span><span>Not Selected</span></div>
+
+<h3>Payment Summary</h3>
+<div class="row"><span>Puja Service Fee</span><span>₹0.00</span></div>
+<div class="row"><span>Samagri Charges</span><span>₹0.00</span></div>
+<div class="row"><span>Travel Charges</span><span>₹0.00</span></div>
+<div class="row"><span>Other Disclosed Charges</span><span>₹0.00</span></div>
+<div class="row total"><span>Total Amount</span><span>₹0.00</span></div>
+<div class="row"><span>Payment Status</span><span>Not Available</span></div>
+<div class="row"><span>Transaction Reference</span><span>Not Generated</span></div>
+
+<div class="notice">
+<strong>Important Booking Notice</strong>
+<p>This page is a receipt template only. It is not proof of payment or a confirmed booking.</p>
+<p>A booking is officially confirmed only after VEDACHARYA sends its official WhatsApp confirmation to both the Yajman and the Pandit.</p>
+</div>
+
+<div class="actions">
+<button onclick="window.print()">Print Receipt</button>
+<button onclick="location.href='my-bookings.html'">My Bookings</button>
+</div>
+
+</div>
+</main>
+
+<footer>
+<p>© 2027 VEDACHARYA. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
