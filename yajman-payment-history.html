@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Yajman Payment History</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:#fffaf0;
+ color:#501b18;
+}
+header{
+ background:linear-gradient(135deg,#7b251d,#a64b20);
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+}
+nav{
+ background:#501b18;
+ padding:13px;
+ text-align:center;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:0 9px;
+ font-size:14px;
+}
+main{
+ max-width:900px;
+ margin:30px auto;
+ padding:20px;
+}
+.panel{
+ background:white;
+ border:1px solid #ead8b9;
+ border-radius:14px;
+ padding:22px;
+ margin-bottom:20px;
+}
+h2{color:#7b251d}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:13px;
+}
+.card{
+ background:#fff4dc;
+ padding:18px;
+ border-radius:10px;
+ border:1px solid #ead8b9;
+}
+.amount{
+ font-size:25px;
+ font-weight:bold;
+ margin-top:8px;
+ color:#7b251d;
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin-top:15px;
+}
+th,td{
+ border-bottom:1px solid #ead8b9;
+ padding:12px 8px;
+ text-align:left;
+ font-size:14px;
+}
+th{background:#fff4dc}
+label{
+ display:block;
+ margin-top:13px;
+ font-weight:bold;
+}
+input{
+ width:100%;
+ padding:12px;
+ margin-top:7px;
+ border:1px solid #d8c5a6;
+ border-radius:8px;
+}
+button{
+ background:#7b251d;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:8px;
+ margin-top:15px;
+ cursor:pointer;
+}
+button:hover{background:#a64b20}
+.note{
+ background:#fff4dc;
+ padding:13px;
+ border-radius:8px;
+ line-height:1.5;
+}
+.small{font-size:13px;color:#755b50}
+footer{
+ background:#501b18;
+ color:white;
+ text-align:center;
+ padding:20px;
+}
+@media(max-width:600px){
+ table{font-size:12px}
+ th,td{padding:9px 5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🕉 VEDACHARYA</h1>
+ <p>Yajman Payment History</p>
+</header>
+
+<nav>
+ <a href="index.html">Home</a>
+ <a href="yajman-dashboard.html">Dashboard</a>
+ <a href="my-bookings.html">My Bookings</a>
+ <a href="booking-receipt.html">Receipt</a>
+</nav>
+
+<main>
+
+<section class="panel">
+ <h2>Payment Overview</h2>
+
+ <div class="cards">
+  <div class="card">
+   <strong>Total Booking Amount</strong>
+   <div class="amount">₹0</div>
+   <p class="small">Sample value</p>
+  </div>
+
+  <div class="card">
+   <strong>Advance Paid</strong>
+   <div class="amount">₹0</div>
+   <p class="small">Sample value</p>
+  </div>
+
+  <div class="card">
+   <strong>Remaining Amount</strong>
+   <div class="amount">₹0</div>
+   <p class="small">Sample value</p>
+  </div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>Payment History</h2>
+
+ <table>
+  <tr>
+   <th>Booking ID</th>
+   <th>Payment Type</th>
+   <th>Amount</th>
+   <th>Status</th>
+  </tr>
+  <tr>
+   <td>Sample only</td>
+   <td>Advance</td>
+   <td>₹0</td>
+   <td>Not applicable</td>
+  </tr>
+ </table>
+
+ <p class="small">
+  Actual payment records payment provider aur secure backend
+  se verify hone ke baad yahan show honge.
+ </p>
+</section>
+
+<section class="panel">
+ <h2>Payment Breakdown</h2>
+
+ <table>
+  <tr><td>Puja Service Fee</td><td>₹0</td></tr>
+  <tr><td>Samagri Charges</td><td>₹0</td></tr>
+  <tr><td>Travel Charges</td><td>₹0</td></tr>
+  <tr><td>Other Disclosed Charges</td><td>₹0</td></tr>
+  <tr><th>Total Payable</th><th>₹0</th></tr>
+ </table>
+
+ <div class="note">
+  Payment se pehle Yajman ko Main Pandit aur Supporting
+  Pandits ki agreed service fees, samagri, travel aur applicable
+  charges ka clear breakup dikhaya jayega.
+ </div>
+</section>
+
+<section class="panel">
+ <h2>Find Payment Record</h2>
+
+ <label>Enter Booking ID</label>
+ <input id="bookingId" type="text" placeholder="Example: VEDA-1001">
+
+ <button onclick="searchPayment()">Search Payment</button>
+
+ <p id="result" class="small"></p>
+
+ <p class="small">
+  Demo only: Search live payment provider records nahi karta.
+ </p>
+</section>
+
+<section class="panel">
+ <h2>Payment Guidelines</h2>
+ <ul>
+  <li>Payment sirf approved official payment channel se karein.</li>
+  <li>Payment karne se pehle complete price breakup check karein.</li>
+  <li>Payment confirmation aur receipt sambhal kar rakhein.</li>
+  <li>Payment issue hone par VEDACHARYA Support se contact karein.</li>
+  <li>Booking confirmation official WhatsApp message ke baad hi valid hogi.</li>
+ </ul>
+</section>
+
+</main>
+
+<footer>
+ <p>© 2027 VEDACHARYA | All Rights Reserved</p>
+</footer>
+
+<script>
+function searchPayment(){
+ const id=document.getElementById("bookingId").value.trim();
+ const result=document.getElementById("result");
+
+ if(!id){
+  result.innerText="Please enter a Booking ID.";
+  return;
+ }
+
+ result.innerText=
+ "Demo only: No live payment record found or checked for "+id+".";
+}
+</script>
+
+</body>
+</html>
