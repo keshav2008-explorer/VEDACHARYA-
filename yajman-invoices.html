@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoices & Receipts | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#501b18;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:27px 15px}
+header h1{margin:0}
+header p{color:#ffe8bd}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:#fff4dc;text-decoration:none;margin:7px 10px;font-size:14px}
+main{max-width:850px;margin:28px auto;padding:0 15px}
+.panel{background:white;border-radius:14px;padding:23px;margin-bottom:20px;box-shadow:0 4px 15px #501b1812}
+h2{color:#7b251d;margin-top:0}
+.invoice{border:1px solid #eadcc8;border-radius:10px;padding:18px;margin:15px 0}
+.invoice h3{color:#8b351f;margin-top:0}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+td,th{padding:11px 6px;border-bottom:1px solid #eadcc8;text-align:left;font-size:14px}
+.total{font-weight:bold;color:#7b251d}
+.status{display:inline-block;background:#e5f3e5;color:#28602b;padding:5px 10px;border-radius:15px;font-size:12px}
+.note{background:#fff4dc;padding:13px;border-left:4px solid #d59a36;border-radius:7px;line-height:1.5}
+button{background:#7b251d;color:white;border:0;padding:11px 18px;border-radius:8px;cursor:pointer;font-family:inherit}
+footer{text-align:center;background:#501b18;color:#fff4dc;padding:18px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Yajman Invoices & Payment Receipts</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="yajman-dashboard.html">Dashboard</a>
+<a href="my-bookings.html">My Bookings</a>
+<a href="yajman-payment-history.html">Payment History</a>
+<a href="yajman-help.html">Help</a>
+</nav>
+
+<main>
+
+<section class="panel">
+<h2>My Invoices & Receipts</h2>
+<p>Yahan Yajman apni Puja bookings ke invoices aur payment receipts dekh sakta hai.</p>
+<div class="note">
+<strong>Demo Notice:</strong> Neeche sample invoice hai. Actual invoice aur payment receipt successful payment verification ke baad backend se generate hogi.
+</div>
+</section>
+
+<section class="panel">
+<h2>Sample Booking Invoice</h2>
+
+<div class="invoice">
+<h3>VEDACHARYA</h3>
+<p><strong>Invoice Number:</strong> VED-INV-1001</p>
+<p><strong>Booking ID:</strong> VED-BOOK-1001</p>
+<p><strong>Yajman:</strong> Sample Customer</p>
+<p><strong>Puja:</strong> Satyanarayan Puja</p>
+<p><strong>Booking Date:</strong> Sample Date</p>
+<span class="status">Sample Payment Record</span>
+
+<table>
+<tr>
+<th>Description</th>
+<th>Amount</th>
+</tr>
+<tr>
+<td>Pandit Service Fee</td>
+<td>₹3,000</td>
+</tr>
+<tr>
+<td>Puja Samagri</td>
+<td>₹500</td>
+</tr>
+<tr>
+<td>Travel Charges</td>
+<td>₹200</td>
+</tr>
+<tr class="total">
+<td>Total Booking Amount</td>
+<td>₹3,700</td>
+</tr>
+</table>
+
+<h3>Payment Breakdown</h3>
+<table>
+<tr>
+<td>Advance Payment (Illustrative 20%)</td>
+<td>₹740</td>
+</tr>
+<tr>
+<td>Remaining Amount (Illustrative 80%)</td>
+<td>₹2,960</td>
+</tr>
+<tr class="total">
+<td>Total</td>
+<td>₹3,700</td>
+</tr>
+</table>
+
+<p><strong>Payment Status:</strong> Sample Only</p>
+<button type="button" onclick="alert('Demo invoice only. No actual receipt is available.')">View Receipt (Demo)</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Important Payment Details</h2>
+<ul>
+<li>Pandit service fee, samagri aur travel charges alag-alag show honge.</li>
+<li>Applicable taxes aur payment charges, agar hon, clearly disclose kiye jayenge.</li>
+<li>Advance aur remaining payment ka separate record maintain hoga.</li>
+<li>Successful payment verification ke baad receipt generate hogi.</li>
+<li>Refund hone par refund transaction ka record bhi available hoga.</li>
+<li>VEDACHARYA commission ka internal settlement record alag maintain hoga.</li>
+</ul>
+<div class="note">
+<strong>Important:</strong> Payment provider ke approved settlement process ke according Pandits ki agreed fees aur VEDACHARYA commission settle honge. Yajman ko transparent total amount dikhaya jayega.
+</div>
+</section>
+
+<section class="panel">
+<h2>Need Payment Assistance?</h2>
+<p>Payment ya invoice se related help ke liye support centre visit karein.</p>
+<a href="yajman-help.html"><button type="button">Visit Help Centre</button></a>
+</section>
+
+</main>
+
+<footer>
+<p>© 2027 VEDACHARYA. All Rights Reserved.</p>
+<p>Bringing Yajmans and Pandits Together.</p>
+</footer>
+
+</body>
+</html>
