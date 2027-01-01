@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Pandit Help Centre</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:#fffaf0;
+ color:#501b18;
+}
+header{
+ background:linear-gradient(135deg,#7b251d,#a64b20);
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+}
+nav{
+ background:#501b18;
+ padding:13px;
+ text-align:center;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:0 9px;
+ font-size:14px;
+}
+main{
+ max-width:900px;
+ margin:30px auto;
+ padding:20px;
+}
+.panel{
+ background:white;
+ border:1px solid #ead8b9;
+ border-radius:14px;
+ padding:22px;
+ margin-bottom:20px;
+}
+h2{color:#7b251d}
+.help-card{
+ border:1px solid #ead8b9;
+ border-left:5px solid #d59a36;
+ padding:15px;
+ border-radius:9px;
+ margin:12px 0;
+}
+label{
+ display:block;
+ margin-top:13px;
+ font-weight:bold;
+}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ margin-top:7px;
+ border:1px solid #d8c5a6;
+ border-radius:8px;
+ font-family:Arial,sans-serif;
+}
+button{
+ background:#7b251d;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:8px;
+ margin-top:15px;
+ cursor:pointer;
+}
+button:hover{background:#a64b20}
+.note{
+ background:#fff4dc;
+ padding:13px;
+ border-radius:8px;
+ line-height:1.5;
+}
+.small{font-size:13px;color:#755b50}
+footer{
+ background:#501b18;
+ color:white;
+ text-align:center;
+ padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🕉 VEDACHARYA</h1>
+ <p>Pandit Help & Support Centre</p>
+</header>
+
+<nav>
+ <a href="index.html">Home</a>
+ <a href="pandit-dashboard.html">Dashboard</a>
+ <a href="pandit-team.html">My Team</a>
+ <a href="pandit-earnings.html">Earnings</a>
+ <a href="support-contact.html">Contact</a>
+</nav>
+
+<main>
+
+<section class="panel">
+ <h2>Namaste, Pandit Ji</h2>
+ <p>
+ VEDACHARYA Support Centre mein aapka swagat hai.
+ Yahan aap apni booking aur account-related problems ke liye help le sakte hain.
+ </p>
+ <div class="note">
+  Support request submit karne ke liye actual backend connection zaroori hoga.
+  Filhaal ye frontend demo hai.
+ </div>
+</section>
+
+<section class="panel">
+ <h2>How Can We Help?</h2>
+
+ <div class="help-card">
+  <strong>Booking Support</strong>
+  <p>New booking, booking confirmation ya cancellation se judi help.</p>
+ </div>
+
+ <div class="help-card">
+  <strong>Supporting Pandit Coordination</strong>
+  <p>Team availability, member replacement aur coordination issues.</p>
+ </div>
+
+ <div class="help-card">
+  <strong>Payment Support</strong>
+  <p>Commission, settlement aur payment status se judi help.</p>
+ </div>
+
+ <div class="help-card">
+  <strong>Profile & Verification</strong>
+  <p>Profile update, document review aur verification status.</p>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>Submit Support Request</h2>
+
+ <label>Booking ID (if applicable)</label>
+ <input type="text" placeholder="Example: VEDA-1001">
+
+ <label>Support Category</label>
+ <select id="category">
+  <option>Booking Support</option>
+  <option>Team Coordination</option>
+  <option>Payment Support</option>
+  <option>Profile & Verification</option>
+  <option>Technical Issue</option>
+  <option>Other</option>
+ </select>
+
+ <label>Subject</label>
+ <input type="text" id="subject" placeholder="Enter issue subject">
+
+ <label>Describe Your Issue</label>
+ <textarea id="issue" rows="5" placeholder="Explain your issue here..."></textarea>
+
+ <button onclick="submitDemo()">Submit Request</button>
+
+ <p class="small">
+  Demo only: request save ya send nahi hogi.
+  Sensitive personal or banking information mat likhein.
+ </p>
+</section>
+
+<section class="panel">
+ <h2>Support Guidelines</h2>
+ <ul>
+  <li>Booking-related issue mein Booking ID mention karein.</li>
+  <li>Payment query mein relevant transaction reference share karein through secure support channel.</li>
+  <li>Supporting Pandit issue ko Main Pandit ke through coordinate karein.</li>
+  <li>Urgent booking changes VEDACHARYA ko promptly inform karein.</li>
+  <li>Apna password, OTP ya confidential banking details kabhi share na karein.</li>
+ </ul>
+</section>
+
+</main>
+
+<footer>
+ <p>© 2027 VEDACHARYA | All Rights Reserved</p>
+</footer>
+
+<script>
+function submitDemo(){
+ const subject=document.getElementById("subject").value.trim();
+ const issue=document.getElementById("issue").value.trim();
+
+ if(!subject || !issue){
+  alert("Please enter subject and issue details.");
+  return;
+ }
+
+ alert("Demo only: Your support request has not been sent or saved.");
+}
+</script>
+
+</body>
+</html>
