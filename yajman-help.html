@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yajman Help & Support | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#501b18;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:27px 15px}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0;color:#ffe8bd}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:#fff4dc;text-decoration:none;margin:7px 10px;font-size:14px}
+main{max-width:850px;margin:28px auto;padding:0 15px}
+.panel{background:white;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 4px 15px #501b1812}
+h2{color:#7b251d;margin-top:0}
+h3{color:#a64b20;margin-bottom:6px}
+p{line-height:1.6}
+.help-item{border-bottom:1px solid #eadcc8;padding:12px 0}
+.help-item:last-child{border:0}
+a.link{color:#8b351f;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #d8c5a8;border-radius:8px;font-family:inherit}
+button{background:#7b251d;color:white;border:0;padding:12px 20px;border-radius:8px;font-family:inherit;cursor:pointer}
+.note{background:#fff4dc;padding:13px;border-left:4px solid #d59a36;border-radius:7px}
+footer{text-align:center;background:#501b18;color:#fff4dc;padding:18px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Yajman Help & Support Centre</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="yajman-dashboard.html">Dashboard</a>
+<a href="my-bookings.html">My Bookings</a>
+<a href="yajman-notifications.html">Notifications</a>
+<a href="contact-us.html">Contact</a>
+</nav>
+
+<main>
+
+<section class="panel">
+<h2>Namaste, Yajman!</h2>
+<p>VEDACHARYA Help Centre mein aapka swagat hai. Yahan aapko Puja booking, Pandit coordination, payment aur doosri services se judi jaankari milegi.</p>
+<div class="note">
+<strong>Important:</strong> Aapki booking tabhi officially confirmed mani jayegi jab VEDACHARYA ki taraf se Yajman aur Main Pandit dono ko official WhatsApp confirmation bheja jayega.
+</div>
+</section>
+
+<section class="panel">
+<h2>Frequently Asked Questions</h2>
+
+<div class="help-item">
+<h3>1. Puja booking kaise karein?</h3>
+<p>Puja select karein, date aur time choose karein, venue details bharein aur apni preferred Main Pandit ki choice submit karein. Booking request review ke liye bheji jayegi.</p>
+</div>
+
+<div class="help-item">
+<h3>2. Main Pandit kaise select hoga?</h3>
+<p>Yajman available Pandits mein se apna preferred Main Pandit select kar sakta hai ya VEDACHARYA se Pandit suggest karne ki request kar sakta hai.</p>
+</div>
+
+<div class="help-item">
+<h3>3. Agar Puja mein multiple Pandits chahiye toh?</h3>
+<p>Main Pandit required supporting Pandits ko arrange aur coordinate karega. Sabhi required Pandits ki availability confirm hone ke baad hi booking confirmation process aage badhega.</p>
+</div>
+
+<div class="help-item">
+<h3>4. Kya Yajman supporting Pandits se alag-alag baat karega?</h3>
+<p>Nahi. Normal process mein Main Pandit supporting Pandits ke saath coordination karega aur Yajman ko booking ki zaroori updates dega.</p>
+</div>
+
+<div class="help-item">
+<h3>5. Puja kahan ho sakti hai?</h3>
+<p>Yajman Home, Temple ya Other Venue choose kar sakta hai. Temple aur doosre venues ke liye required permission aur suitability confirm karna zaroori hoga.</p>
+</div>
+
+<div class="help-item">
+<h3>6. Payment kaise hoga?</h3>
+<p>Payment method aur advance amount booking ke samay clearly dikhaya jayega. Actual online payment facility activate hone ke baad hi payment online process hogi.</p>
+</div>
+
+<div class="help-item">
+<h3>7. Booking cancel karne par kya hoga?</h3>
+<p>Cancellation charges Puja ki date aur time se cancellation kitna pehle ki gayi hai, is par depend kar sakte hain. Applicable charges aur refund details payment se pehle dikhayi jayengi.</p>
+</div>
+
+<div class="help-item">
+<h3>8. Booking status kahan check karein?</h3>
+<p>Aap <a class="link" href="yajman-tracking.html">Booking Tracking</a> aur <a class="link" href="my-bookings.html">My Bookings</a> page par status check kar sakte hain.</p>
+</div>
+</section>
+
+<section class="panel">
+<h2>Useful Links</h2>
+<p><a class="link" href="pooja-explorer.html">Explore Pujas</a></p>
+<p><a class="link" href="pooja-booking2.html">Book a Puja</a></p>
+<p><a class="link" href="yajman-tracking.html">Track Booking</a></p>
+<p><a class="link" href="yajman-payment-history.html">Payment History</a></p>
+<p><a class="link" href="cancellation-refund-policy.html">Cancellation & Refund Policy</a></p>
+<p><a class="link" href="contact-us.html">Contact VEDACHARYA</a></p>
+</section>
+
+<section class="panel">
+<h2>Submit a Support Request</h2>
+<p>Apni problem ki details likhein. Filhaal yeh form demo hai; information send ya save nahi hogi.</p>
+
+<form onsubmit="event.preventDefault();alert('This is a demo form. Your request has not been sent. Please use the Contact page for support.');">
+<label>Your Name</label>
+<input type="text" placeholder="Enter your name" required>
+
+<label>Booking ID (if available)</label>
+<input type="text" placeholder="Example: VED-0001">
+
+<label>Issue Category</label>
+<select required>
+<option value="">Select issue</option>
+<option>Booking Related</option>
+<option>Main Pandit / Supporting Pandits</option>
+<option>Payment Related</option>
+<option>Cancellation / Refund</option>
+<option>Puja Venue</option>
+<option>Other</option>
+</select>
+
+<label>Describe Your Issue</label>
+<textarea rows="5" placeholder="Write your issue here..." required></textarea>
+
+<button type="submit">Submit Demo Request</button>
+</form>
+</section>
+
+</main>
+
+<footer>
+<p>© 2027 VEDACHARYA. All Rights Reserved.</p>
+<p>Bringing Yajmans and Pandits Together.</p>
+</footer>
+
+</body>
+</html>
