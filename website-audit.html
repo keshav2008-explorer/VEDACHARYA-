@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Audit | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#38231e;font-family:Georgia,serif;line-height:1.6}
+header{background:linear-gradient(120deg,#501b18,#a64b20);color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;letter-spacing:2px}
+nav{background:#501b18;text-align:center;padding:12px}
+nav a{color:#fff4df;text-decoration:none;margin:0 10px}
+main{max-width:850px;margin:30px auto;padding:25px;background:white;border-radius:14px;box-shadow:0 5px 22px #501b1815}
+h2{color:#7b251d;border-bottom:1px solid #ead8bd;padding-bottom:8px}
+.section{margin:22px 0}
+label{display:block;padding:9px 5px;border-bottom:1px solid #f1e9dc;cursor:pointer}
+input{accent-color:#8b3024;margin-right:9px}
+.progress{height:12px;background:#eee1d2;border-radius:10px;overflow:hidden;margin:12px 0}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#7b251d,#e4aa48);transition:width .2s}
+#count{color:#7b251d;font-weight:bold}
+button{background:#7b251d;color:white;border:0;padding:10px 17px;border-radius:7px;cursor:pointer;margin-top:15px}
+.note{background:#fff3dc;padding:13px;border-left:4px solid #d59a36}
+footer{text-align:center;background:#501b18;color:#f5dfbd;padding:20px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Website Development Audit</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="sitemap.html">Sitemap</a>
+<a href="contact-us.html">Contact</a>
+</nav>
+
+<main>
+<h2>Website Development Checklist</h2>
+<p>Use this checklist to track the website's development and testing.</p>
+
+<p id="count">0 of 20 completed</p>
+<div class="progress"><div id="bar"></div></div>
+
+<div class="section">
+<h2>Frontend Pages</h2>
+<label><input type="checkbox"> Homepage</label>
+<label><input type="checkbox"> Pandit Registration</label>
+<label><input type="checkbox"> Yajman Registration</label>
+<label><input type="checkbox"> Puja Explorer</label>
+<label><input type="checkbox"> Pandit Search</label>
+<label><input type="checkbox"> Puja Booking</label>
+<label><input type="checkbox"> Vedic Store</label>
+<label><input type="checkbox"> Contact and Support</label>
+</div>
+
+<div class="section">
+<h2>Policies and Information</h2>
+<label><input type="checkbox"> Terms and Conditions</label>
+<label><input type="checkbox"> Privacy Policy</label>
+<label><input type="checkbox"> Cancellation and Refund Policy</label>
+<label><input type="checkbox"> Payment Policy</label>
+<label><input type="checkbox"> Pandit Agreement</label>
+<label><input type="checkbox"> Yajman Agreement</label>
+</div>
+
+<div class="section">
+<h2>Testing and Backend Preparation</h2>
+<label><input type="checkbox"> Check all internal page links</label>
+<label><input type="checkbox"> Test mobile responsiveness</label>
+<label><input type="checkbox"> Test forms and validation</label>
+<label><input type="checkbox"> Plan secure user authentication</label>
+<label><input type="checkbox"> Plan booking and payment backend</label>
+<label><input type="checkbox"> Plan admin access and verification</label>
+</div>
+
+<div class="note">
+<strong>Important:</strong> This checklist is a frontend progress tracker. Checking an item does not mean that its functionality has been tested or that backend services are live.
+</div>
+
+<button onclick="resetChecks()">Reset Checklist</button>
+</main>
+
+<footer>
+© 2027 VEDACHARYA. All Rights Reserved.
+</footer>
+
+<script>
+const checks = document.querySelectorAll('input[type="checkbox"]');
+const count = document.getElementById('count');
+const bar = document.getElementById('bar');
+
+function updateProgress(){
+ const done = [...checks].filter(c => c.checked).length;
+ count.textContent = `${done} of ${checks.length} completed`;
+ bar.style.width = `${done/checks.length*100}%`;
+}
+
+checks.forEach(c => c.addEventListener('change',updateProgress));
+
+function resetChecks(){
+ checks.forEach(c => c.checked=false);
+ updateProgress();
+}
+updateProgress();
+</script>
+
+</body>
+</html>
