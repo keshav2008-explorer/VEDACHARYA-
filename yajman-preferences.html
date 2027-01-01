@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Preferences | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#501b18;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:27px 15px}
+header h1{margin:0}
+header p{color:#ffe8bd}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:#fff4dc;text-decoration:none;margin:7px 10px;font-size:14px}
+main{max-width:850px;margin:28px auto;padding:0 15px}
+.panel{background:white;border-radius:14px;padding:23px;margin-bottom:20px;box-shadow:0 4px 15px #501b1812}
+h2{color:#7b251d;margin-top:0}
+label{display:block;margin-top:13px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 12px;border:1px solid #d8c5a8;border-radius:8px;font-family:inherit}
+button{background:#7b251d;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;font-family:inherit}
+.note{background:#fff4dc;padding:13px;border-left:4px solid #d59a36;border-radius:7px;line-height:1.5}
+.choice{margin:12px 0;padding:12px;border:1px solid #eadcc8;border-radius:8px}
+.choice input{width:auto;margin-right:8px}
+.choice label{display:inline;font-weight:normal}
+footer{text-align:center;background:#501b18;color:#fff4dc;padding:18px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Yajman Booking Preferences</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="yajman-dashboard.html">Dashboard</a>
+<a href="yajman-profile-settings.html">Profile</a>
+<a href="pooja-explorer.html">Explore Puja</a>
+<a href="yajman-help.html">Help</a>
+</nav>
+
+<main>
+
+<section class="panel">
+<h2>My Booking Preferences</h2>
+<p>Apni preferred booking settings yahan choose karein. In preferences se future booking process ko convenient banane mein madad milegi.</p>
+<div class="note">
+<strong>Note:</strong> Yeh abhi frontend demo hai. Preferences save nahi hongi. Backend connect hone ke baad hi account mein store ki ja sakengi.
+</div>
+</section>
+
+<section class="panel">
+<form onsubmit="event.preventDefault();alert('Demo only: Your preferences have not been saved.');">
+
+<h2>1. Preferred Puja Venue</h2>
+<div class="choice">
+<input type="radio" name="venue" id="home" value="Home">
+<label for="home">Home</label>
+</div>
+<div class="choice">
+<input type="radio" name="venue" id="temple" value="Temple">
+<label for="temple">Temple (subject to permission)</label>
+</div>
+<div class="choice">
+<input type="radio" name="venue" id="other" value="Other">
+<label for="other">Other Venue</label>
+</div>
+
+<h2>2. Main Pandit Preference</h2>
+<label>How would you like to select your Main Pandit?</label>
+<select>
+<option value="">Select preference</option>
+<option>Choose my preferred Main Pandit</option>
+<option>Suggest a suitable Main Pandit</option>
+<option>No preference</option>
+</select>
+
+<label>Preferred Main Pandit's Name (Optional)</label>
+<input type="text" placeholder="Enter Pandit's name">
+
+<h2>3. Supporting Pandits</h2>
+<label>For Pujas requiring multiple Pandits:</label>
+<select>
+<option value="">Select preference</option>
+<option>Main Pandit should coordinate supporting Pandits</option>
+<option>Request VEDACHARYA to suggest a complete team</option>
+</select>
+<p>Main Pandit supporting Pandits ki availability aur coordination manage karega. Yajman ko alag-alag bookings manage nahi karni hongi.</p>
+
+<h2>4. Communication Preference</h2>
+<label>Preferred communication method</label>
+<select>
+<option>WhatsApp</option>
+<option>Phone Call</option>
+<option>Email</option>
+</select>
+
+<label>Preferred Language</label>
+<select>
+<option>Hindi</option>
+<option>English</option>
+<option>Sanskrit</option>
+<option>Marathi</option>
+<option>Other</option>
+</select>
+
+<h2>5. Additional Instructions</h2>
+<textarea rows="4" placeholder="Any special preferences or instructions..."></textarea>
+
+<button type="submit">Save Preferences (Demo)</button>
+
+</form>
+</section>
+
+<section class="panel">
+<h2>Important Information</h2>
+<ul>
+<li>Yajman apna preferred Main Pandit select kar sakta hai.</li>
+<li>Main Pandit supporting Pandits ko coordinate karega.</li>
+<li>Sabhi required Pandits ki availability confirm honi zaroori hai.</li>
+<li>Main Pandit change karne ke liye Yajman ki permission zaroori hogi.</li>
+<li>Official WhatsApp confirmation milne par hi booking confirmed mani jayegi.</li>
+</ul>
+</section>
+
+</main>
+
+<footer>
+<p>© 2027 VEDACHARYA. All Rights Reserved.</p>
+<p>Bringing Yajmans and Pandits Together.</p>
+</footer>
+
+</body>
+</html>
