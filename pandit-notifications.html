@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Pandit Notifications</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:#fffaf0;
+ color:#501b18;
+}
+header{
+ background:linear-gradient(135deg,#7b251d,#a64b20);
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+}
+nav{
+ background:#501b18;
+ padding:13px;
+ text-align:center;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:0 9px;
+ font-size:14px;
+}
+main{
+ max-width:850px;
+ margin:30px auto;
+ padding:20px;
+}
+.panel{
+ background:white;
+ border:1px solid #ead8b9;
+ border-radius:14px;
+ padding:22px;
+ margin-bottom:20px;
+}
+h2{color:#7b251d}
+.notification{
+ border:1px solid #ead8b9;
+ border-left:5px solid #d59a36;
+ border-radius:9px;
+ padding:15px;
+ margin:13px 0;
+}
+.notification h3{
+ margin:0 0 8px;
+ font-size:17px;
+}
+.notification p{line-height:1.5}
+.meta{font-size:12px;color:#80665b}
+.unread{background:#fff8e9}
+label{
+ display:block;
+ margin-top:13px;
+ font-weight:bold;
+}
+select{
+ width:100%;
+ padding:12px;
+ margin-top:7px;
+ border:1px solid #d8c5a6;
+ border-radius:8px;
+}
+button{
+ background:#7b251d;
+ color:white;
+ border:0;
+ padding:11px 16px;
+ border-radius:8px;
+ cursor:pointer;
+ margin:5px 5px 5px 0;
+}
+button:hover{background:#a64b20}
+.note{
+ background:#fff4dc;
+ padding:13px;
+ border-radius:8px;
+ line-height:1.5;
+}
+.small{font-size:13px;color:#755b50}
+footer{
+ background:#501b18;
+ color:white;
+ text-align:center;
+ padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🕉 VEDACHARYA</h1>
+ <p>Pandit Notifications Centre</p>
+</header>
+
+<nav>
+ <a href="index.html">Home</a>
+ <a href="pandit-dashboard.html">Dashboard</a>
+ <a href="pandit-team.html">My Team</a>
+ <a href="pandit-schedule.html">Schedule</a>
+ <a href="pandit-earnings.html">Earnings</a>
+</nav>
+
+<main>
+
+<section class="panel">
+ <h2>Notifications</h2>
+ <p>Yahan Pandit ko apni bookings aur team se judi updates milengi.</p>
+
+ <div class="note">
+  <strong>Demo mode:</strong> Neeche sample notifications hain.
+  Real notifications backend connect hone ke baad milengi.
+ </div>
+
+ <label>Filter Notifications</label>
+ <select id="filter" onchange="filterItems()">
+  <option value="all">All Notifications</option>
+  <option value="booking">Booking</option>
+  <option value="team">Team Coordination</option>
+  <option value="payment">Payment</option>
+  <option value="system">System Updates</option>
+ </select>
+
+ <div id="notifications">
+
+  <div class="notification unread" data-type="booking">
+   <h3>New Booking Request</h3>
+   <p>Sample: Aapko ek nayi Puja booking request mili hai.</p>
+   <div class="meta">Booking ID: VEDA-1001 | Sample notification</div>
+  </div>
+
+  <div class="notification unread" data-type="team">
+   <h3>Supporting Pandit Availability</h3>
+   <p>Sample: Apni Puja team ke sabhi members ki availability confirm karein.</p>
+   <div class="meta">Team Coordination | Sample notification</div>
+  </div>
+
+  <div class="notification" data-type="payment">
+   <h3>Payment Update</h3>
+   <p>Sample: Booking payment status update yahan dikhaya jayega.</p>
+   <div class="meta">Payment | Sample notification</div>
+  </div>
+
+  <div class="notification" data-type="system">
+   <h3>VEDACHARYA Update</h3>
+   <p>Sample: Platform ki taraf se important information yahan milegi.</p>
+   <div class="meta">System | Sample notification</div>
+  </div>
+
+ </div>
+
+ <button onclick="markRead()">Mark All as Read</button>
+ <button onclick="showAll()">Show All</button>
+ <p id="message" class="small"></p>
+</section>
+
+<section class="panel">
+ <h2>Important Notification Rules</h2>
+ <ul>
+  <li>Main Pandit ko new booking request ki update milegi.</li>
+  <li>Supporting Pandits ko team assignment ki information milegi.</li>
+  <li>Booking change ya cancellation ki update relevant members ko milegi.</li>
+  <li>Payment status ki notification payment verification ke baad milegi.</li>
+  <li>Official booking confirmation VEDACHARYA ki verification ke baad hi hogi.</li>
+ </ul>
+</section>
+
+</main>
+
+<footer>
+ <p>© 2027 VEDACHARYA | All Rights Reserved</p>
+</footer>
+
+<script>
+function filterItems(){
+ const selected=document.getElementById("filter").value;
+ document.querySelectorAll(".notification").forEach(item=>{
+  item.style.display=
+   selected==="all" || item.dataset.type===selected
+   ? "block":"none";
+ });
+}
+
+function markRead(){
+ document.querySelectorAll(".notification").forEach(item=>{
+  item.classList.remove("unread");
+ });
+ document.getElementById("message").innerText=
+ "Demo: Notifications marked as read on this page only.";
+}
+
+function showAll(){
+ document.getElementById("filter").value="all";
+ filterItems();
+}
+</script>
+
+</body>
+</html>
