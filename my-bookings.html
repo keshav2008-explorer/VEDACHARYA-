@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bookings | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#38231e;font-family:Georgia,serif;line-height:1.6}
+header{background:linear-gradient(120deg,#501b18,#a64b20);color:white;text-align:center;padding:28px 15px}
+header h1{margin:0;letter-spacing:3px}
+nav{background:#501b18;text-align:center;padding:12px}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+main{max-width:900px;margin:30px auto;padding:20px}
+.panel{background:white;padding:25px;border-radius:14px;box-shadow:0 5px 20px #501b1815}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.tabs button{padding:10px 15px;border:1px solid #7b251d;border-radius:7px;background:white;color:#7b251d;cursor:pointer;font-family:Georgia,serif}
+.tabs button.active{background:#7b251d;color:white}
+.booking{border:1px solid #eee0cd;padding:17px;border-radius:10px;margin:14px 0}
+.booking h3{color:#7b251d;margin:0 0 8px}
+.status{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;background:#fff0cf;color:#80530b}
+.booking p{margin:5px 0}
+.empty{text-align:center;padding:30px;color:#725b50}
+a.action{display:inline-block;background:#7b251d;color:white;padding:10px 16px;border-radius:7px;text-decoration:none;margin-top:10px}
+.note{background:#fff3dc;padding:14px;border-left:4px solid #d59a36;margin-top:20px}
+footer{text-align:center;background:#501b18;color:#f5dfbd;padding:20px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>My Bookings</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="pooja-explorer.html">Explore Puja</a>
+<a href="contact-us.html">Contact</a>
+</nav>
+
+<main>
+<div class="panel">
+<h2>My Puja Bookings</h2>
+<p>View your booking information and current status.</p>
+
+<div class="tabs">
+<button class="active" onclick="showBookings('all',this)">All</button>
+<button onclick="showBookings('pending',this)">Pending</button>
+<button onclick="showBookings('confirmed',this)">Confirmed</button>
+<button onclick="showBookings('completed',this)">Completed</button>
+<button onclick="showBookings('cancelled',this)">Cancelled</button>
+</div>
+
+<div id="bookingList">
+<div class="empty">
+<h3>No bookings available</h3>
+<p>Your booking records will appear here after the booking system is connected.</p>
+<a class="action" href="pooja-explorer.html">Explore Puja</a>
+</div>
+</div>
+
+<div class="note">
+<strong>Booking confirmation:</strong> A booking becomes officially confirmed only after VEDACHARYA sends an official WhatsApp confirmation to both the Yajman and the Pandit.
+</div>
+
+<div class="note">
+<strong>Development note:</strong> This is currently a static frontend page. Real booking records, filters and status updates will require secure backend and database integration.
+</div>
+</div>
+</main>
+
+<footer>
+<p>© 2027 VEDACHARYA. All Rights Reserved.</p>
+</footer>
+
+<script>
+function showBookings(status,button){
+document.querySelectorAll('.tabs button').forEach(btn=>btn.classList.remove('active'));
+button.classList.add('active');
+
+const list=document.getElementById('bookingList');
+list.innerHTML=`
+<div class="empty">
+<h3>No ${status==='all'?'':status+' '}bookings available</h3>
+<p>Real booking information will appear here once your account and booking system are connected.</p>
+<a class="action" href="pooja-explorer.html">Explore Puja</a>
+</div>`;
+}
+</script>
+
+</body>
+</html>
