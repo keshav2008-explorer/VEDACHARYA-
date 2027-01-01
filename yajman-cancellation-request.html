@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cancellation Request | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#501b18;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:27px 15px}
+header h1{margin:0}
+header p{color:#ffe8bd}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:#fff4dc;text-decoration:none;margin:7px 10px;font-size:14px}
+main{max-width:850px;margin:28px auto;padding:0 15px}
+.panel{background:white;border-radius:14px;padding:23px;margin-bottom:20px;box-shadow:0 4px 15px #501b1812}
+h2{color:#7b251d;margin-top:0}
+label{display:block;margin-top:13px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 12px;border:1px solid #d8c5a8;border-radius:8px;font-family:inherit}
+button{background:#7b251d;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;font-family:inherit}
+.note{background:#fff4dc;padding:13px;border-left:4px solid #d59a36;border-radius:7px;line-height:1.6}
+.warning{background:#fbe9e5;padding:13px;border-left:4px solid #a64b20;border-radius:7px;line-height:1.6}
+footer{text-align:center;background:#501b18;color:#fff4dc;padding:18px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Yajman Cancellation Request</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="yajman-dashboard.html">Dashboard</a>
+<a href="my-bookings.html">My Bookings</a>
+<a href="yajman-payment-history.html">Payments</a>
+<a href="yajman-help.html">Help</a>
+</nav>
+
+<main>
+
+<section class="panel">
+<h2>Cancel Your Puja Booking</h2>
+<p>Agar aap kisi wajah se apni Puja booking continue nahi kar sakte, toh cancellation request yahan submit kar sakte hain.</p>
+
+<div class="warning">
+<strong>Please Note:</strong> Cancellation request submit karne se booking turant cancel nahi hogi. VEDACHARYA ki taraf se request review aur confirmation ke baad hi cancellation effective hogi.
+</div>
+</section>
+
+<section class="panel">
+<h2>Cancellation Details</h2>
+
+<form onsubmit="event.preventDefault();alert('Demo only: Your cancellation request has not been submitted or saved.');">
+
+<label>Booking ID</label>
+<input type="text" placeholder="Example: VED-BOOK-1001" required>
+
+<label>Yajman Name</label>
+<input type="text" placeholder="Enter your name" required>
+
+<label>Registered Mobile Number</label>
+<input type="tel" placeholder="Enter registered mobile number" required>
+
+<label>Reason for Cancellation</label>
+<select required>
+<option value="">Select reason</option>
+<option>Personal Reason</option>
+<option>Date or Time Issue</option>
+<option>Venue Issue</option>
+<option>Pandit Availability Issue</option>
+<option>Booking Made by Mistake</option>
+<option>Other</option>
+</select>
+
+<label>Explain Your Reason</label>
+<textarea rows="4" placeholder="Please explain your cancellation reason..." required></textarea>
+
+<label>Additional Information</label>
+<textarea rows="3" placeholder="Any additional details"></textarea>
+
+<button type="submit">Submit Cancellation Request (Demo)</button>
+
+</form>
+</section>
+
+<section class="panel">
+<h2>Cancellation & Refund Information</h2>
+
+<div class="note">
+<strong>Cancellation Charges:</strong>
+<ul>
+<li>Charges may depend on how close the cancellation is to the scheduled Puja date and time.</li>
+<li>Applicable cancellation charges will be disclosed before payment and booking confirmation.</li>
+<li>Refund eligibility will depend on the applicable cancellation policy and payment provider process.</li>
+<li>Any eligible refund will be processed through the approved payment method.</li>
+</ul>
+</div>
+
+<p>Exact cancellation slabs aur refund percentages final policy mein publish hone ke baad hi apply honge.</p>
+
+<p><a href="cancellation-refund-policy.html">Read Cancellation & Refund Policy</a></p>
+<p><a href="payment-policy.html">Read Payment Policy</a></p>
+</section>
+
+<section class="panel">
+<h2>What Happens Next?</h2>
+<ol>
+<li>Yajman cancellation request submit karega.</li>
+<li>VEDACHARYA booking details verify karega.</li>
+<li>Main Pandit ko cancellation update diya jayega.</li>
+<li>Applicable charges aur refund eligibility check hogi.</li>
+<li>Yajman ko official cancellation status communicate kiya jayega.</li>
+</ol>
+</section>
+
+<section class="panel">
+<h2>Need Assistance?</h2>
+<p>Agar cancellation ya refund se related koi query hai toh support team se contact karein.</p>
+<a href="yajman-help.html"><button type="button">Visit Help Centre</button></a>
+</section>
+
+</main>
+
+<footer>
+<p>© 2027 VEDACHARYA. All Rights Reserved.</p>
+<p>Bringing Yajmans and Pandits Together.</p>
+</footer>
+
+</body>
+</html>
