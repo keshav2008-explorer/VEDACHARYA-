@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#3d2923;font-family:Georgia,serif;line-height:1.7}
+header{background:linear-gradient(135deg,#7b251d,#a64b20);color:white;text-align:center;padding:35px 15px}
+header h1{margin:0;letter-spacing:2px}
+nav{background:#501b18;text-align:center;padding:12px}
+nav a{color:#fff4df;text-decoration:none;margin:0 10px;font-size:14px}
+main{max-width:900px;margin:30px auto;padding:30px;background:white;border-radius:14px;box-shadow:0 5px 20px #501b1812}
+h2{color:#7b251d;border-bottom:1px solid #e4aa48;padding-bottom:7px;margin-top:28px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{background:#fffaf0;border:1px solid #ead9bd;border-radius:12px;padding:18px}
+label{display:block;margin-top:12px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin-top:5px;border:1px solid #d8c8b5;border-radius:7px;font:inherit;background:#fff}
+button{background:#7b251d;color:white;border:0;padding:13px 22px;border-radius:7px;margin-top:18px;font:inherit;cursor:pointer}
+.notice{background:#fff4df;border-left:4px solid #d99b36;padding:15px;margin:20px 0;border-radius:5px}
+footer{text-align:center;background:#501b18;color:#fff4df;padding:20px;margin-top:35px}
+@media(max-width:600px){main{margin:15px;padding:18px}.cards{grid-template-columns:1fr}nav a{display:inline-block;margin:5px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>We Are Here to Help You</p>
+<p>Connecting Tradition with Devotion</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="how-it-works.html">How It Works</a>
+<a href="faq.html">FAQ</a>
+<a href="support-contact.html">Support</a>
+</nav>
+
+<main>
+
+<h2>Contact VEDACHARYA</h2>
+<p>
+Have a question about Puja services, Pandit registration,
+booking or payments? Reach out to our support team.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Customer Support</h3>
+<p>For Yajmans who need assistance with bookings, payments,
+cancellations or service-related questions.</p>
+</div>
+
+<div class="card">
+<h3>Pandit Support</h3>
+<p>For Pandits who need assistance with registration,
+profile verification, availability or payouts.</p>
+</div>
+
+<div class="card">
+<h3>Booking Assistance</h3>
+<p>For questions about booking requests, confirmation messages
+or scheduled Puja services.</p>
+</div>
+
+<div class="card">
+<h3>General Enquiries</h3>
+<p>For business enquiries, suggestions and other platform-related
+questions.</p>
+</div>
+
+</div>
+
+<h2>Official Contact Details</h2>
+
+<div class="notice">
+<strong>Replace these placeholders before publishing:</strong>
+</div>
+
+<div class="card">
+<p><strong>Email:</strong> [Add official email address]</p>
+<p><strong>WhatsApp:</strong> [Add official WhatsApp number]</p>
+<p><strong>Phone:</strong> [Add official phone number]</p>
+<p><strong>Business Address:</strong> [Add registered business address]</p>
+<p><strong>Working Hours:</strong> [Add support hours]</p>
+</div>
+
+<h2>Send an Enquiry</h2>
+<p>
+Fill in the details below. This is currently a demonstration form;
+it does not send or store messages.
+</p>
+
+<form id="contactForm">
+<label for="name">Full Name</label>
+<input id="name" type="text" placeholder="Enter your name" required>
+
+<label for="email">Email Address</label>
+<input id="email" type="email" placeholder="Enter your email" required>
+
+<label for="type">I am a</label>
+<select id="type" required>
+<option value="">Select one</option>
+<option>Yajman / Customer</option>
+<option>Pandit</option>
+<option>Other</option>
+</select>
+
+<label for="subject">Subject</label>
+<input id="subject" type="text" placeholder="Enter enquiry subject" required>
+
+<label for="message">Your Message</label>
+<textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+
+<button type="submit">Submit Enquiry</button>
+</form>
+
+<p id="formMessage" style="color:#7b251d;font-weight:bold"></p>
+
+<h2>Before Contacting Us</h2>
+<ul>
+<li>For booking issues, keep your booking reference ready.</li>
+<li>For payment issues, keep your transaction reference ready.</li>
+<li>Never share OTP, passwords or bank PINs.</li>
+<li>Use only the official contact details published by VEDACHARYA.</li>
+</ul>
+
+<div class="notice">
+<strong>Privacy:</strong> Do not enter sensitive identity documents,
+banking credentials or other confidential information into this
+demonstration form.
+</div>
+
+</main>
+
+<footer>
+<p>© 2027 VEDACHARYA. All Rights Reserved.</p>
+<p>Connecting Tradition with Devotion.</p>
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("formMessage").textContent =
+"Demo only: your enquiry has not been sent. Contact details will be connected after backend development.";
+});
+</script>
+
+</body>
+</html>
