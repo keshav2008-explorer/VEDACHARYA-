@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Pandit Earnings</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:#fffaf0;
+ color:#501b18;
+}
+header{
+ background:linear-gradient(135deg,#7b251d,#a64b20);
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+}
+nav{
+ background:#501b18;
+ padding:13px;
+ text-align:center;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:0 9px;
+ font-size:14px;
+}
+main{
+ max-width:950px;
+ margin:30px auto;
+ padding:20px;
+}
+.panel{
+ background:white;
+ border:1px solid #ead8b9;
+ border-radius:14px;
+ padding:22px;
+ margin-bottom:20px;
+}
+h2{color:#7b251d}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:14px;
+}
+.card{
+ background:#fff4dc;
+ border:1px solid #ead8b9;
+ padding:18px;
+ border-radius:12px;
+}
+.amount{
+ font-size:25px;
+ font-weight:bold;
+ color:#7b251d;
+ margin-top:10px;
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin-top:15px;
+}
+th,td{
+ padding:12px 8px;
+ border-bottom:1px solid #ead8b9;
+ text-align:left;
+ font-size:14px;
+}
+th{background:#fff4dc}
+label{
+ display:block;
+ margin-top:13px;
+ font-weight:bold;
+}
+input,select{
+ width:100%;
+ padding:12px;
+ margin-top:7px;
+ border:1px solid #d8c5a6;
+ border-radius:8px;
+}
+button{
+ background:#7b251d;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:8px;
+ margin-top:15px;
+ cursor:pointer;
+}
+.note{
+ background:#fff4dc;
+ padding:13px;
+ border-left:4px solid #d59a36;
+ border-radius:7px;
+ line-height:1.5;
+}
+.small{font-size:13px;color:#755b50}
+footer{
+ background:#501b18;
+ color:white;
+ text-align:center;
+ padding:20px;
+}
+@media(max-width:600px){
+ table{font-size:12px}
+ th,td{padding:9px 5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🕉 VEDACHARYA</h1>
+ <p>Pandit Earnings & Payment History</p>
+</header>
+
+<nav>
+ <a href="index.html">Home</a>
+ <a href="pandit-dashboard.html">Dashboard</a>
+ <a href="pandit-team.html">My Team</a>
+ <a href="pandit-schedule.html">Schedule</a>
+</nav>
+
+<main>
+
+<section class="panel">
+ <h2>Earnings Overview</h2>
+ <div class="cards">
+  <div class="card">
+   <strong>Total Puja Fees</strong>
+   <div class="amount">₹0</div>
+   <p class="small">Sample dashboard value</p>
+  </div>
+  <div class="card">
+   <strong>Platform Commission</strong>
+   <div class="amount">₹0</div>
+   <p class="small">As per applicable slab</p>
+  </div>
+  <div class="card">
+   <strong>Net Pandit Share</strong>
+   <div class="amount">₹0</div>
+   <p class="small">Before other applicable deductions</p>
+  </div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>Commission Slabs</h2>
+ <p>Proposed VEDACHARYA commission structure:</p>
+ <table>
+  <tr>
+   <th>Booking Service Fee</th>
+   <th>Commission</th>
+  </tr>
+  <tr><td>₹1 – ₹2,999</td><td>8%</td></tr>
+  <tr><td>₹3,000 – ₹5,999</td><td>7%</td></tr>
+  <tr><td>₹6,000 – ₹9,999</td><td>5%</td></tr>
+  <tr><td>₹10,000 – ₹14,999</td><td>4%</td></tr>
+  <tr><td>₹15,000 and above</td><td>3%</td></tr>
+ </table>
+ <p class="small">
+  Commission is calculated on the Pandit service fee only.
+  Separately itemised samagri and travel charges are excluded.
+  Final terms and settlement rules are subject to approval.
+ </p>
+</section>
+
+<section class="panel">
+ <h2>Payment History</h2>
+ <table>
+  <tr>
+   <th>Booking ID</th>
+   <th>Service Fee</th>
+   <th>Commission</th>
+   <th>Pandit Share</th>
+   <th>Status</th>
+  </tr>
+  <tr>
+   <td>Sample only</td>
+   <td>₹0</td>
+   <td>₹0</td>
+   <td>₹0</td>
+   <td>Not applicable</td>
+  </tr>
+ </table>
+ <p class="small">
+  Actual transaction records will appear after secure backend and payment-provider integration.
+ </p>
+</section>
+
+<section class="panel">
+ <h2>Main Pandit – Team Payment Record</h2>
+ <p>
+  Main Pandit supporting Pandits ke agreed service fees aur
+  payment status ka record dekh sakega.
+ </p>
+
+ <div class="note">
+  Supporting Pandits ki fees aur Main Pandit ki fees alag-alag
+  itemise hongi. VEDACHARYA payment-provider-supported settlement
+  process use karega. Main Pandit ko bina authorization doosre
+  Pandits ka payment control nahi diya jayega.
+ </div>
+</section>
+
+<section class="panel">
+ <h2>Payment Support</h2>
+ <label>Booking ID</label>
+ <input type="text" placeholder="Enter booking ID">
+
+ <label>Payment Issue</label>
+ <select>
+  <option>Payment not received</option>
+  <option>Incorrect amount</option>
+  <option>Commission query</option>
+  <option>Supporting Pandit payment query</option>
+  <option>Other</option>
+ </select>
+
+ <button onclick="alert('Demo only. No support request has been sent.')">
+  Submit Query
+ </button>
+ <p class="small">
+  Demo only. Support request is not stored or sent.
+ </p>
+</section>
+
+</main>
+
+<footer>
+ <p>© 2027 VEDACHARYA | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
