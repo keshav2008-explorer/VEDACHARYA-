@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA | Verification Status</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:#fffaf0;
+ color:#501b18;
+}
+header{
+ background:linear-gradient(135deg,#7b251d,#a64b20);
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+}
+nav{
+ background:#501b18;
+ padding:13px;
+ text-align:center;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:0 9px;
+ font-size:14px;
+}
+main{
+ max-width:850px;
+ margin:30px auto;
+ padding:20px;
+}
+.panel{
+ background:white;
+ border:1px solid #ead8b9;
+ border-radius:14px;
+ padding:22px;
+ margin-bottom:20px;
+}
+h2{color:#7b251d}
+.status{
+ background:#fff4dc;
+ border-left:5px solid #d59a36;
+ border-radius:8px;
+ padding:15px;
+ margin:15px 0;
+}
+.doc{
+ border:1px solid #ead8b9;
+ border-radius:9px;
+ padding:14px;
+ margin:12px 0;
+}
+label{
+ display:block;
+ margin-top:13px;
+ font-weight:bold;
+}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ margin-top:7px;
+ border:1px solid #d8c5a6;
+ border-radius:8px;
+}
+button{
+ background:#7b251d;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:8px;
+ margin-top:15px;
+ cursor:pointer;
+}
+button:hover{background:#a64b20}
+.note{
+ background:#fff4dc;
+ padding:13px;
+ border-radius:8px;
+ line-height:1.5;
+}
+.small{font-size:13px;color:#755b50}
+footer{
+ background:#501b18;
+ color:white;
+ text-align:center;
+ padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🕉 VEDACHARYA</h1>
+ <p>Pandit Verification Centre</p>
+</header>
+
+<nav>
+ <a href="index.html">Home</a>
+ <a href="pandit-dashboard.html">Dashboard</a>
+ <a href="pandit-profile.html">My Profile</a>
+ <a href="pandit-team.html">My Team</a>
+</nav>
+
+<main>
+
+<section class="panel">
+ <h2>Verification Overview</h2>
+ <div class="status">
+  <strong>Sample Status: Verification Pending</strong>
+  <p>
+   Aapke documents VEDACHARYA verification team dwara
+   review kiye jaane ke baad final status update hoga.
+  </p>
+ </div>
+ <p class="small">
+  Ye demo page hai. Is par koi real verification ya approval nahi hota.
+ </p>
+</section>
+
+<section class="panel">
+ <h2>Verification Checklist</h2>
+
+ <div class="doc">
+  <strong>1. Identity Verification</strong>
+  <p>Identity details ki verification.</p>
+  <span class="small">Sample: Pending</span>
+ </div>
+
+ <div class="doc">
+  <strong>2. Address Verification</strong>
+  <p>Address details ki verification.</p>
+  <span class="small">Sample: Pending</span>
+ </div>
+
+ <div class="doc">
+  <strong>3. Pandit Experience</strong>
+  <p>Puja experience aur expertise ki review.</p>
+  <span class="small">Sample: Pending</span>
+ </div>
+
+ <div class="doc">
+  <strong>4. Bank & Payment Details</strong>
+  <p>Payment settlement details ki verification.</p>
+  <span class="small">Sample: Pending</span>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>Document Submission Checklist</h2>
+ <p>Actual onboarding ke waqt approved secure process se documents submit honge.</p>
+
+ <label>Identity document status</label>
+ <select>
+  <option>Not Submitted</option>
+  <option>Submitted</option>
+  <option>Needs Review</option>
+ </select>
+
+ <label>Address proof status</label>
+ <select>
+  <option>Not Submitted</option>
+  <option>Submitted</option>
+  <option>Needs Review</option>
+ </select>
+
+ <label>Experience details</label>
+ <select>
+  <option>Not Submitted</option>
+  <option>Submitted</option>
+  <option>Needs Review</option>
+ </select>
+
+ <label>Additional information</label>
+ <textarea rows="4" placeholder="Enter general information (no sensitive document numbers)"></textarea>
+
+ <button onclick="alert('Demo only. Nothing has been submitted or stored.')">
+  Submit Demo
+ </button>
+ <p class="small">
+  Sensitive ID numbers, bank details ya document images is demo page par enter na karein.
+ </p>
+</section>
+
+<section class="panel">
+ <h2>Verification Guidelines</h2>
+ <ul>
+  <li>Documents genuine aur applicant ke apne hone chahiye.</li>
+  <li>Incomplete application par additional details maangi ja sakti hain.</li>
+  <li>Verification approval ke bina verified badge display nahi hoga.</li>
+  <li>Verification status aur approval ka record secure backend mein rakha jayega.</li>
+ </ul>
+</section>
+
+</main>
+
+<footer>
+ <p>© 2027 VEDACHARYA | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
