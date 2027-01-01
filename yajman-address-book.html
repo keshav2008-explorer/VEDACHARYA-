@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yajman Address Book | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#501b18;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:27px 15px}
+header h1{margin:0}
+header p{color:#ffe8bd}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:#fff4dc;text-decoration:none;margin:7px 10px;font-size:14px}
+main{max-width:850px;margin:28px auto;padding:0 15px}
+.panel{background:white;border-radius:14px;padding:23px;margin-bottom:20px;box-shadow:0 4px 15px #501b1812}
+h2{color:#7b251d;margin-top:0}
+.address{border:1px solid #eadcc8;border-radius:10px;padding:16px;margin:14px 0}
+.address h3{color:#8b351f;margin-top:0}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #d8c5a8;border-radius:8px;font-family:inherit}
+button{background:#7b251d;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-family:inherit}
+.note{background:#fff4dc;padding:13px;border-left:4px solid #d59a36;border-radius:7px;line-height:1.5}
+footer{text-align:center;background:#501b18;color:#fff4dc;padding:18px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Yajman Address Book</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="yajman-dashboard.html">Dashboard</a>
+<a href="my-bookings.html">My Bookings</a>
+<a href="yajman-profile-settings.html">Profile</a>
+<a href="yajman-help.html">Help</a>
+</nav>
+
+<main>
+
+<section class="panel">
+<h2>My Puja Venues</h2>
+<p>Apne commonly used Puja venues ki details yahan manage karne ka interface hai.</p>
+<div class="note">
+<strong>Privacy:</strong> Address personal information hai. Real website par ise secure backend mein store kiya jayega. Abhi yeh demo page hai aur details save nahi hoti.
+</div>
+</section>
+
+<section class="panel">
+<h2>Sample Saved Addresses</h2>
+
+<div class="address">
+<h3>Home Address</h3>
+<p><strong>Venue Type:</strong> Home</p>
+<p><strong>Address:</strong> Sample Home Address, Mumbai</p>
+<p><strong>Landmark:</strong> Sample Landmark</p>
+</div>
+
+<div class="address">
+<h3>Temple Venue</h3>
+<p><strong>Venue Type:</strong> Temple</p>
+<p><strong>Address:</strong> Sample Temple Address, Mumbai</p>
+<p><strong>Note:</strong> Temple permission required.</p>
+</div>
+
+</section>
+
+<section class="panel">
+<h2>Add New Venue</h2>
+<form onsubmit="event.preventDefault();alert('Demo only: Address has not been saved. Backend connection is required.');">
+<label>Venue Name</label>
+<input type="text" placeholder="Example: My Home or Temple Name" required>
+
+<label>Venue Type</label>
+<select required>
+<option value="">Select venue type</option>
+<option>Home</option>
+<option>Temple</option>
+<option>Society / Community Hall</option>
+<option>Other</option>
+</select>
+
+<label>Complete Address</label>
+<textarea rows="3" placeholder="Enter complete address" required></textarea>
+
+<label>Landmark</label>
+<input type="text" placeholder="Nearby landmark">
+
+<label>City</label>
+<input type="text" placeholder="Enter city" required>
+
+<label>Special Venue Instructions</label>
+<textarea rows="3" placeholder="Parking, entry instructions or venue permission details"></textarea>
+
+<button type="submit">Save Venue (Demo)</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>Important Venue Information</h2>
+<ul>
+<li>Home Puja ke liye correct address aur access details dein.</li>
+<li>Temple Puja ke liye required permission pehle confirm karein.</li>
+<li>Society ya community hall ke liye management ki permission lein.</li>
+<li>Main Pandit venue ki suitability aur arrangements confirm karega.</li>
+<li>Booking ke baad venue change karne par VEDACHARYA ko inform karein.</li>
+</ul>
+</section>
+
+</main>
+
+<footer>
+<p>© 2027 VEDACHARYA. All Rights Reserved.</p>
+<p>Bringing Yajmans and Pandits Together.</p>
+</footer>
+
+</body>
+</html>
