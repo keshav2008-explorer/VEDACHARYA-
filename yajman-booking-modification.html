@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Modification | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#501b18;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:27px 15px}
+header h1{margin:0}
+header p{color:#ffe8bd}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:#fff4dc;text-decoration:none;margin:7px 10px;font-size:14px}
+main{max-width:850px;margin:28px auto;padding:0 15px}
+.panel{background:white;border-radius:14px;padding:23px;margin-bottom:20px;box-shadow:0 4px 15px #501b1812}
+h2{color:#7b251d;margin-top:0}
+label{display:block;margin-top:13px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 12px;border:1px solid #d8c5a8;border-radius:8px;font-family:inherit}
+button{background:#7b251d;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;font-family:inherit}
+.note{background:#fff4dc;padding:13px;border-left:4px solid #d59a36;border-radius:7px;line-height:1.5}
+footer{text-align:center;background:#501b18;color:#fff4dc;padding:18px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Yajman Booking Modification</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="yajman-dashboard.html">Dashboard</a>
+<a href="my-bookings.html">My Bookings</a>
+<a href="yajman-tracking.html">Track Booking</a>
+<a href="yajman-help.html">Help</a>
+</nav>
+
+<main>
+
+<section class="panel">
+<h2>Request Booking Changes</h2>
+<p>Agar aapki Puja booking mein koi change karna hai toh neeche request submit karein.</p>
+<div class="note">
+<strong>Important:</strong> Modification request submit karne se booking automatically update nahi hogi. VEDACHARYA aur Main Pandit ki approval ke baad hi changes effective honge.
+</div>
+</section>
+
+<section class="panel">
+<h2>Modification Request Form</h2>
+
+<form onsubmit="event.preventDefault();alert('Demo only: Your modification request has not been sent or saved.');">
+
+<label>Existing Booking ID</label>
+<input type="text" placeholder="Example: VED-BOOK-1001" required>
+
+<label>Yajman Name</label>
+<input type="text" placeholder="Enter your name" required>
+
+<label>What would you like to change?</label>
+<select required>
+<option value="">Select modification type</option>
+<option>Puja Date</option>
+<option>Puja Time</option>
+<option>Venue / Address</option>
+<option>Contact Details</option>
+<option>Main Pandit Change Request</option>
+<option>Other Booking Details</option>
+</select>
+
+<label>Requested New Date (if applicable)</label>
+<input type="date">
+
+<label>Requested New Time (if applicable)</label>
+<input type="time">
+
+<label>New Venue / Address (if applicable)</label>
+<textarea rows="3" placeholder="Enter updated venue details"></textarea>
+
+<label>Reason for Modification</label>
+<textarea rows="4" placeholder="Explain what you want to change and why..." required></textarea>
+
+<label>Additional Instructions</label>
+<textarea rows="3" placeholder="Any additional information"></textarea>
+
+<button type="submit">Submit Modification Request (Demo)</button>
+
+</form>
+</section>
+
+<section class="panel">
+<h2>Modification Rules</h2>
+<ul>
+<li>Modification request approval availability par depend karegi.</li>
+<li>Date aur time change ke liye Main Pandit ki availability dobara confirm hogi.</li>
+<li>Multiple Pandits wali Puja mein supporting Pandits ki availability bhi dobara confirm hogi.</li>
+<li>Main Pandit change karne ke liye Yajman ki permission zaroori hogi.</li>
+<li>Venue change hone par venue suitability aur permission dobara check hogi.</li>
+<li>Approved changes ki official confirmation Yajman ko bheji jayegi.</li>
+<li>Applicable additional charges, agar hon, toh approval se pehle disclose kiye jayenge.</li>
+</ul>
+</section>
+
+<section class="panel">
+<h2>Need Help?</h2>
+<p>Modification request ke baare mein assistance ke liye Help Centre visit karein.</p>
+<a href="yajman-help.html">
+<button type="button">Visit Help Centre</button>
+</a>
+</section>
+
+</main>
+
+<footer>
+<p>© 2027 VEDACHARYA. All Rights Reserved.</p>
+<p>Bringing Yajmans and Pandits Together.</p>
+</footer>
+
+</body>
+</html>
