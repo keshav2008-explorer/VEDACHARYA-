@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA Backend Development Plan</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#333;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:25px}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px}
+.container{max-width:1000px;margin:25px auto;padding:15px}
+.panel{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #00000012}
+h2{color:#7b251d}
+.task{padding:13px 0;border-bottom:1px solid #eee}
+label{display:flex;align-items:center;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:#fff3dc;padding:15px;border-left:4px solid #d59a36;border-radius:7px}
+.stat strong{display:block;font-size:23px;color:#7b251d;margin-top:7px}
+.note{font-size:12px;color:#777}
+footer{background:#501b18;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Backend Development Roadmap</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="admin-dashboard-final.html">Admin Dashboard</a>
+<a href="navigation-audit.html">Navigation Audit</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Development Overview</h2>
+<div class="stats">
+<div class="stat">Planned Modules<strong>8</strong></div>
+<div class="stat">Completed<strong id="done">0</strong></div>
+<div class="stat">Remaining<strong id="left">8</strong></div>
+</div>
+<p class="note">Progress checklist is a frontend demo.</p>
+</div>
+
+<div class="panel">
+<h2>Backend Development Checklist</h2>
+<div id="tasks">
+<div class="task"><label><input type="checkbox" onchange="update()"> User Registration & Login</label></div>
+<div class="task"><label><input type="checkbox" onchange="update()"> Secure Admin Authentication & Permissions</label></div>
+<div class="task"><label><input type="checkbox" onchange="update()"> Database & User Profiles</label></div>
+<div class="task"><label><input type="checkbox" onchange="update()"> Puja Booking & Booking Verification</label></div>
+<div class="task"><label><input type="checkbox" onchange="update()"> Main Pandit & Supporting Pandit Coordination</label></div>
+<div class="task"><label><input type="checkbox" onchange="update()"> Payment Gateway & Settlement</label></div>
+<div class="task"><label><input type="checkbox" onchange="update()"> Notifications & Support Tickets</label></div>
+<div class="task"><label><input type="checkbox" onchange="update()"> Security Testing & Deployment</label></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Suggested Technical Structure</h2>
+<ul>
+<li><b>Frontend:</b> Existing HTML, CSS and JavaScript pages.</li>
+<li><b>Backend:</b> Server-side application and API.</li>
+<li><b>Database:</b> Users, Pandits, bookings, payments and reviews.</li>
+<li><b>Authentication:</b> Secure login and role-based access.</li>
+<li><b>Storage:</b> Protected storage for private verification documents.</li>
+<li><b>Hosting:</b> Backend hosting separate from static GitHub Pages.</li>
+</ul>
+</div>
+
+<div class="panel">
+<h2>Important Development Order</h2>
+<ol>
+<li>Finalize and test frontend pages.</li>
+<li>Design database and backend structure.</li>
+<li>Build secure registration and login.</li>
+<li>Build booking and Pandit coordination system.</li>
+<li>Integrate payment provider and settlements.</li>
+<li>Test security, privacy and complete booking flow.</li>
+</ol>
+<p class="note">Actual implementation requires backend hosting, database and secure server configuration. This page does not create these services.</p>
+</div>
+
+</div>
+
+<footer>© 2027 VEDACHARYA | Development Roadmap</footer>
+
+<script>
+function update(){
+const boxes=document.querySelectorAll('#tasks input');
+const done=[...boxes].filter(x=>x.checked).length;
+document.getElementById('done').textContent=done;
+document.getElementById('left').textContent=boxes.length-done;
+}
+update();
+</script>
+</body>
+</html>
