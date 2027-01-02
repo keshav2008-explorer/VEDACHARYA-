@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Reports | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#333;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:25px}
+nav{background:#501b18;text-align:center;padding:12px}
+nav a{color:white;text-decoration:none;margin:8px 12px;font-size:14px}
+.container{max-width:1100px;margin:25px auto;padding:15px}
+.panel{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #00000012}
+h2{color:#7b251d;margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:#fff3dc;padding:16px;border-left:4px solid #d59a36;border-radius:7px}
+.stat strong{display:block;font-size:24px;color:#7b251d;margin-top:8px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:12px;border-bottom:1px solid #eee;text-align:left}
+th{background:#fff3dc;color:#501b18}
+.table-wrap{overflow-x:auto}
+select{padding:10px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+button{background:#7b251d;color:white;border:0;border-radius:6px;padding:10px 15px;cursor:pointer}
+.note{font-size:12px;color:#777}
+.bar{height:13px;background:#eee;border-radius:10px;margin:8px 0 15px;overflow:hidden}
+.fill{height:100%;background:#d59a36;border-radius:10px}
+footer{background:#501b18;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Admin Reports & Analytics</p>
+</header>
+
+<nav>
+<a href="admin-dashboard.html">Dashboard</a>
+<a href="admin-booking-management.html">Bookings</a>
+<a href="admin-payment-settlement.html">Payments</a>
+<a href="admin-pandit-management.html">Pandits</a>
+<a href="index.html">Home</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Business Overview</h2>
+<div class="stats">
+<div class="stat">Total Bookings<strong>420</strong></div>
+<div class="stat">Completed Puja<strong>350</strong></div>
+<div class="stat">Registered Pandits<strong>85</strong></div>
+<div class="stat">Registered Yajman<strong>250</strong></div>
+<div class="stat">Gross Commission<strong>₹18,500</strong></div>
+<div class="stat">Pending Bookings<strong>45</strong></div>
+</div>
+<p class="note">All figures are sample demonstration data.</p>
+</div>
+
+<div class="panel">
+<h2>Monthly Commission Report</h2>
+<p>Select reporting period:</p>
+<select id="period" onchange="changeReport()">
+<option value="January 2027">January 2027</option>
+<option value="December 2026">December 2026</option>
+<option value="November 2026">November 2026</option>
+</select>
+<h3 id="month">January 2027</h3>
+<h2 id="commission">₹18,500</h2>
+<p class="note">Illustrative gross platform commission, before expenses, taxes and adjustments.</p>
+<div class="bar"><div class="fill" id="bar" style="width:75%"></div></div>
+<button onclick="alert('Demo only: actual report export needs backend.')">Export Report</button>
+</div>
+
+<div class="panel">
+<h2>Booking Performance</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Booking Status</th><th>Bookings</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>Completed</td><td>350</td><td>83.3%</td></tr>
+<tr><td>Pending</td><td>45</td><td>10.7%</td></tr>
+<tr><td>Cancelled</td><td>25</td><td>6%</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="panel">
+<h2>Top Pandit Performance</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Pandit</th><th>Completed Bookings</th><th>Average Rating</th></tr>
+</thead>
+<tbody>
+<tr><td>Pandit Ramesh</td><td>45</td><td>4.9 / 5</td></tr>
+<tr><td>Pandit Suresh</td><td>38</td><td>4.8 / 5</td></tr>
+<tr><td>Pandit Mohan</td><td>30</td><td>4.7 / 5</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="panel">
+<h2>Important Reporting Rules</h2>
+<ul>
+<li>Gross commission aur net profit alag dikhayein.</li>
+<li>Refund aur cancellation adjustments include karein.</li>
+<li>Completed bookings ke basis par commission calculate karein.</li>
+<li>Supporting Pandits ke settlement records bhi include karein.</li>
+<li>Reports sirf authorized Admin access kar sake.</li>
+</ul>
+<p class="note">Live reports, filters, downloads aur financial calculations ke liye backend/database integration zaroori hai.</p>
+</div>
+
+</div>
+
+<footer>© 2027 VEDACHARYA | Admin Panel</footer>
+
+<script>
+const reports={
+"January 2027":{amount:"₹18,500",width:"75%"},
+"December 2026":{amount:"₹15,200",width:"62%"},
+"November 2026":{amount:"₹12,800",width:"52%"}
+};
+function changeReport(){
+const period=document.getElementById('period').value;
+document.getElementById('month').textContent=period;
+document.getElementById('commission').textContent=reports[period].amount;
+document.getElementById('bar').style.width=reports[period].width;
+}
+</script>
+</body>
+</html>
