@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Booking Management | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#38231e;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:25px 12px}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.container{max-width:1050px;margin:25px auto;padding:15px}
+.panel{background:white;border:1px solid #ead9bd;border-radius:13px;padding:20px;margin-bottom:20px}
+h2{color:#7b251d;margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fff7e9;border:1px solid #ead9bd;padding:15px;border-radius:10px}
+.amount{font-size:24px;font-weight:bold;color:#7b251d;margin-top:7px}
+input,select{width:100%;padding:11px;margin:7px 0 13px;border:1px solid #d8c6ad;border-radius:7px}
+button{background:#7b251d;color:white;border:0;padding:10px 14px;border-radius:7px;margin:5px;cursor:pointer}
+.reject{background:#9c3028}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:750px;font-size:14px}
+th,td{padding:12px 9px;text-align:left;border-bottom:1px solid #ead9bd}
+th{background:#fff3df;color:#501b18}
+.status{font-weight:bold;color:#91651e}
+.small{font-size:13px;color:#76645a}
+.record{border:1px solid #ead9bd;border-radius:9px;padding:15px;margin:12px 0}
+footer{background:#501b18;color:white;text-align:center;padding:20px;margin-top:30px}
+@media(max-width:650px){.cards{grid-template-columns:1fr}nav a{display:inline-block;margin:5px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Admin Booking Management</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="admin-dashboard.html">Admin Dashboard</a>
+<a href="website-audit.html">Website Audit</a>
+<a href="support-contact.html">Support</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Booking Overview</h2>
+<p>Yahan Admin booking requests aur verification process monitor kar sakta hai.</p>
+
+<div class="cards">
+<div class="card">
+Total Demo Bookings
+<div class="amount" id="total">3</div>
+</div>
+<div class="card">
+Pending Verification
+<div class="amount" id="pending">2</div>
+</div>
+<div class="card">
+Confirmed Bookings
+<div class="amount" id="confirmed">1</div>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Booking Search & Filter</h2>
+
+<label>Search Booking ID</label>
+<input id="search" placeholder="Example: VEDA1001" oninput="render()">
+
+<label>Booking Status</label>
+<select id="filter" onchange="render()">
+<option value="All">All Bookings</option>
+<option>New Request</option>
+<option>Main Pandit Confirmed</option>
+<option>Team Confirmed</option>
+<option>Under Verification</option>
+<option>Confirmed</option>
+<option>Rejected</option>
+</select>
+</div>
+
+<div class="panel">
+<h2>All Booking Requests</h2>
+<div id="bookingList"></div>
+</div>
+
+<div class="panel">
+<h2>Admin Verification Checklist</h2>
+<ul>
+<li>Yajman aur Main Pandit ki details verify karein.</li>
+<li>Puja date, time aur venue check karein.</li>
+<li>Main Pandit ki availability confirm karein.</li>
+<li>Required supporting Pandits ki availability check karein.</li>
+<li>Actual Pandit fee aur itemised charges check karein.</li>
+<li>Payment status approved provider se verify karein.</li>
+<li>Official WhatsApp confirmation dono parties ko bhejne ki process complete karein.</li>
+</ul>
+<p class="small">Admin verification ke baad bhi booking tabhi confirmed maani jayegi jab official confirmation Yajman aur Main Pandit dono ko bhej di jaaye.</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 2027 VEDACHARYA</p>
+<p>Tradition • Trust • Togetherness</p>
+</footer>
+
+<script>
+let bookings=[
+{id:"VEDA1001",puja:"Satyanarayan Puja",yajman:"Demo Yajman 1",pandit:"Demo Pandit 1",status:"Team Confirmed",official:false},
+{id:"VEDA1002",puja:"Griha Pravesh Puja",yajman:"Demo Yajman 2",pandit:"Demo Pandit 2",status:"Under Verification",official:false},
+{id:"VEDA1003",puja:"Rudrabhishek",yajman:"Demo Yajman 3",pandit:"Demo Pandit 3",status:"Confirmed",official:true}
+];
+
+function render(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const filter=document.getElementById("filter").value;
+ const list=document.getElementById("bookingList");
+ list.innerHTML="";
+
+ let visible=bookings.filter(b=>
+ (b.id.toLowerCase().includes(search)||
+ b.puja.toLowerCase().includes(search))&&
+ (filter==="All"||b.status===filter)
+ );
+
+ visible.forEach(b=>{
+ const div=document.createElement("div");
+ div.className="record";
+
+ const title=document.createElement("h3");
+ title.textContent=b.id+" - "+b.puja;
+
+ const details=document.createElement("p");
+ details.textContent="Yajman: "+b.yajman+" | Main Pandit: "+b.pandit;
+
+ const status=document.createElement("p");
+ status.className="status";
+ status.textContent="Status: "+b.status;
+
+ const official=document.createElement("p");
+ official.textContent="Official WhatsApp confirmation: "+
+ (b.official?"Marked sent (demo)":"Not marked sent");
+
+ div.append(title,details,status,official);
+
+ if(b.status!=="Confirmed"&&b.status!=="Rejected"){
+  const approve=document.createElement("button");
+  approve.textContent="Approve Verification";
+  approve.onclick=()=>{
+   if(b.status!=="Team Confirmed"&&b.status!=="Under Verification"){
+    alert("Pehle Main Pandit aur sabhi required supporting Pandits ki availability confirm honi chahiye.");
+    return;
+   }
+   if(confirm("Kya aap verification approve karna chahte hain?")){
+    b.status="Under Verification";
+    alert("Verification approved. Official confirmation abhi pending hai.");
+    render();
+   }
+  };
+
+  const sent=document.createElement("button");
+  sent.textContent="Mark Official Message Sent";
+  sent.onclick=()=>{
+   if(b.status!=="Under Verification"){
+    alert("Pehle verification complete karein.");
+    return;
+   }
+   if(confirm("Kya official WhatsApp confirmation Yajman aur Main Pandit dono ko bhej di gayi hai?")){
+    b.official=true;
+    b.status="Confirmed";
+    render();
+   }
+  };
+
+  const reject=document.createElement("button");
+  reject.className="reject";
+  reject.textContent="Reject";
+  reject.onclick=()=>{
+   if(confirm("Kya booking reject karni hai?")){
+    b.status="Rejected";
+    render();
+   }
+  };
+
+  div.append(approve,sent,reject);
+ }
+
+ list.appendChild(div);
+ });
+
+ document.getElementById("total").textContent=bookings.length;
+ document.getElementById("pending").textContent=
+ bookings.filter(b=>b.status!=="Confirmed"&&b.status!=="Rejected").length;
+ document.getElementById("confirmed").textContent=
+ bookings.filter(b=>b.status==="Confirmed").length;
+}
+
+render();
+</script>
+
+</body>
+</html>
