@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA - Pre Launch Checklist</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#34221c;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:28px 15px}
+header h1{margin:0;color:#f4c66a}
+nav{background:#501b18;text-align:center;padding:12px}
+nav a{color:white;text-decoration:none;margin:7px;display:inline-block}
+.container{max-width:950px;margin:25px auto;padding:20px}
+.panel{background:white;border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 3px 12px #00000010}
+h2{color:#7b251d;border-bottom:1px solid #ead8bd;padding-bottom:9px}
+.item{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #eee}
+.item input{margin-top:5px;accent-color:#7b251d}
+.item label{line-height:1.5}
+.note{background:#fff4df;padding:14px;border-left:4px solid #d59a36;border-radius:6px;line-height:1.6}
+.progress{height:12px;background:#eee;border-radius:10px;overflow:hidden;margin:12px 0}
+#bar{height:100%;width:0;background:#a64b20;transition:.2s}
+button{background:#7b251d;color:white;border:0;padding:11px 17px;border-radius:7px;font-family:Georgia;cursor:pointer;margin:5px}
+button.secondary{background:#e4aa48;color:#351b12}
+footer{text-align:center;background:#501b18;color:white;padding:20px;margin-top:30px}
+@media(max-width:600px){.container{padding:12px}.panel{padding:15px}nav a{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Pre-Launch Checklist</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="admin-dashboard-final.html">Admin Dashboard</a>
+<a href="backend-development-plan.html">Backend Plan</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Launch Readiness</h2>
+<p>Har task complete hone ke baad checkbox tick karo.</p>
+<div class="progress"><div id="bar"></div></div>
+<strong id="count">0 of 25 completed</strong>
+</div>
+
+<div class="panel">
+<h2>1. Website Pages & Navigation</h2>
+<div class="item"><input type="checkbox"><label>Homepage properly open ho rahi hai.</label></div>
+<div class="item"><input type="checkbox"><label>Yajman registration aur login pages check kiye gaye hain.</label></div>
+<div class="item"><input type="checkbox"><label>Pandit registration aur profile pages check kiye gaye hain.</label></div>
+<div class="item"><input type="checkbox"><label>Puja search, details aur booking pages ke links check kiye gaye hain.</label></div>
+<div class="item"><input type="checkbox"><label>Admin pages ke links check kiye gaye hain.</label></div>
+
+<h2>2. Booking System</h2>
+<div class="item"><input type="checkbox"><label>Yajman Main Pandit select kar sakta hai.</label></div>
+<div class="item"><input type="checkbox"><label>Multiple supporting Pandits ka arrangement supported hai.</label></div>
+<div class="item"><input type="checkbox"><label>Main Pandit supporting Pandits ki availability confirm karega.</label></div>
+<div class="item"><input type="checkbox"><label>Home, Temple aur Other venue options check kiye gaye hain.</label></div>
+<div class="item"><input type="checkbox"><label>Booking ID aur booking status ka flow finalized hai.</label></div>
+<div class="item"><input type="checkbox"><label>Official VEDACHARYA confirmation process documented hai.</label></div>
+
+<h2>3. Pricing & Payments</h2>
+<div class="item"><input type="checkbox"><label>Pandit apni Puja service fee khud set kar sakta hai.</label></div>
+<div class="item"><input type="checkbox"><label>Recommended price range ko guidance ke roop mein dikhaya jata hai.</label></div>
+<div class="item"><input type="checkbox"><label>Seasonal recommended pricing ka process check kiya gaya hai.</label></div>
+<div class="item"><input type="checkbox"><label>Samagri, travel aur applicable charges separately display hote hain.</label></div>
+<div class="item"><input type="checkbox"><label>Commission slabs aur settlement rules finalized hain.</label></div>
+<div class="item"><input type="checkbox"><label>Payment provider, refund aur cancellation process reviewed hai.</label></div>
+
+<h2>4. Verification & Support</h2>
+<div class="item"><input type="checkbox"><label>Pandit profile verification process documented hai.</label></div>
+<div class="item"><input type="checkbox"><label>Admin ko sensitive documents ka secure access milega.</label></div>
+<div class="item"><input type="checkbox"><label>Support aur complaint handling process ready hai.</label></div>
+
+<h2>5. Policies & Security</h2>
+<div class="item"><input type="checkbox"><label>Terms and Conditions reviewed hain.</label></div>
+<div class="item"><input type="checkbox"><label>Privacy, refund aur cancellation policies reviewed hain.</label></div>
+<div class="item"><input type="checkbox"><label>Real backend authentication aur role-based access planned/implemented hai.</label></div>
+<div class="item"><input type="checkbox"><label>Website mobile aur desktop par test ki gayi hai.</label></div>
+<div class="item"><input type="checkbox"><label>Domain, hosting aur backup arrangements checked hain.</label></div>
+</div>
+
+<div class="panel">
+<h2>Important Before Launch</h2>
+<div class="note">
+Abhi GitHub Pages par website ka frontend hai. Checkbox tick karne se actual system functionality verify nahi hoti. Real booking, secure login, payment, admin access aur notifications ke liye backend aur proper testing zaroori hai.
+<br><br>
+Public launch se pehle applicable legal policies, business setup aur payment-provider requirements ko parent/guardian aur qualified professionals ke saath review karna.
+</div>
+</div>
+
+<div class="panel">
+<h2>Checklist Actions</h2>
+<button onclick="updateProgress()">Refresh Progress</button>
+<button class="secondary" onclick="window.print()">Print Checklist</button>
+<button class="secondary" onclick="resetChecks()">Reset Checks</button>
+</div>
+
+</div>
+
+<footer>
+© 2027 VEDACHARYA | Pre-Launch Checklist
+</footer>
+
+<script>
+const checks=document.querySelectorAll('input[type="checkbox"]');
+
+function updateProgress(){
+let done=0;
+checks.forEach(c=>{if(c.checked)done++});
+document.getElementById('count').textContent=
+done+' of '+checks.length+' completed';
+document.getElementById('bar').style.width=
+(done/checks.length*100)+'%';
+}
+
+checks.forEach(c=>c.addEventListener('change',updateProgress));
+
+function resetChecks(){
+if(confirm('Reset all checklist ticks?')){
+checks.forEach(c=>c.checked=false);
+updateProgress();
+}
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
