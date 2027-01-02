@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pandit Team Requests | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#fffaf0;color:#38231e;
+ font-family:Georgia,serif;
+}
+header{
+ background:linear-gradient(120deg,#7b251d,#a64b20);
+ color:white;text-align:center;padding:25px 12px;
+}
+header h1{margin:0;font-size:30px}
+nav{
+ background:#501b18;padding:12px;text-align:center;
+}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.container{
+ max-width:950px;margin:25px auto;padding:22px;
+}
+.panel{
+ background:white;border:1px solid #ead9bd;
+ border-radius:14px;padding:20px;margin-bottom:20px;
+ box-shadow:0 3px 12px #0000000b;
+}
+h2{color:#7b251d;margin-top:0}
+input,select{
+ width:100%;padding:12px;margin:7px 0 15px;
+ border:1px solid #d8c6ad;border-radius:7px;
+ font-size:15px;background:#fffdf9;
+}
+button{
+ background:#7b251d;color:white;border:0;
+ padding:11px 18px;border-radius:7px;
+ cursor:pointer;font-size:14px;
+}
+button:hover{background:#501b18}
+.invite{
+ border:1px solid #ead9bd;border-radius:10px;
+ padding:15px;margin:12px 0;
+}
+.status{font-weight:bold;color:#9a681b}
+.small{color:#76645a;font-size:13px}
+footer{
+ background:#501b18;color:white;text-align:center;
+ padding:20px;margin-top:30px;
+}
+@media(max-width:600px){
+ .container{padding:12px}
+ nav a{display:inline-block;margin:5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Pandit Team Coordination</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="pandit-dashboard.html">Dashboard</a>
+<a href="pandit-team.html">My Team</a>
+<a href="pandit-schedule.html">Schedule</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Team Request Management</h2>
+<p>
+Main Pandit yahan se kisi Puja ke liye supporting
+Pandits ko invitation bhejne ki entry kar sakta hai.
+</p>
+<p class="small">
+Note: Abhi ye frontend demo hai. Real invitation aur
+notification ke liye backend integration zaroori hoga.
+</p>
+</div>
+
+<div class="panel">
+<h2>New Supporting Pandit Invite</h2>
+
+<label>Booking ID</label>
+<input id="bookingId" placeholder="Example: VEDA1001">
+
+<label>Puja Name</label>
+<select id="pujaName">
+<option value="">Select Puja</option>
+<option>Satyanarayan Puja</option>
+<option>Griha Pravesh Puja</option>
+<option>Rudrabhishek</option>
+<option>Navgraha Shanti</option>
+<option>Wedding Puja</option>
+<option>Other Puja</option>
+</select>
+
+<label>Supporting Pandit Name</label>
+<input id="panditName" placeholder="Pandit ji ka naam">
+
+<label>Mobile Number</label>
+<input id="mobile" type="tel" maxlength="10"
+placeholder="10 digit mobile number">
+
+<label>Agreed Service Fee (₹)</label>
+<input id="fee" type="number" min="0"
+placeholder="Agreed amount">
+
+<button onclick="sendInvite()">Add Team Request</button>
+</div>
+
+<div class="panel">
+<h2>Team Invitation Status</h2>
+<div id="requestList">
+<p class="small">Abhi koi team request add nahi hui hai.</p>
+</div>
+</div>
+
+<div class="panel">
+<h2>Important Team Rules</h2>
+<ul>
+<li>Main Pandit supporting Pandits ki availability coordinate karega.</li>
+<li>Har supporting Pandit ko invitation accept ya decline karna hoga.</li>
+<li>Sabhi required Pandits ki availability confirm honi chahiye.</li>
+<li>Main Pandit VEDACHARYA team ko final team status batayega.</li>
+<li>Main Pandit change hone par Yajman ki permission zaroori hogi.</li>
+<li>Har Pandit ki agreed fee alag record hogi.</li>
+</ul>
+</div>
+
+</div>
+
+<footer>
+<p>© 2027 VEDACHARYA</p>
+<p>Tradition • Trust • Togetherness</p>
+</footer>
+
+<script>
+let requests=[];
+
+function sendInvite(){
+ const booking=document.getElementById("bookingId").value.trim();
+ const puja=document.getElementById("pujaName").value;
+ const name=document.getElementById("panditName").value.trim();
+ const mobile=document.getElementById("mobile").value.trim();
+ const fee=document.getElementById("fee").value;
+
+ if(!booking||!puja||!name||!/^[0-9]{10}$/.test(mobile)||fee===""){
+  alert("Please sabhi details sahi se bharein.");
+  return;
+ }
+
+ requests.push({
+  booking,puja,name,mobile,fee,status:"Pending"
+ });
+
+ renderRequests();
+
+ document.getElementById("bookingId").value="";
+ document.getElementById("pujaName").value="";
+ document.getElementById("panditName").value="";
+ document.getElementById("mobile").value="";
+ document.getElementById("fee").value="";
+}
+
+function updateStatus(index,status){
+ requests[index].status=status;
+ renderRequests();
+}
+
+function renderRequests(){
+ const list=document.getElementById("requestList");
+ list.innerHTML="";
+
+ requests.forEach((r,i)=>{
+  const item=document.createElement("div");
+  item.className="invite";
+
+  const details=document.createElement("div");
+  details.textContent=
+   r.name+" | "+r.puja+" | Booking: "+r.booking+
+   " | Fee: ₹"+r.fee+" | Mobile: "+r.mobile;
+
+  const status=document.createElement("p");
+  status.className="status";
+  status.textContent="Status: "+r.status;
+
+  item.appendChild(details);
+  item.appendChild(status);
+
+  if(r.status==="Pending"){
+   ["Accepted","Declined"].forEach(s=>{
+    const btn=document.createElement("button");
+    btn.textContent=s;
+    btn.style.marginRight="8px";
+    btn.onclick=()=>updateStatus(i,s);
+    item.appendChild(btn);
+   });
+  }
+
+  list.appendChild(item);
+ });
+}
+</script>
+
+</body>
+</html>
