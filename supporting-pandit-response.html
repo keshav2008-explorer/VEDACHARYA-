@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Invitation | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#fffaf0;color:#38231e;
+ font-family:Georgia,serif;
+}
+header{
+ background:linear-gradient(120deg,#7b251d,#a64b20);
+ color:white;text-align:center;padding:25px 12px;
+}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.container{max-width:850px;margin:25px auto;padding:15px}
+.panel{
+ background:white;border:1px solid #ead9bd;
+ border-radius:13px;padding:22px;margin-bottom:20px;
+}
+h2{color:#7b251d;margin-top:0}
+.detail{
+ padding:12px;border-bottom:1px solid #eee5d8;
+ display:flex;justify-content:space-between;gap:10px;
+}
+button{
+ border:0;border-radius:7px;padding:12px 20px;
+ color:white;background:#287344;cursor:pointer;
+ margin:8px 8px 0 0;font-size:15px;
+}
+.decline{background:#9c3028}
+.note{color:#76645a;font-size:13px}
+#status{font-weight:bold;color:#9a681b}
+footer{
+ background:#501b18;color:white;text-align:center;
+ padding:20px;margin-top:30px;
+}
+@media(max-width:550px){
+ .detail{display:block}
+ nav a{display:inline-block;margin:5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Supporting Pandit Invitation</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="pandit-dashboard.html">Pandit Dashboard</a>
+<a href="pandit-team.html">My Team</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>New Team Invitation</h2>
+<p>
+Namaste Pandit Ji! Aapko ek Main Pandit ki taraf se
+Puja mein supporting Pandit ke roop mein invite kiya gaya hai.
+</p>
+<p class="note">
+Neeche di gayi details check karke apna response dein.
+</p>
+</div>
+
+<div class="panel">
+<h2>Invitation Details</h2>
+
+<div class="detail">
+<strong>Booking ID</strong><span>VEDA1001</span>
+</div>
+<div class="detail">
+<strong>Puja Name</strong><span>Satyanarayan Puja</span>
+</div>
+<div class="detail">
+<strong>Main Pandit</strong><span>Demo Main Pandit</span>
+</div>
+<div class="detail">
+<strong>Puja Date</strong><span>15 February 2027</span>
+</div>
+<div class="detail">
+<strong>Puja Time</strong><span>10:00 AM</span>
+</div>
+<div class="detail">
+<strong>Venue</strong><span>Yajman Home</span>
+</div>
+<div class="detail">
+<strong>Agreed Fee</strong><span>₹2,000</span>
+</div>
+
+<p class="note">
+Ye sample invitation details hain. Real booking mein
+details backend se aayengi.
+</p>
+</div>
+
+<div class="panel">
+<h2>Your Response</h2>
+<p id="status">Status: Waiting for your response</p>
+
+<button onclick="respond('Accepted')">
+Accept Invitation
+</button>
+
+<button class="decline" onclick="respond('Declined')">
+Decline Invitation
+</button>
+
+<p class="note" id="message">
+Accept karne se pehle date, time, venue aur agreed fee
+achhe se check karein.
+</p>
+</div>
+
+<div class="panel">
+<h2>Important Instructions</h2>
+<ul>
+<li>Invitation accept karne se pehle apni availability confirm karein.</li>
+<li>Agreed fee aur Puja details ko dhyan se check karein.</li>
+<li>Main Pandit ke saath coordination banaye rakhein.</li>
+<li>Kisi bhi change ki information Main Pandit ko dein.</li>
+<li>Final booking VEDACHARYA verification aur official confirmation ke baad hi confirmed hogi.</li>
+</ul>
+</div>
+
+</div>
+
+<footer>
+<p>© 2027 VEDACHARYA</p>
+<p>Tradition • Trust • Togetherness</p>
+</footer>
+
+<script>
+function respond(choice){
+ if(!confirm("Kya aap "+choice+" karna chahte hain?")){
+  return;
+ }
+
+ document.getElementById("status").textContent=
+  "Status: "+choice;
+
+ document.getElementById("message").textContent=
+  choice==="Accepted"
+  ? "Aapne invitation accept kar liya hai. Ye demo response hai."
+  : "Aapne invitation decline kar diya hai. Ye demo response hai.";
+
+ document.querySelectorAll("button").forEach(btn=>{
+  btn.disabled=true;
+  btn.style.opacity="0.6";
+ });
+}
+</script>
+
+</body>
+</html>
