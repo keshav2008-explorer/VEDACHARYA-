@@ -17,13 +17,14 @@ main{max-width:850px;margin:30px auto;padding:20px}
 .top{text-align:center;border-bottom:1px solid #ead8bd;padding-bottom:20px}
 .avatar{width:95px;height:95px;border-radius:50%;background:#f5e3c5;display:flex;align-items:center;justify-content:center;font-size:45px;margin:auto}
 h2,h3{color:#7b251d}
-.verified{display:inline-block;background:#e5f4e7;color:#276738;padding:4px 12px;border-radius:20px;font-size:12px}
+.status{display:inline-block;background:#fff0d4;color:#79501e;padding:5px 12px;border-radius:20px;font-size:12px}
 .details{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
 .detail{background:#fffaf0;padding:13px;border-radius:8px}
 .service{padding:12px 0;border-bottom:1px solid #eee2d2}
-button{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;font-family:Georgia,serif}
+button,.btn{display:inline-block;background:linear-gradient(120deg,#7b251d,#a64b20);color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;font-family:Georgia,serif;text-decoration:none}
 .notice{background:#fff3dc;padding:14px;border-left:4px solid #d59a36;margin-top:20px}
 footer{text-align:center;background:#501b18;color:#f5dfbd;padding:20px;margin-top:30px}
+@media(max-width:550px){main{padding:12px}.profile{padding:18px}}
 </style>
 </head>
 <body>
@@ -45,29 +46,40 @@ footer{text-align:center;background:#501b18;color:#f5dfbd;padding:20px;margin-to
 
 <div class="top">
 <div class="avatar">🕉️</div>
-<h2>Pandit Name</h2>
-<span class="verified">Verification status: Demo</span>
-<p>Vedic Rituals & Religious Ceremonies</p>
+<h2 id="panditName">Pandit Profile</h2>
+<span class="status">Demo Profile · Not Verified</span>
+<p id="tagline">Vedic Rituals & Religious Ceremonies</p>
 </div>
 
 <h3>About Pandit</h3>
-<p>
-This section will display the Pandit's introduction, traditional
-knowledge, areas of expertise and professional background.
+<p id="about">
+Pandit introduction and professional background will be displayed here.
 </p>
 
+<h3>Profile Details</h3>
 <div class="details">
-<div class="detail"><strong>Experience</strong><br>To be updated</div>
-<div class="detail"><strong>Location</strong><br>To be updated</div>
-<div class="detail"><strong>Languages</strong><br>To be updated</div>
-<div class="detail"><strong>Rating</strong><br>Not available yet</div>
+<div class="detail">
+<strong>Experience</strong><br>
+<span id="experience">To be updated</span>
+</div>
+<div class="detail">
+<strong>Location</strong><br>
+<span id="location">To be updated</span>
+</div>
+<div class="detail">
+<strong>Languages</strong><br>
+<span id="languages">To be updated</span>
+</div>
+<div class="detail">
+<strong>Rating</strong><br>
+<span id="rating">Not available</span>
+</div>
 </div>
 
-<h3>Puja Services</h3>
-<div class="service">Ganesh Puja — Price to be confirmed</div>
-<div class="service">Satyanarayan Puja — Price to be confirmed</div>
-<div class="service">Griha Pravesh Puja — Price to be confirmed</div>
-<div class="service">Navgraha Shanti — Price to be confirmed</div>
+<h3>Puja Specialities</h3>
+<div id="services">
+<div class="service">Speciality information will be updated.</div>
+</div>
 
 <h3>Venue Preferences</h3>
 <p>Home, temple or mutually agreed venue, subject to availability and permission.</p>
@@ -78,12 +90,13 @@ knowledge, areas of expertise and professional background.
 <h3>Booking</h3>
 <p>Interested Yajmans can submit a booking request. A request is not a confirmed booking.</p>
 
-<a href="pooja-booking.html">
-<button type="button">Request a Puja Booking</button>
+<a class="btn" id="bookingButton" href="pooja-booking2.html">
+Request a Puja Booking
 </a>
 
 <div class="notice">
-<strong>Demo Profile:</strong> This page currently contains sample placeholders, not a real Pandit's verified information. Real profile data and verification status will be displayed after the backend is connected and the Pandit is approved.
+<strong>Important Demo Notice:</strong>
+The profiles displayed here are sample information. They do not represent real or verified Pandits. Actual experience, qualifications, identity verification, service fees and reviews will be displayed only after genuine Pandit registration and admin verification.
 </div>
 
 </div>
@@ -92,6 +105,84 @@ knowledge, areas of expertise and professional background.
 <footer>
 <p>© 2027 VEDACHARYA. All Rights Reserved.</p>
 </footer>
+
+<script>
+const demoPandits = {
+  "Pandit Anand Sharma": {
+    location:"Pune, Maharashtra",
+    languages:"Hindi, Sanskrit",
+    rating:"Demo rating: 4.9/5",
+    specialities:["Griha Pravesh","Satyanarayan Katha"],
+    about:"Sample profile describing traditional home ceremonies and family poojas."
+  },
+  "Pandit Mahesh Kulkarni": {
+    location:"Mumbai, Maharashtra",
+    languages:"Marathi, Sanskrit",
+    rating:"Demo rating: 4.8/5",
+    specialities:["Satyanarayan Katha","Rudrabhishek"],
+    about:"Sample profile describing poojas and rituals following regional family customs."
+  },
+  "Pandit Ram Narayan Mishra": {
+    location:"Varanasi, Uttar Pradesh",
+    languages:"Hindi, Sanskrit",
+    rating:"Demo rating: 4.7/5",
+    specialities:["Vivah Sanskar","Satyanarayan Katha"],
+    about:"Sample profile describing wedding rites and traditional religious ceremonies."
+  },
+  "Pandit Shivaprasad Rao": {
+    location:"Bengaluru, Karnataka",
+    languages:"Kannada, Sanskrit",
+    rating:"Demo rating: 4.6/5",
+    specialities:["Griha Pravesh","Rudrabhishek"],
+    about:"Sample profile describing home ceremonies and Shiva worship traditions."
+  },
+  "Pandit Vivek Tripathi": {
+    location:"New Delhi, Delhi",
+    languages:"Hindi, Sanskrit",
+    rating:"Demo rating: 4.8/5",
+    specialities:["Satyanarayan Katha","Vivah Sanskar"],
+    about:"Sample profile describing family ceremonies and selected auspicious occasions."
+  },
+  "Pandit Narayan Deshmukh": {
+    location:"Nashik, Maharashtra",
+    languages:"Marathi, Hindi",
+    rating:"Demo rating: 4.5/5",
+    specialities:["Griha Pravesh","Vivah Sanskar"],
+    about:"Sample profile describing traditional ceremonies and guidance for family events."
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const selectedName = params.get("pandit");
+const pandit = demoPandits[selectedName];
+
+if (pandit) {
+  document.getElementById("panditName").textContent = selectedName;
+  document.getElementById("location").textContent = pandit.location;
+  document.getElementById("languages").textContent = pandit.languages;
+  document.getElementById("rating").textContent = pandit.rating;
+  document.getElementById("about").textContent = pandit.about;
+
+  const services = document.getElementById("services");
+  services.replaceChildren();
+
+  pandit.specialities.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "service";
+    div.textContent = item;
+    services.appendChild(div);
+  });
+
+  document.getElementById("bookingButton").href =
+    "pooja-booking2.html?pandit=" + encodeURIComponent(selectedName);
+} else if (selectedName) {
+  document.getElementById("panditName").textContent = selectedName;
+  document.getElementById("about").textContent =
+    "This Pandit's detailed profile is not available in the current demo directory.";
+  document.getElementById("services").textContent =
+    "Please explore the available sample profiles.";
+}
+</script>
 
 </body>
 </html>
