@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Yajman Management | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#333;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:25px 15px}
+header h1{margin:0;font-size:30px}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px 12px;font-size:14px}
+.container{max-width:1150px;margin:25px auto;padding:20px}
+.panel{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #00000012;margin-bottom:20px}
+h2{color:#7b251d;margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.stat{background:#fff5df;border-left:4px solid #d59a36;padding:16px;border-radius:8px}
+.stat strong{display:block;font-size:25px;color:#7b251d;margin-top:8px}
+input,select{padding:11px;border:1px solid #ccc;border-radius:7px;font-family:inherit;margin:5px;max-width:100%}
+button{background:#7b251d;color:white;border:0;padding:10px 15px;border-radius:6px;cursor:pointer;font-family:inherit}
+button:hover{background:#a64b20}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{padding:12px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+th{background:#fff3dc;color:#501b18}
+.status{padding:5px 9px;border-radius:12px;font-size:12px;background:#e7f5e9;color:#23632b}
+.pending{background:#fff1d6;color:#805500}
+.profile{display:none;background:#fff8e9;padding:18px;border-radius:8px;margin-top:15px}
+footer{text-align:center;padding:20px;background:#501b18;color:white}
+.small{font-size:12px;color:#777}
+@media(max-width:600px){.container{padding:12px}.panel{padding:15px}header h1{font-size:24px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Admin Yajman Management</p>
+</header>
+
+<nav>
+<a href="admin-dashboard.html">Admin Dashboard</a>
+<a href="admin-booking-management.html">Bookings</a>
+<a href="admin-pandit-management.html">Pandits</a>
+<a href="index.html">Website Home</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Yajman Overview</h2>
+<div class="stats">
+<div class="stat">Total Yajman<strong>250</strong></div>
+<div class="stat">Active Yajman<strong>185</strong></div>
+<div class="stat">New Registrations<strong>18</strong></div>
+<div class="stat">Total Bookings<strong>420</strong></div>
+</div>
+<p class="small">Sample dashboard numbers for frontend demonstration only.</p>
+</div>
+
+<div class="panel">
+<h2>Registered Yajman</h2>
+
+<input type="text" id="search" placeholder="Search name, ID or mobile..." oninput="filterRows()">
+
+<select id="statusFilter" onchange="filterRows()">
+<option value="all">All Yajman</option>
+<option value="Active">Active</option>
+<option value="Pending">Pending</option>
+</select>
+
+<div class="table-wrap">
+<table id="yajmanTable">
+<thead>
+<tr>
+<th>Yajman ID</th>
+<th>Name</th>
+<th>Mobile</th>
+<th>Bookings</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr data-status="Active">
+<td>Y001</td><td>Rahul Sharma</td><td>98XXXXXX10</td>
+<td>5</td><td><span class="status">Active</span></td>
+<td><button onclick="showProfile('Rahul Sharma','Y001','5','Mumbai')">View</button></td>
+</tr>
+<tr data-status="Active">
+<td>Y002</td><td>Amit Verma</td><td>97XXXXXX20</td>
+<td>3</td><td><span class="status">Active</span></td>
+<td><button onclick="showProfile('Amit Verma','Y002','3','Pune')">View</button></td>
+</tr>
+<tr data-status="Pending">
+<td>Y003</td><td>Neha Patel</td><td>99XXXXXX30</td>
+<td>0</td><td><span class="status pending">Pending</span></td>
+<td><button onclick="showProfile('Neha Patel','Y003','0','Nashik')">View</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="profile" id="profile">
+<h3>Yajman Profile (Demo)</h3>
+<p><b>Name:</b> <span id="pName"></span></p>
+<p><b>Yajman ID:</b> <span id="pId"></span></p>
+<p><b>Total Bookings:</b> <span id="pBookings"></span></p>
+<p><b>City:</b> <span id="pCity"></span></p>
+<button onclick="closeProfile()">Close Profile</button>
+</div>
+</div>
+
+<div class="panel">
+<h2>Admin Guidelines</h2>
+<ul>
+<li>Yajman ki account details authorized Admin hi access kare.</li>
+<li>Customer ki personal information public na dikhayein.</li>
+<li>Booking history aur complaints ko record ke saath review karein.</li>
+<li>Account suspend karne se pehle proper review process rakhein.</li>
+<li>Customer data ko bina zarurat share na karein.</li>
+</ul>
+<p class="small">Actual customer records, secure login, permissions aur account actions ke liye backend zaroori hoga.</p>
+</div>
+
+</div>
+
+<footer>© 2027 VEDACHARYA | Admin Panel</footer>
+
+<script>
+function showProfile(name,id,bookings,city){
+document.getElementById('pName').textContent=name;
+document.getElementById('pId').textContent=id;
+document.getElementById('pBookings').textContent=bookings;
+document.getElementById('pCity').textContent=city;
+document.getElementById('profile').style.display='block';
+}
+function closeProfile(){
+document.getElementById('profile').style.display='none';
+}
+function filterRows(){
+let search=document.getElementById('search').value.toLowerCase();
+let status=document.getElementById('statusFilter').value;
+document.querySelectorAll('#yajmanTable tbody tr').forEach(row=>{
+let matchesText=row.innerText.toLowerCase().includes(search);
+let matchesStatus=status==='all'||row.dataset.status===status;
+row.style.display=matchesText&&matchesStatus?'':'none';
+});
+}
+</script>
+</body>
+</html>
