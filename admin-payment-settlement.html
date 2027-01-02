@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Payment & Settlement | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#333;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:25px}
+nav{background:#501b18;text-align:center;padding:12px}
+nav a{color:white;text-decoration:none;margin:8px 12px}
+.container{max-width:1100px;margin:25px auto;padding:15px}
+.panel{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #00000012}
+h2{color:#7b251d}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:#fff3dc;padding:16px;border-left:4px solid #d59a36;border-radius:7px}
+.stat strong{display:block;font-size:23px;color:#7b251d;margin-top:8px}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{padding:12px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+th{background:#fff3dc;color:#501b18}
+.table-wrap{overflow-x:auto}
+.status{padding:5px 9px;border-radius:12px;font-size:12px;background:#fff1d6;color:#805500}
+.done{background:#e7f5e9;color:#23632b}
+select{padding:10px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+button{padding:9px 13px;background:#7b251d;color:white;border:0;border-radius:6px;cursor:pointer}
+.small{font-size:12px;color:#777}
+footer{background:#501b18;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Admin Payment & Settlement</p>
+</header>
+
+<nav>
+<a href="admin-dashboard.html">Dashboard</a>
+<a href="admin-booking-management.html">Bookings</a>
+<a href="admin-pandit-management.html">Pandits</a>
+<a href="admin-yajman-management.html">Yajman</a>
+<a href="index.html">Home</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Payment Overview</h2>
+<div class="stats">
+<div class="stat">Total Collection<strong>₹2,50,000</strong></div>
+<div class="stat">Platform Commission<strong>₹18,500</strong></div>
+<div class="stat">Pandit Settlement<strong>₹2,10,000</strong></div>
+<div class="stat">Pending Settlement<strong>₹21,500</strong></div>
+</div>
+<p class="small">Illustrative sample figures only, not actual financial records.</p>
+</div>
+
+<div class="panel">
+<h2>Booking Payment Records</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Booking ID</th>
+<th>Yajman</th>
+<th>Amount</th>
+<th>Commission</th>
+<th>Pandit Share</th>
+<th>Payment Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B001</td><td>Rahul Sharma</td><td>₹5,000</td>
+<td>₹350</td><td>₹4,650</td>
+<td><span class="status done">Paid</span></td>
+</tr>
+<tr>
+<td>B002</td><td>Amit Verma</td><td>₹3,000</td>
+<td>₹210</td><td>₹2,790</td>
+<td><span class="status">Pending</span></td>
+</tr>
+<tr>
+<td>B003</td><td>Neha Patel</td><td>₹10,000</td>
+<td>₹400</td><td>₹9,600</td>
+<td><span class="status done">Paid</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="small">Sample calculations: commission slabs apply to Pandit's service fee only. Samagri and travel are excluded where separately itemised.</p>
+</div>
+
+<div class="panel">
+<h2>Pandit Settlement Records</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Pandit ID</th>
+<th>Pandit Name</th>
+<th>Booking ID</th>
+<th>Settlement Amount</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P001</td><td>Ramesh Sharma</td><td>B001</td>
+<td>₹4,650</td><td><span class="status">Pending</span></td>
+<td><button onclick="alert('Demo only: backend payment provider required.')">View</button></td>
+</tr>
+<tr>
+<td>P002</td><td>Suresh Mishra</td><td>B003</td>
+<td>₹9,600</td><td><span class="status done">Settled</span></td>
+<td><button onclick="alert('Demo settlement record.')">View</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="panel">
+<h2>Settlement Guidelines</h2>
+<ul>
+<li>Har Pandit ki agreed service fee alag record honi chahiye.</li>
+<li>Main Pandit aur supporting Pandits ke shares item-wise dikhne chahiye.</li>
+<li>Platform commission agreed slab ke hisaab se calculate ho.</li>
+<li>Payment gateway charges aur applicable taxes transparent rakhein.</li>
+<li>Refund, cancellation aur settlement adjustment ka record maintain karein.</li>
+<li>Settlement approved payment provider ke through process ho.</li>
+<li>Admin bina authorization ke kisi Pandit ka payout change na kare.</li>
+</ul>
+<p class="small">Actual payment processing, bank details aur payout ke liye approved provider, secure backend aur proper authorization zaroori hai. Yeh page payment transfer nahi karta.</p>
+</div>
+
+</div>
+
+<footer>© 2027 VEDACHARYA | Admin Panel</footer>
+</body>
+</html>
