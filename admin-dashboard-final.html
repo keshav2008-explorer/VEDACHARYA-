@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA - Admin Control Center</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#333;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:28px 15px}
+nav{background:#501b18;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px}
+.container{max-width:1100px;margin:25px auto;padding:15px}
+h2{color:#7b251d}
+.panel{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #00000012}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.item{background:#fff8e9;border:1px solid #f0dfc1;border-radius:9px;padding:18px}
+.item h3{color:#7b251d;margin-top:0}
+.item p{font-size:13px;color:#666}
+.item a{display:inline-block;background:#7b251d;color:white;padding:9px 13px;border-radius:6px;text-decoration:none;font-size:13px}
+.item a:hover{background:#a64b20}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#fff3dc;padding:15px;border-left:4px solid #d59a36;border-radius:7px}
+.stat strong{display:block;color:#7b251d;font-size:24px;margin-top:7px}
+.note{font-size:12px;color:#777}
+footer{background:#501b18;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Admin Control Center</p>
+</header>
+
+<nav>
+<a href="index.html">Website Home</a>
+<a href="admin-dashboard.html">Old Dashboard</a>
+<a href="admin-dashboard-final.html">Control Center</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Admin Overview</h2>
+<div class="stats">
+<div class="stat">Bookings<strong>420</strong></div>
+<div class="stat">Pandits<strong>85</strong></div>
+<div class="stat">Yajman<strong>250</strong></div>
+<div class="stat">Support Tickets<strong>4</strong></div>
+</div>
+<p class="note">Sample figures only. Live database connection is not available yet.</p>
+</div>
+
+<div class="panel">
+<h2>Booking Management</h2>
+<div class="grid">
+<div class="item"><h3>Bookings</h3><p>Review and verify Puja booking requests.</p><a href="admin-booking-management.html">Open</a></div>
+<div class="item"><h3>Payment & Settlement</h3><p>Review payment records and Pandit settlements.</p><a href="admin-payment-settlement.html">Open</a></div>
+<div class="item"><h3>Reports</h3><p>View booking and commission reports.</p><a href="admin-reports.html">Open</a></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Pandit Management</h2>
+<div class="grid">
+<div class="item"><h3>Pandit List</h3><p>Manage registered Pandits.</p><a href="admin-pandit-management.html">Open</a></div>
+<div class="item"><h3>Profile Review</h3><p>Review Pandit information and verification.</p><a href="admin-pandit-profile-review.html">Open</a></div>
+<div class="item"><h3>Seasonal Pricing</h3><p>Manage recommended Puja price ranges.</p><a href="admin-seasonal-pricing.html">Open</a></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Customer Management</h2>
+<div class="grid">
+<div class="item"><h3>Yajman Management</h3><p>View customer profiles and activity.</p><a href="admin-yajman-management.html">Open</a></div>
+<div class="item"><h3>Reviews</h3><p>Review feedback and moderation requests.</p><a href="admin-reviews-management.html">Open</a></div>
+<div class="item"><h3>Support Tickets</h3><p>Handle Yajman and Pandit support requests.</p><a href="admin-support-tickets.html">Open</a></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Admin Guidelines</h2>
+<ul>
+<li>Verify Pandit profiles before enabling services.</li>
+<li>Check Main Pandit and supporting Pandit availability before booking confirmation.</li>
+<li>Send official booking confirmation to both Yajman and Main Pandit.</li>
+<li>Keep all payment and commission records transparent.</li>
+<li>Protect personal and confidential information.</li>
+<li>Only authorized Admins should access sensitive records.</li>
+</ul>
+<p class="note">This is a frontend navigation demo, not a secure Admin login system. Backend authentication and role permissions are still required.</p>
+</div>
+
+</div>
+
+<footer>© 2027 VEDACHARYA | Admin Control Center</footer>
+</body>
+</html>
