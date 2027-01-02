@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Reviews Management | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#333;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:25px 15px}
+nav{background:#501b18;text-align:center;padding:12px}
+nav a{color:white;text-decoration:none;margin:8px 12px;font-size:14px}
+.container{max-width:1050px;margin:25px auto;padding:15px}
+.panel{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #00000012}
+h2{color:#7b251d;margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#fff3dc;padding:15px;border-left:4px solid #d59a36;border-radius:7px}
+.stat strong{display:block;font-size:25px;color:#7b251d;margin-top:7px}
+.review{border:1px solid #eee;border-radius:9px;padding:16px;margin:14px 0}
+.review h3{color:#501b18;margin:0 0 8px}
+.stars{color:#d59a36;font-size:19px}
+.meta{font-size:13px;color:#777}
+button,select{padding:10px 13px;border:0;border-radius:6px;font-family:inherit;margin:5px;cursor:pointer}
+button{background:#7b251d;color:white}
+button:hover{background:#a64b20}
+select{border:1px solid #ccc;background:white}
+.approved{color:#26733b;background:#e7f5e9;padding:5px 9px;border-radius:12px;font-size:12px}
+.pending{color:#805500;background:#fff1d6;padding:5px 9px;border-radius:12px;font-size:12px}
+.hidden{color:#8a2525;background:#ffe8e8;padding:5px 9px;border-radius:12px;font-size:12px}
+.small{font-size:12px;color:#777}
+footer{background:#501b18;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Admin Reviews Management</p>
+</header>
+
+<nav>
+<a href="admin-dashboard.html">Dashboard</a>
+<a href="admin-pandit-management.html">Pandits</a>
+<a href="admin-yajman-management.html">Yajman</a>
+<a href="admin-booking-management.html">Bookings</a>
+<a href="index.html">Home</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Review Overview</h2>
+<div class="stats">
+<div class="stat">Total Reviews<strong>320</strong></div>
+<div class="stat">Approved<strong>285</strong></div>
+<div class="stat">Pending Review<strong>25</strong></div>
+<div class="stat">Flagged<strong>10</strong></div>
+</div>
+<p class="small">All numbers are sample demonstration data.</p>
+</div>
+
+<div class="panel">
+<h2>Review List</h2>
+
+<select id="filter" onchange="filterReviews()">
+<option value="all">All Reviews</option>
+<option value="Pending">Pending</option>
+<option value="Approved">Approved</option>
+<option value="Hidden">Hidden</option>
+</select>
+
+<div id="reviews">
+
+<div class="review" data-status="Pending">
+<h3>Rahul Sharma → Pandit Ramesh</h3>
+<div class="stars">★★★★★</div>
+<p>Pu ja ka anubhav achha raha. Pandit ji ne vidhi ko achhe se samjhaya.</p>
+<div class="meta">Review ID: R001 | Booking: B001 | 01 Jan 2027</div>
+<p><span class="pending status">Pending</span></p>
+<button onclick="updateStatus(this,'Approved')">Approve</button>
+<button onclick="updateStatus(this,'Hidden')">Hide</button>
+</div>
+
+<div class="review" data-status="Approved">
+<h3>Amit Verma → Pandit Suresh</h3>
+<div class="stars">★★★★☆</div>
+<p>Samay par aaye aur Puja achhe se sampann karayi.</p>
+<div class="meta">Review ID: R002 | Booking: B002 | 29 Dec 2026</div>
+<p><span class="approved status">Approved</span></p>
+<button onclick="updateStatus(this,'Hidden')">Hide</button>
+</div>
+
+<div class="review" data-status="Hidden">
+<h3>Neha Patel → Pandit Mohan</h3>
+<div class="stars">★★☆☆☆</div>
+<p>Service se santusht nahi thi. Kripya feedback par dhyan dein.</p>
+<div class="meta">Review ID: R003 | Booking: B003 | 27 Dec 2026</div>
+<p><span class="hidden status">Hidden</span></p>
+<button onclick="updateStatus(this,'Approved')">Restore</button>
+</div>
+
+</div>
+<p class="small">Review moderation should follow a clear, fair policy. Genuine negative feedback should not be hidden merely because it is negative.</p>
+</div>
+
+<div class="panel">
+<h2>Review Management Rules</h2>
+<ul>
+<li>Review sirf completed booking se linked hona chahiye.</li>
+<li>Fake, abusive, spam ya personal information wale reviews ko policy ke hisaab se review karein.</li>
+<li>Pandit ko review ka jawab dene ka option milna chahiye.</li>
+<li>Review hide karne ka reason aur Admin action ka record maintain hona chahiye.</li>
+<li>Yajman aur Pandit dono ke saath fair moderation honi chahiye.</li>
+</ul>
+</div>
+
+</div>
+
+<footer>© 2027 VEDACHARYA | Admin Panel</footer>
+
+<script>
+function updateStatus(button,newStatus){
+const review=button.closest('.review');
+review.dataset.status=newStatus;
+const status=review.querySelector('.status');
+status.className='status '+newStatus.toLowerCase();
+status.textContent=newStatus;
+filterReviews();
+}
+function filterReviews(){
+const selected=document.getElementById('filter').value;
+document.querySelectorAll('.review').forEach(review=>{
+review.style.display=(selected==='all'||review.dataset.status===selected)?'block':'none';
+});
+}
+</script>
+
+</body>
+</html>
