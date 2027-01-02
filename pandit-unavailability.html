@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pandit Availability | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#fffaf0;color:#38231e;
+ font-family:Georgia,serif;
+}
+header{
+ background:linear-gradient(120deg,#7b251d,#a64b20);
+ color:white;text-align:center;padding:25px 12px;
+}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.container{max-width:900px;margin:25px auto;padding:15px}
+.panel{
+ background:white;border:1px solid #ead9bd;
+ border-radius:13px;padding:22px;margin-bottom:20px;
+}
+h2{color:#7b251d;margin-top:0}
+label{display:block;margin-top:12px;font-weight:bold}
+input,select,textarea{
+ width:100%;padding:12px;margin-top:7px;
+ border:1px solid #d8c6ad;border-radius:7px;
+ font-size:15px;background:#fffdf9;
+}
+button{
+ background:#7b251d;color:white;border:0;
+ padding:12px 18px;border-radius:7px;
+ margin-top:17px;cursor:pointer;
+}
+.record{
+ border:1px solid #ead9bd;padding:14px;
+ border-radius:9px;margin-top:12px;
+}
+.status{font-weight:bold;color:#9a681b}
+.small{font-size:13px;color:#76645a}
+footer{
+ background:#501b18;color:white;text-align:center;
+ padding:20px;margin-top:30px;
+}
+@media(max-width:550px){
+ nav a{display:inline-block;margin:5px}
+ .container{padding:10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Pandit Leave & Availability Management</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="pandit-dashboard.html">Dashboard</a>
+<a href="pandit-schedule.html">Schedule</a>
+<a href="pandit-team.html">My Team</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>My Availability</h2>
+<p>
+Pandit Ji, apni availability update rakhein taaki
+Yajman ko aapki sahi booking availability dikh sake.
+</p>
+<p class="small">
+Note: Ye abhi frontend demo hai. Real booking system
+mein availability backend se sync hogi.
+</p>
+</div>
+
+<div class="panel">
+<h2>Mark Unavailable Dates</h2>
+
+<label>Leave Start Date</label>
+<input type="date" id="startDate">
+
+<label>Leave End Date</label>
+<input type="date" id="endDate">
+
+<label>Reason</label>
+<select id="reason">
+<option value="">Select Reason</option>
+<option>Personal Work</option>
+<option>Family Function</option>
+<option>Travel</option>
+<option>Health / Rest</option>
+<option>Other</option>
+</select>
+
+<label>Additional Details (Optional)</label>
+<textarea id="details" rows="3"
+placeholder="Additional information..."></textarea>
+
+<button onclick="addLeave()">Save Unavailability</button>
+</div>
+
+<div class="panel">
+<h2>My Unavailability Records</h2>
+<div id="records">
+<p class="small">Abhi koi leave record add nahi hua.</p>
+</div>
+</div>
+
+<div class="panel">
+<h2>Important Guidelines</h2>
+<ul>
+<li>Apni leave dates pehle se update karein.</li>
+<li>Already confirmed Puja ko bina proper coordination cancel na karein.</li>
+<li>Emergency mein VEDACHARYA support team ko inform karein.</li>
+<li>Supporting Pandits ko bhi apni availability update rakhni chahiye.</li>
+<li>Leave dates ke dauran naye booking requests assign nahi hone chahiye.</li>
+</ul>
+</div>
+
+</div>
+
+<footer>
+<p>© 2027 VEDACHARYA</p>
+<p>Tradition • Trust • Togetherness</p>
+</footer>
+
+<script>
+const today=new Date().toISOString().split("T")[0];
+document.getElementById("startDate").min=today;
+document.getElementById("endDate").min=today;
+
+let leaves=[];
+
+function addLeave(){
+ const start=document.getElementById("startDate").value;
+ const end=document.getElementById("endDate").value;
+ const reason=document.getElementById("reason").value;
+ const details=document.getElementById("details").value.trim();
+
+ if(!start||!end||!reason){
+  alert("Please sabhi required details bharein.");
+  return;
+ }
+
+ if(start<today||end<today||end<start){
+  alert("Please valid future dates select karein.");
+  return;
+ }
+
+ leaves.push({start,end,reason,details});
+ render();
+
+ document.getElementById("startDate").value="";
+ document.getElementById("endDate").value="";
+ document.getElementById("reason").value="";
+ document.getElementById("details").value="";
+}
+
+function render(){
+ const container=document.getElementById("records");
+ container.innerHTML="";
+
+ leaves.forEach((leave,index)=>{
+  const div=document.createElement("div");
+  div.className="record";
+
+  const title=document.createElement("strong");
+  title.textContent=leave.start+" to "+leave.end;
+
+  const reason=document.createElement("p");
+  reason.textContent="Reason: "+leave.reason;
+
+  const status=document.createElement("p");
+  status.className="status";
+  status.textContent="Status: Unavailable";
+
+  const remove=document.createElement("button");
+  remove.textContent="Remove Demo Record";
+  remove.onclick=()=>{
+   leaves.splice(index,1);
+   render();
+  };
+
+  div.append(title,reason,status);
+
+  if(leave.details){
+   const note=document.createElement("p");
+   note.textContent="Details: "+leave.details;
+   div.appendChild(note);
+  }
+
+  div.appendChild(remove);
+  container.appendChild(div);
+ });
+}
+</script>
+
+</body>
+</html>
