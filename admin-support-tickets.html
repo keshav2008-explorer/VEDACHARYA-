@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Support Tickets | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#333;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:25px 15px}
+nav{background:#501b18;text-align:center;padding:12px}
+nav a{color:white;text-decoration:none;margin:8px 12px;font-size:14px}
+.container{max-width:1100px;margin:25px auto;padding:15px}
+.panel{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #00000012}
+h2{color:#7b251d;margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#fff3dc;padding:15px;border-left:4px solid #d59a36;border-radius:7px}
+.stat strong{display:block;font-size:25px;color:#7b251d;margin-top:7px}
+.ticket{border:1px solid #eee;border-radius:9px;padding:16px;margin:13px 0}
+.ticket h3{color:#501b18;margin:0 0 8px}
+.meta{font-size:13px;color:#777}
+select,input{padding:10px;border:1px solid #ccc;border-radius:6px;margin:5px;font-family:inherit}
+button{padding:10px 14px;background:#7b251d;color:white;border:0;border-radius:6px;cursor:pointer;margin:5px}
+button:hover{background:#a64b20}
+.status{display:inline-block;padding:5px 9px;border-radius:12px;font-size:12px;background:#fff1d6;color:#805500}
+.inprogress{background:#e7edff;color:#254a8a}
+.resolved{background:#e7f5e9;color:#23632b}
+.priority{font-weight:bold;color:#a64b20}
+.small{font-size:12px;color:#777}
+footer{background:#501b18;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Admin Support Tickets Management</p>
+</header>
+
+<nav>
+<a href="admin-dashboard.html">Dashboard</a>
+<a href="admin-booking-management.html">Bookings</a>
+<a href="admin-yajman-management.html">Yajman</a>
+<a href="admin-pandit-management.html">Pandits</a>
+<a href="index.html">Home</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Support Overview</h2>
+<div class="stats">
+<div class="stat">Total Tickets<strong id="total">4</strong></div>
+<div class="stat">Open<strong id="open">2</strong></div>
+<div class="stat">In Progress<strong id="progress">1</strong></div>
+<div class="stat">Resolved<strong id="resolved">1</strong></div>
+</div>
+<p class="small">Sample dashboard data.</p>
+</div>
+
+<div class="panel">
+<h2>Support Ticket List</h2>
+<select id="filter" onchange="filterTickets()">
+<option value="All">All Tickets</option>
+<option value="Open">Open</option>
+<option value="In Progress">In Progress</option>
+<option value="Resolved">Resolved</option>
+</select>
+
+<div id="tickets">
+
+<div class="ticket" data-status="Open">
+<h3>Booking Confirmation Delay</h3>
+<p>Yajman: Rahul Sharma | Ticket: T001</p>
+<p>Booking ID: B001</p>
+<p>Booking confirmation ke sambandh mein help chahiye.</p>
+<p class="meta">Category: Booking | <span class="priority">Priority: High</span></p>
+<span class="status">Open</span>
+<br><br>
+<button onclick="changeStatus(this,'In Progress')">Start Work</button>
+<button onclick="changeStatus(this,'Resolved')">Resolve</button>
+</div>
+
+<div class="ticket" data-status="Open">
+<h3>Pandit Profile Update</h3>
+<p>Pandit: Ramesh Sharma | Ticket: T002</p>
+<p>Profile information update karne mein dikkat.</p>
+<p class="meta">Category: Profile | Priority: Normal</p>
+<span class="status">Open</span>
+<br><br>
+<button onclick="changeStatus(this,'In Progress')">Start Work</button>
+<button onclick="changeStatus(this,'Resolved')">Resolve</button>
+</div>
+
+<div class="ticket" data-status="In Progress">
+<h3>Payment Query</h3>
+<p>Yajman: Amit Verma | Ticket: T003</p>
+<p>Payment status ke baare mein clarification chahiye.</p>
+<p class="meta">Category: Payment | Priority: High</p>
+<span class="status inprogress">In Progress</span>
+<br><br>
+<button onclick="changeStatus(this,'Resolved')">Resolve</button>
+</div>
+
+<div class="ticket" data-status="Resolved">
+<h3>Account Assistance</h3>
+<p>Yajman: Neha Patel | Ticket: T004</p>
+<p class="meta">Category: Account | Priority: Normal</p>
+<span class="status resolved">Resolved</span>
+</div>
+
+</div>
+</div>
+
+<div class="panel">
+<h2>Support Team Guidelines</h2>
+<ul>
+<li>Har request ko unique Ticket ID diya jaye.</li>
+<li>Payment aur booking complaints ko priority ke hisaab se handle karein.</li>
+<li>Ticket kis Admin ko assign hua hai, iska record rakhein.</li>
+<li>Resolution details aur customer response record karein.</li>
+<li>Customer ki personal information confidential rakhein.</li>
+</ul>
+<p class="small">Real ticket assignment, replies, notifications aur records ke liye secure backend required hai.</p>
+</div>
+
+</div>
+
+<footer>© 2027 VEDACHARYA | Admin Panel</footer>
+
+<script>
+function changeStatus(button,newStatus){
+const ticket=button.closest('.ticket');
+ticket.dataset.status=newStatus;
+const badge=ticket.querySelector('.status');
+badge.textContent=newStatus;
+badge.className='status';
+if(newStatus==='In Progress') badge.classList.add('inprogress');
+if(newStatus==='Resolved') badge.classList.add('resolved');
+updateCounts();
+filterTickets();
+}
+function filterTickets(){
+const selected=document.getElementById('filter').value;
+document.querySelectorAll('.ticket').forEach(ticket=>{
+ticket.style.display=(selected==='All'||ticket.dataset.status===selected)?'block':'none';
+});
+}
+function updateCounts(){
+const tickets=[...document.querySelectorAll('.ticket')];
+document.getElementById('total').textContent=tickets.length;
+document.getElementById('open').textContent=tickets.filter(t=>t.dataset.status==='Open').length;
+document.getElementById('progress').textContent=tickets.filter(t=>t.dataset.status==='In Progress').length;
+document.getElementById('resolved').textContent=tickets.filter(t=>t.dataset.status==='Resolved').length;
+}
+</script>
+</body>
+</html>
