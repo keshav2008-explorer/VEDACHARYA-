@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA - Dispute Management</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#34221c;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:25px}
+header h1{color:#f4c66a;margin:0}
+nav{background:#501b18;text-align:center;padding:12px}
+nav a{color:white;text-decoration:none;margin:8px;display:inline-block}
+.container{max-width:1000px;margin:25px auto;padding:15px}
+.panel{background:white;padding:20px;border-radius:13px;margin-bottom:20px;box-shadow:0 3px 12px #00000010}
+h2{color:#7b251d}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#fff4df;padding:15px;border-radius:9px;text-align:center}
+.stat strong{font-size:24px;color:#7b251d;display:block}
+input,select,textarea{width:100%;padding:11px;margin:7px 0 13px;border:1px solid #d9c8b5;border-radius:6px;font-family:Georgia}
+button{background:#7b251d;color:white;border:0;padding:10px 15px;border-radius:6px;cursor:pointer;font-family:Georgia}
+button:hover{background:#a64b20}
+.case{border:1px solid #ead8bd;padding:15px;border-radius:9px;margin:12px 0}
+.case h3{margin-top:0;color:#7b251d}
+.small{font-size:13px;color:#76665d}
+.tag{display:inline-block;background:#fff0d4;padding:5px 9px;border-radius:5px;font-size:12px}
+.note{background:#fff4df;padding:14px;border-left:4px solid #d59a36;line-height:1.6}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.container{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+<h1>VEDACHARYA</h1>
+<p>Admin Dispute Management</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="admin-dashboard-final.html">Admin Dashboard</a>
+<a href="admin-support-tickets.html">Support Tickets</a>
+<a href="admin-reports.html">Reports</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Dispute Overview</h2>
+<div class="stats">
+<div class="stat"><strong id="total">3</strong>Total Cases</div>
+<div class="stat"><strong id="open">2</strong>Open Cases</div>
+<div class="stat"><strong id="resolved">1</strong>Resolved</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Search & Filter</h2>
+<input id="search" placeholder="Search by case ID or booking ID" oninput="render()">
+<select id="filter" onchange="render()">
+<option value="All">All Statuses</option>
+<option value="Open">Open</option>
+<option value="Under Review">Under Review</option>
+<option value="Resolved">Resolved</option>
+</select>
+</div>
+
+<div class="panel">
+<h2>Dispute Cases</h2>
+<div id="cases"></div>
+</div>
+
+<div class="panel">
+<h2>Resolution Guidelines</h2>
+<div class="note">
+<ul>
+<li>Dono parties ki baat aur available evidence check karein.</li>
+<li>Payment dispute ko payment provider ke records se verify karein.</li>
+<li>Fair decision aur reason case record mein document karein.</li>
+<li>Refund ya settlement bina proper verification ke approve na karein.</li>
+<li>Serious complaints ko authorized team member tak escalate karein.</li>
+</ul>
+</div>
+</div>
+
+<div class="panel">
+<h2>Important Notice</h2>
+<p class="small">Yeh frontend demonstration hai. Sample cases real complaints nahi hain. Actual complaint records, evidence uploads, secure admin access aur notifications ke liye backend zaroori hai.</p>
+</div>
+
+</div>
+
+<script>
+let disputes=[
+{id:"DSP001",booking:"VDC1001",category:"Service Complaint",party:"Yajman",description:"Puja service ke sambandh mein clarification requested.",status:"Open",priority:"Normal"},
+{id:"DSP002",booking:"VDC1002",category:"Payment Dispute",party:"Pandit",description:"Settlement amount ki jaanch requested.",status:"Under Review",priority:"High"},
+{id:"DSP003",booking:"VDC1003",category:"Booking Dispute",party:"Yajman",description:"Booking details par disagreement.",status:"Resolved",priority:"Normal"}
+];
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let f=document.getElementById("filter").value;
+let filtered=disputes.filter(d=>
+(d.id.toLowerCase().includes(q)||d.booking.toLowerCase().includes(q)) &&
+(f==="All"||d.status===f)
+);
+document.getElementById("cases").innerHTML=filtered.map(d=>`
+<div class="case">
+<h3>${d.id} <span class="tag">${d.status}</span></h3>
+<p><b>Booking:</b> ${d.booking}</p>
+<p><b>Category:</b> ${d.category}</p>
+<p><b>Raised by:</b> ${d.party}</p>
+<p><b>Priority:</b> ${d.priority}</p>
+<p>${d.description}</p>
+<label>Update status</label>
+<select id="status-${d.id}">
+<option ${d.status==="Open"?"selected":""}>Open</option>
+<option ${d.status==="Under Review"?"selected":""}>Under Review</option>
+<option ${d.status==="Resolved"?"selected":""}>Resolved</option>
+</select>
+<button onclick="changeStatus('${d.id}')">Update Status</button>
+</div>`).join("") || "<p>No matching cases found.</p>";
+document.getElementById("total").textContent=disputes.length;
+document.getElementById("open").textContent=disputes.filter(d=>d.status!=="Resolved").length;
+document.getElementById("resolved").textContent=disputes.filter(d=>d.status==="Resolved").length;
+}
+
+function changeStatus(id){
+let item=disputes.find(d=>d.id===id);
+item.status=document.getElementById("status-"+id).value;
+render();
+alert("Demo status updated. Actual database update is not connected.");
+}
+render();
+</script>
+</body>
+</html>
