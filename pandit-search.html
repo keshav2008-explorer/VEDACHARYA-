@@ -1,48 +1,377 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Find a Pandit | VEDACHARYA</title>
 <style>
-:root{--maroon:#641b27;--saffron:#d58a25;--cream:#fff8eb;--ink:#35251f;--muted:#78685e;--line:#eadbc5}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
-header{background:var(--maroon);color:white;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:25px;font-weight:bold;letter-spacing:1px;color:#ffe2a9}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:15px}nav a:hover{color:#ffd18a}
-.hero{text-align:center;padding:43px 6%;background:linear-gradient(135deg,#fff4dc,#f5dfbd)}.eyebrow{font: bold 13px Arial,sans-serif;letter-spacing:2px;color:var(--maroon)}h1{font-size:clamp(32px,5vw,46px);color:var(--maroon);margin:10px 0}.hero p{max-width:700px;margin:auto;color:#655044;line-height:1.6}
-main{max-width:1120px;margin:28px auto;padding:0 20px}.notice{background:#fff1d5;border:1px solid #e8c98d;border-radius:12px;padding:12px 16px;color:#67451c;font:14px Arial,sans-serif;margin-bottom:20px}
+:root {
+  --maroon:#641b27;
+  --saffron:#d58a25;
+  --cream:#fff8eb;
+  --ink:#35251f;
+  --muted:#78685e;
+  --line:#eadbc5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:var(--maroon);color:white;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:bold;letter-spacing:1px;color:#ffe2a9}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:15px}
+nav a:hover{color:#ffd18a}
+.hero{text-align:center;padding:43px 6%;background:linear-gradient(135deg,#fff4dc,#f5dfbd)}
+.eyebrow{font:bold 13px Arial,sans-serif;letter-spacing:2px;color:var(--maroon)}
+h1{font-size:clamp(32px,5vw,46px);color:var(--maroon);margin:10px 0}
+.hero p{max-width:700px;margin:auto;color:#655044;line-height:1.6}
+main{max-width:1120px;margin:28px auto;padding:0 20px}
+.notice{background:#fff1d5;border:1px solid #e8c98d;border-radius:12px;padding:12px 16px;color:#67451c;font:14px/1.5 Arial,sans-serif;margin-bottom:20px}
 .filters{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr auto;gap:11px;align-items:end;background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 18px #4a2b1010}
-label{display:block;font:600 13px Arial,sans-serif;color:#5a453a;margin-bottom:7px}input,select{width:100%;padding:11px;border:1px solid #d9c8b3;border-radius:9px;background:#fffdf9;font:14px Arial,sans-serif;color:var(--ink)}button{border:0;border-radius:9px;background:var(--maroon);color:white;padding:12px 16px;font-weight:bold;cursor:pointer}button:hover{background:#842b38}
-.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 15px}.head h2{margin:0;color:var(--maroon);font-size:26px}.count{font:13px Arial,sans-serif;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 16px #4a2b100b}.top{display:flex;align-items:center;gap:13px}.avatar{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f6dfb7,#fcefd9);font-size:29px;border:1px solid #ead2aa}.card h3{margin:0 0 4px;color:var(--maroon);font-size:19px}.place{font:13px Arial,sans-serif;color:var(--muted)}.rating{margin:14px 0 9px;color:#94621e;font: bold 14px Arial,sans-serif}.speciality{font:14px/1.5 Arial,sans-serif;color:#67584f;min-height:42px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.chip{font:12px Arial,sans-serif;background:#fff2dc;color:#79501e;border-radius:20px;padding:6px 9px}.actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1;font-size:13px}.secondary{background:#f5e8d6;color:var(--maroon)}.empty{display:none;text-align:center;padding:34px;background:white;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+label{display:block;font:600 13px Arial,sans-serif;color:#5a453a;margin-bottom:7px}
+input,select{width:100%;padding:11px;border:1px solid #d9c8b3;border-radius:9px;background:#fffdf9;font:14px Arial,sans-serif;color:var(--ink)}
+button,.btn{border:0;border-radius:9px;background:var(--maroon);color:white;padding:12px 16px;font-weight:bold;cursor:pointer;text-decoration:none;text-align:center;display:inline-block;font-family:Arial,sans-serif}
+button:hover,.btn:hover{background:#842b38}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 15px}
+.head h2{margin:0;color:var(--maroon);font-size:26px}
+.count{font:13px Arial,sans-serif;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 16px #4a2b100b}
+.top{display:flex;align-items:center;gap:13px}
+.avatar{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f6dfb7,#fcefd9);font-size:29px;border:1px solid #ead2aa}
+.card h3{margin:0 0 4px;color:var(--maroon);font-size:19px}
+.place{font:13px Arial,sans-serif;color:var(--muted)}
+.rating{margin:14px 0 9px;color:#94621e;font:bold 14px Arial,sans-serif}
+.speciality{font:14px/1.5 Arial,sans-serif;color:#67584f;min-height:42px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.chip{font:12px Arial,sans-serif;background:#fff2dc;color:#79501e;border-radius:20px;padding:6px 9px}
+.actions{display:flex;gap:8px;margin-top:14px}
+.actions .btn{flex:1;font-size:13px;padding:12px 8px}
+.secondary{background:#f5e8d6;color:var(--maroon)}
+.secondary:hover{background:#ead6b9}
+.empty{display:none;text-align:center;padding:34px;background:white;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
 footer{text-align:center;padding:30px 15px;color:#806e61;font:13px Arial,sans-serif}
-@media(max-width:850px){.filters{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){.filters,.cards{grid-template-columns:1fr}.hero{padding:34px 6%}}
-</style></head>
+@media(max-width:850px){
+  .filters{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:540px){
+  .filters,.cards{grid-template-columns:1fr}
+  .hero{padding:34px 6%}
+}
+</style>
+</head>
 <body>
-<header><div class="brand">🪔 VEDACHARYA</div><nav><a href="index.html">Home</a><a href="pooja-explorer.html">Explore Poojas</a><a href="pandit-registration.html">Pandit Registration</a><a href="yajman-registration.html">Yajman Registration</a></nav></header>
-<section class="hero"><div class="eyebrow">FIND THE RIGHT GUIDANCE</div><h1>Find a Pandit</h1><p>Explore sample Pandit profiles by name, location or area of expertise. Compare profile information and learn how the directory will work.</p></section>
-<main>
-<div class="notice"><strong>Demo profiles:</strong> These are sample listings, not real or verified Pandits. Contact, availability, reviews and booking will be enabled after backend integration.</div>
-<section class="filters">
-<div><label for="search">Search name or pooja</label><input id="search" type="search" placeholder="Search Pandit or speciality"></div>
-<div><label for="state">State</label><select id="state"><option value="all">All states</option><option>Maharashtra</option><option>Uttar Pradesh</option><option>Karnataka</option><option>Delhi</option></select></div>
-<div><label for="language">Language</label><select id="language"><option value="all">Any language</option><option>Hindi</option><option>Marathi</option><option>Kannada</option><option>Sanskrit</option></select></div>
-<div><label for="pooja">Speciality</label><select id="pooja"><option value="all">All poojas</option><option value="Griha Pravesh">Griha Pravesh</option><option value="Satyanarayan Katha">Satyanarayan Katha</option><option value="Vivah Sanskar">Vivah Sanskar</option><option value="Rudrabhishek">Rudrabhishek</option></select></div>
-<button id="reset" type="button">Reset</button>
+
+<header>
+  <div class="brand">🪔 VEDACHARYA</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="pooja-explorer.html">Explore Poojas</a>
+    <a href="pandit-registration.html">Pandit Registration</a>
+    <a href="yajman-registration.html">Yajman Registration</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">FIND THE RIGHT GUIDANCE</div>
+  <h1>Find a Pandit</h1>
+  <p>Explore Pandit profiles by name, location, language or area of expertise. Compare profile information and find the right guidance for your ceremony.</p>
 </section>
-<div class="head"><h2>Sample Pandit Profiles</h2><span class="count" id="count">6 profiles</span></div>
+
+<main>
+
+<div class="notice">
+  <strong>Demo profiles:</strong> These are sample listings, not real or verified Pandits. Ratings, availability and profile information are illustrative. Real profiles and booking functionality will be enabled after backend integration.
+</div>
+
+<section class="filters">
+
+  <div>
+    <label for="search">Search name or pooja</label>
+    <input id="search" type="search" placeholder="Search Pandit or speciality">
+  </div>
+
+  <div>
+    <label for="state">State</label>
+    <select id="state">
+      <option value="all">All states</option>
+      <option>Maharashtra</option>
+      <option>Uttar Pradesh</option>
+      <option>Karnataka</option>
+      <option>Delhi</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="language">Language</label>
+    <select id="language">
+      <option value="all">Any language</option>
+      <option>Hindi</option>
+      <option>Marathi</option>
+      <option>Kannada</option>
+      <option>Sanskrit</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="pooja">Speciality</label>
+    <select id="pooja">
+      <option value="all">All poojas</option>
+      <option value="Griha Pravesh">Griha Pravesh</option>
+      <option value="Satyanarayan Katha">Satyanarayan Katha</option>
+      <option value="Vivah Sanskar">Vivah Sanskar</option>
+      <option value="Rudrabhishek">Rudrabhishek</option>
+    </select>
+  </div>
+
+  <button id="reset" type="button">Reset</button>
+</section>
+
+<div class="head">
+  <h2>Sample Pandit Profiles</h2>
+  <span class="count" id="count">6 profiles</span>
+</div>
+
 <section class="cards" id="cards">
-<article class="card" data-name="pandit anand sharma" data-state="Maharashtra" data-language="Hindi" data-speciality="Griha Pravesh,Satyanarayan Katha"><div class="top"><div class="avatar">🙏</div><div><h3>Pandit Anand Sharma</h3><div class="place">Pune, Maharashtra</div></div></div><div class="rating">★ Demo rating: 4.9/5</div><div class="speciality">Traditional home ceremonies and family poojas.</div><div class="chips"><span class="chip">Hindi</span><span class="chip">Sanskrit</span><span class="chip">Griha Pravesh</span></div><div class="actions"><button class="profile" data-title="Pandit Anand Sharma">View profile</button><button class="secondary interest" data-title="Pandit Anand Sharma">Enquire</button></div></article>
-<article class="card" data-name="pandit mahesh kulkarni" data-state="Maharashtra" data-language="Marathi" data-speciality="Satyanarayan Katha,Rudrabhishek"><div class="top"><div class="avatar">🪔</div><div><h3>Pandit Mahesh Kulkarni</h3><div class="place">Mumbai, Maharashtra</div></div></div><div class="rating">★ Demo rating: 4.8/5</div><div class="speciality">Poojas and rituals following regional family customs.</div><div class="chips"><span class="chip">Marathi</span><span class="chip">Sanskrit</span><span class="chip">Rudrabhishek</span></div><div class="actions"><button class="profile" data-title="Pandit Mahesh Kulkarni">View profile</button><button class="secondary interest" data-title="Pandit Mahesh Kulkarni">Enquire</button></div></article>
-<article class="card" data-name="pandit ram narayan mishra" data-state="Uttar Pradesh" data-language="Hindi" data-speciality="Vivah Sanskar,Satyanarayan Katha"><div class="top"><div class="avatar">📿</div><div><h3>Pandit Ram Narayan Mishra</h3><div class="place">Varanasi, Uttar Pradesh</div></div></div><div class="rating">★ Demo rating: 4.7/5</div><div class="speciality">Wedding rites and traditional religious ceremonies.</div><div class="chips"><span class="chip">Hindi</span><span class="chip">Sanskrit</span><span class="chip">Vivah Sanskar</span></div><div class="actions"><button class="profile" data-title="Pandit Ram Narayan Mishra">View profile</button><button class="secondary interest" data-title="Pandit Ram Narayan Mishra">Enquire</button></div></article>
-<article class="card" data-name="pandit shivaprasad rao" data-state="Karnataka" data-language="Kannada" data-speciality="Griha Pravesh,Rudrabhishek"><div class="top"><div class="avatar">🌺</div><div><h3>Pandit Shivaprasad Rao</h3><div class="place">Bengaluru, Karnataka</div></div></div><div class="rating">★ Demo rating: 4.6/5</div><div class="speciality">Home ceremonies and Shiva worship traditions.</div><div class="chips"><span class="chip">Kannada</span><span class="chip">Sanskrit</span><span class="chip">Rudrabhishek</span></div><div class="actions"><button class="profile" data-title="Pandit Shivaprasad Rao">View profile</button><button class="secondary interest" data-title="Pandit Shivaprasad Rao">Enquire</button></div></article>
-<article class="card" data-name="pandit vivek tripathi" data-state="Delhi" data-language="Hindi" data-speciality="Satyanarayan Katha,Vivah Sanskar"><div class="top"><div class="avatar">🕉️</div><div><h3>Pandit Vivek Tripathi</h3><div class="place">New Delhi, Delhi</div></div></div><div class="rating">★ Demo rating: 4.8/5</div><div class="speciality">Family ceremonies and selected auspicious occasions.</div><div class="chips"><span class="chip">Hindi</span><span class="chip">Sanskrit</span><span class="chip">Satyanarayan Katha</span></div><div class="actions"><button class="profile" data-title="Pandit Vivek Tripathi">View profile</button><button class="secondary interest" data-title="Pandit Vivek Tripathi">Enquire</button></div></article>
-<article class="card" data-name="pandit narayan deshmukh" data-state="Maharashtra" data-language="Marathi" data-speciality="Griha Pravesh,Vivah Sanskar"><div class="top"><div class="avatar">🌼</div><div><h3>Pandit Narayan Deshmukh</h3><div class="place">Nashik, Maharashtra</div></div></div><div class="rating">★ Demo rating: 4.5/5</div><div class="speciality">Traditional ceremonies and guidance for family events.</div><div class="chips"><span class="chip">Marathi</span><span class="chip">Hindi</span><span class="chip">Vivah Sanskar</span></div><div class="actions"><button class="profile" data-title="Pandit Narayan Deshmukh">View profile</button><button class="secondary interest" data-title="Pandit Narayan Deshmukh">Enquire</button></div></article>
-</section><div class="empty" id="empty">No sample profiles match these filters. Try another search.</div>
-</main><footer>© 2026 VEDACHARYA · Preserving traditions with thoughtful guidance</footer>
+
+  <article class="card"
+    data-name="pandit anand sharma"
+    data-state="Maharashtra"
+    data-languages="Hindi,Sanskrit"
+    data-speciality="Griha Pravesh,Satyanarayan Katha">
+
+    <div class="top">
+      <div class="avatar">🙏</div>
+      <div>
+        <h3>Pandit Anand Sharma</h3>
+        <div class="place">Pune, Maharashtra</div>
+      </div>
+    </div>
+    <div class="rating">★ Demo rating: 4.9/5</div>
+    <div class="speciality">Traditional home ceremonies and family poojas.</div>
+    <div class="chips">
+      <span class="chip">Hindi</span>
+      <span class="chip">Sanskrit</span>
+      <span class="chip">Griha Pravesh</span>
+    </div>
+    <div class="actions">
+      <a class="btn profile" data-title="Pandit Anand Sharma" href="pandit-profile.html">View Profile</a>
+      <a class="btn secondary interest" data-title="Pandit Anand Sharma" href="pooja-booking2.html">Enquire</a>
+    </div>
+  </article>
+
+  <article class="card"
+    data-name="pandit mahesh kulkarni"
+    data-state="Maharashtra"
+    data-languages="Marathi,Sanskrit"
+    data-speciality="Satyanarayan Katha,Rudrabhishek">
+
+    <div class="top">
+      <div class="avatar">🪔</div>
+      <div>
+        <h3>Pandit Mahesh Kulkarni</h3>
+        <div class="place">Mumbai, Maharashtra</div>
+      </div>
+    </div>
+    <div class="rating">★ Demo rating: 4.8/5</div>
+    <div class="speciality">Poojas and rituals following regional family customs.</div>
+    <div class="chips">
+      <span class="chip">Marathi</span>
+      <span class="chip">Sanskrit</span>
+      <span class="chip">Rudrabhishek</span>
+    </div>
+    <div class="actions">
+      <a class="btn profile" data-title="Pandit Mahesh Kulkarni" href="pandit-profile.html">View Profile</a>
+      <a class="btn secondary interest" data-title="Pandit Mahesh Kulkarni" href="pooja-booking2.html">Enquire</a>
+    </div>
+  </article>
+
+  <article class="card"
+    data-name="pandit ram narayan mishra"
+    data-state="Uttar Pradesh"
+    data-languages="Hindi,Sanskrit"
+    data-speciality="Vivah Sanskar,Satyanarayan Katha">
+
+    <div class="top">
+      <div class="avatar">📿</div>
+      <div>
+        <h3>Pandit Ram Narayan Mishra</h3>
+        <div class="place">Varanasi, Uttar Pradesh</div>
+      </div>
+    </div>
+    <div class="rating">★ Demo rating: 4.7/5</div>
+    <div class="speciality">Wedding rites and traditional religious ceremonies.</div>
+    <div class="chips">
+      <span class="chip">Hindi</span>
+      <span class="chip">Sanskrit</span>
+      <span class="chip">Vivah Sanskar</span>
+    </div>
+    <div class="actions">
+      <a class="btn profile" data-title="Pandit Ram Narayan Mishra" href="pandit-profile.html">View Profile</a>
+      <a class="btn secondary interest" data-title="Pandit Ram Narayan Mishra" href="pooja-booking2.html">Enquire</a>
+    </div>
+  </article>
+
+  <article class="card"
+    data-name="pandit shivaprasad rao"
+    data-state="Karnataka"
+    data-languages="Kannada,Sanskrit"
+    data-speciality="Griha Pravesh,Rudrabhishek">
+
+    <div class="top">
+      <div class="avatar">🌺</div>
+      <div>
+        <h3>Pandit Shivaprasad Rao</h3>
+        <div class="place">Bengaluru, Karnataka</div>
+      </div>
+    </div>
+    <div class="rating">★ Demo rating: 4.6/5</div>
+    <div class="speciality">Home ceremonies and Shiva worship traditions.</div>
+    <div class="chips">
+      <span class="chip">Kannada</span>
+      <span class="chip">Sanskrit</span>
+      <span class="chip">Rudrabhishek</span>
+    </div>
+    <div class="actions">
+      <a class="btn profile" data-title="Pandit Shivaprasad Rao" href="pandit-profile.html">View Profile</a>
+      <a class="btn secondary interest" data-title="Pandit Shivaprasad Rao" href="pooja-booking2.html">Enquire</a>
+    </div>
+  </article>
+
+  <article class="card"
+    data-name="pandit vivek tripathi"
+    data-state="Delhi"
+    data-languages="Hindi,Sanskrit"
+    data-speciality="Satyanarayan Katha,Vivah Sanskar">
+
+    <div class="top">
+      <div class="avatar">🕉️</div>
+      <div>
+        <h3>Pandit Vivek Tripathi</h3>
+        <div class="place">New Delhi, Delhi</div>
+      </div>
+    </div>
+    <div class="rating">★ Demo rating: 4.8/5</div>
+    <div class="speciality">Family ceremonies and selected auspicious occasions.</div>
+    <div class="chips">
+      <span class="chip">Hindi</span>
+      <span class="chip">Sanskrit</span>
+      <span class="chip">Satyanarayan Katha</span>
+    </div>
+    <div class="actions">
+      <a class="btn profile" data-title="Pandit Vivek Tripathi" href="pandit-profile.html">View Profile</a>
+      <a class="btn secondary interest" data-title="Pandit Vivek Tripathi" href="pooja-booking2.html">Enquire</a>
+    </div>
+  </article>
+
+  <article class="card"
+    data-name="pandit narayan deshmukh"
+    data-state="Maharashtra"
+    data-languages="Marathi,Hindi"
+    data-speciality="Griha Pravesh,Vivah Sanskar">
+
+    <div class="top">
+      <div class="avatar">🌼</div>
+      <div>
+        <h3>Pandit Narayan Deshmukh</h3>
+        <div class="place">Nashik, Maharashtra</div>
+      </div>
+    </div>
+    <div class="rating">★ Demo rating: 4.5/5</div>
+    <div class="speciality">Traditional ceremonies and guidance for family events.</div>
+    <div class="chips">
+      <span class="chip">Marathi</span>
+      <span class="chip">Hindi</span>
+      <span class="chip">Vivah Sanskar</span>
+    </div>
+    <div class="actions">
+      <a class="btn profile" data-title="Pandit Narayan Deshmukh" href="pandit-profile.html">View Profile</a>
+      <a class="btn secondary interest" data-title="Pandit Narayan Deshmukh" href="pooja-booking2.html">Enquire</a>
+    </div>
+  </article>
+
+</section>
+
+<div class="empty" id="empty">
+  No sample profiles match these filters. Try another search.
+</div>
+
+</main>
+
+<footer>© 2027 VEDACHARYA · Preserving traditions with thoughtful guidance</footer>
+
 <script>
-const search=document.getElementById('search'),state=document.getElementById('state'),language=document.getElementById('language'),pooja=document.getElementById('pooja'),cards=[...document.querySelectorAll('.card')],count=document.getElementById('count'),empty=document.getElementById('empty');
-function filter(){let q=search.value.trim().toLowerCase(),n=0;cards.forEach(c=>{let ok=c.dataset.name.includes(q)||c.dataset.speciality.toLowerCase().includes(q);ok=ok&&(state.value==='all'||c.dataset.state===state.value)&&(language.value==='all'||c.dataset.language===language.value)&&(pooja.value==='all'||c.dataset.speciality.split(',').includes(pooja.value));c.style.display=ok?'':'none';if(ok)n++});count.textContent=n+' profile'+(n===1?'':'s');empty.style.display=n?'none':'block'}
-[search,state,language,pooja].forEach(x=>x.addEventListener('input',filter));document.getElementById('reset').onclick=()=>{search.value='';state.value='all';language.value='all';pooja.value='all';filter()};
-document.querySelectorAll('.profile').forEach(b=>b.onclick=()=>alert(b.dataset.title+'\\n\\nThis is a sample profile. Verified details and full profiles will be added after backend integration.'));
-document.querySelectorAll('.interest').forEach(b=>b.onclick=()=>alert('Enquiry for '+b.dataset.title+'\\n\\nEnquiry and booking are not connected yet. Please check back after backend integration.'));
-</script></body></html>
+const search = document.getElementById('search');
+const state = document.getElementById('state');
+const language = document.getElementById('language');
+const pooja = document.getElementById('pooja');
+const cards = [...document.querySelectorAll('.card')];
+const count = document.getElementById('count');
+const empty = document.getElementById('empty');
+
+function filterProfiles() {
+  const q = search.value.trim().toLowerCase();
+  let visible = 0;
+
+  cards.forEach(card => {
+    const name = card.dataset.name.toLowerCase();
+    const specialities = card.dataset.speciality.toLowerCase();
+    const languages = card.dataset.languages.split(',');
+
+    const matchesSearch =
+      !q || name.includes(q) || specialities.includes(q);
+
+    const matchesState =
+      state.value === 'all' || card.dataset.state === state.value;
+
+    const matchesLanguage =
+      language.value === 'all' || languages.includes(language.value);
+
+    const matchesPooja =
+      pooja.value === 'all' ||
+      card.dataset.speciality.split(',').includes(pooja.value);
+
+    const show =
+      matchesSearch && matchesState &&
+      matchesLanguage && matchesPooja;
+
+    card.style.display = show ? '' : 'none';
+
+    if (show) visible++;
+  });
+
+  count.textContent =
+    visible + ' profile' + (visible === 1 ? '' : 's');
+
+  empty.style.display = visible ? 'none' : 'block';
+}
+
+[search, state, language, pooja].forEach(element => {
+  element.addEventListener('input', filterProfiles);
+  element.addEventListener('change', filterProfiles);
+});
+
+document.getElementById('reset').addEventListener('click', () => {
+  search.value = '';
+  state.value = 'all';
+  language.value = 'all';
+  pooja.value = 'all';
+  filterProfiles();
+});
+
+// Pass the selected Pandit's name to the next page.
+document.querySelectorAll('.profile, .interest').forEach(link => {
+  const panditName = link.dataset.title;
+  const target = link.classList.contains('profile')
+    ? 'pandit-profile.html'
+    : 'pooja-booking2.html';
+
+  link.href = target + '?pandit=' + encodeURIComponent(panditName);
+});
+
+filterProfiles();
+</script>
+
+</body>
+</html>
