@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA Navigation Audit</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#333;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:25px}
+nav{background:#501b18;text-align:center;padding:12px}
+nav a{color:white;text-decoration:none;margin:10px}
+.container{max-width:1000px;margin:25px auto;padding:15px}
+.panel{background:white;padding:20px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #00000012}
+h2{color:#7b251d}
+.item{padding:12px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+a{color:#7b251d}
+button{background:#7b251d;color:white;border:0;padding:9px 13px;border-radius:6px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:#fff3dc;padding:15px;border-left:4px solid #d59a36;border-radius:7px}
+.stat strong{display:block;color:#7b251d;font-size:23px;margin-top:6px}
+.small{font-size:12px;color:#777}
+footer{background:#501b18;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Website Navigation Audit</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="admin-dashboard-final.html">Admin Control Center</a>
+<a href="website-audit.html">Website Audit</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Navigation Testing Overview</h2>
+<div class="stats">
+<div class="stat">Total Pages<strong id="total">0</strong></div>
+<div class="stat">Checked<strong id="checked">0</strong></div>
+<div class="stat">Remaining<strong id="remaining">0</strong></div>
+</div>
+<p class="small">Tick a page after manually opening and checking it.</p>
+</div>
+
+<div class="panel">
+<h2>Website Pages Checklist</h2>
+<div id="pages"></div>
+</div>
+
+<div class="panel">
+<h2>Testing Instructions</h2>
+<ol>
+<li>Open each page using its link.</li>
+<li>Check whether the page loads correctly.</li>
+<li>Test its navigation links and buttons.</li>
+<li>Tick the checkbox after checking.</li>
+<li>Report missing or broken links for correction.</li>
+</ol>
+<p class="small">Checklist progress is temporary and resets when the page reloads.</p>
+</div>
+
+</div>
+
+<footer>© 2027 VEDACHARYA | Website Audit</footer>
+
+<script>
+const pages=[
+["index.html","Homepage"],
+["pandit-registration.html","Pandit Registration"],
+["yajman-registration.html","Yajman Registration"],
+["pooja-explorer.html","Puja Explorer"],
+["pandit-search.html","Pandit Search"],
+["pooja-booking2.html","Puja Booking"],
+["pandit-profile.html","Pandit Profile"],
+["pooja-details.html","Puja Details"],
+["my-bookings.html","My Bookings"],
+["pandit-dashboard.html","Pandit Dashboard"],
+["yajman-dashboard.html","Yajman Dashboard"],
+["admin-dashboard-final.html","Admin Control Center"],
+["admin-booking-management.html","Admin Booking Management"],
+["admin-pandit-management.html","Admin Pandit Management"],
+["admin-pandit-profile-review.html","Pandit Profile Review"],
+["admin-yajman-management.html","Yajman Management"],
+["admin-reviews-management.html","Reviews Management"],
+["admin-support-tickets.html","Support Tickets"],
+["admin-payment-settlement.html","Payment Settlement"],
+["admin-reports.html","Admin Reports"],
+["admin-seasonal-pricing.html","Seasonal Pricing"],
+["privacy-policy.html","Privacy Policy"],
+["terms-conditions.html","Terms & Conditions"],
+["support-contact.html","Support Contact"],
+["faq.html","FAQ"]
+];
+
+const holder=document.getElementById("pages");
+pages.forEach((page,i)=>{
+const item=document.createElement("div");
+item.className="item";
+const label=document.createElement("label");
+const check=document.createElement("input");
+check.type="checkbox";
+check.onchange=update;
+label.append(check,document.createTextNode(" "+page[1]));
+const link=document.createElement("a");
+link.href=page[0];
+link.textContent="Open Page";
+item.append(label,link);
+holder.append(item);
+});
+document.getElementById("total").textContent=pages.length;
+function update(){
+const count=document.querySelectorAll('#pages input:checked').length;
+document.getElementById("checked").textContent=count;
+document.getElementById("remaining").textContent=pages.length-count;
+}
+update();
+</script>
+</body>
+</html>
