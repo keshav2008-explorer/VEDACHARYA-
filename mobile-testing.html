@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDACHARYA Mobile Testing</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#333;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:25px}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.panel{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #00000012}
+h2{color:#7b251d}
+.check{padding:13px 0;border-bottom:1px solid #eee}
+label{display:flex;align-items:center;gap:10px}
+input,textarea,select{padding:10px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+textarea{width:100%;min-height:90px;margin:10px 0}
+button{background:#7b251d;color:white;border:0;border-radius:6px;padding:11px 15px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:#fff3dc;padding:15px;border-left:4px solid #d59a36;border-radius:7px}
+.stat strong{display:block;color:#7b251d;font-size:24px;margin-top:7px}
+.small{font-size:12px;color:#777}
+footer{background:#501b18;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Mobile & Website Testing Center</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="navigation-audit.html">Navigation Audit</a>
+<a href="admin-dashboard-final.html">Admin</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Testing Progress</h2>
+<div class="stats">
+<div class="stat">Total Checks<strong id="total">12</strong></div>
+<div class="stat">Completed<strong id="done">0</strong></div>
+<div class="stat">Remaining<strong id="left">12</strong></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Mobile Testing</h2>
+<div id="checks">
+<div class="check"><label><input type="checkbox" onchange="update()"> Homepage mobile layout checked</label></div>
+<div class="check"><label><input type="checkbox" onchange="update()"> Navigation menu checked</label></div>
+<div class="check"><label><input type="checkbox" onchange="update()"> Registration forms checked</label></div>
+<div class="check"><label><input type="checkbox" onchange="update()"> Puja booking page checked</label></div>
+<div class="check"><label><input type="checkbox" onchange="update()"> Pandit profile checked</label></div>
+<div class="check"><label><input type="checkbox" onchange="update()"> Buttons and links checked</label></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Tablet & Desktop Testing</h2>
+<div id="checks2">
+<div class="check"><label><input type="checkbox" onchange="update()"> Tablet layout checked</label></div>
+<div class="check"><label><input type="checkbox" onchange="update()"> Desktop layout checked</label></div>
+<div class="check"><label><input type="checkbox" onchange="update()"> Tables and dashboards checked</label></div>
+<div class="check"><label><input type="checkbox" onchange="update()"> Images and text alignment checked</label></div>
+<div class="check"><label><input type="checkbox" onchange="update()"> Page loading checked</label></div>
+<div class="check"><label><input type="checkbox" onchange="update()"> Footer and policy links checked</label></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Testing Issue Notes</h2>
+<textarea id="issue" placeholder="Write any broken link, layout problem or button issue here..."></textarea>
+<button onclick="saveNote()">Save Note (Demo)</button>
+<p id="message" class="small"></p>
+</div>
+
+<div class="panel">
+<h2>Important Testing Rules</h2>
+<ul>
+<li>Har page ko mobile aur desktop par manually open karein.</li>
+<li>Forms mein required field validation check karein.</li>
+<li>Buttons ko test karein aur fake success messages par bharosa na karein.</li>
+<li>Real customer data testing ke liye use na karein.</li>
+<li>Payment testing sirf approved provider ke test environment mein karein.</li>
+</ul>
+<p class="small">Checklist aur notes reload hone par reset ho jayenge. Yeh real automated testing tool nahi hai.</p>
+</div>
+
+</div>
+
+<footer>© 2027 VEDACHARYA | Website Testing</footer>
+
+<script>
+function update(){
+const checks=document.querySelectorAll('#checks input,#checks2 input');
+const done=[...checks].filter(c=>c.checked).length;
+document.getElementById('total').textContent=checks.length;
+document.getElementById('done').textContent=done;
+document.getElementById('left').textContent=checks.length-done;
+}
+function saveNote(){
+const value=document.getElementById('issue').value.trim();
+document.getElementById('message').textContent=value?
+'Note entered in this demo. It will not be stored permanently.':
+'Please write an issue first.';
+}
+update();
+</script>
+
+</body>
+</html>
