@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Pandit Profile Review | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#38231e;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:25px}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.panel{background:white;border:1px solid #ead9bd;border-radius:13px;padding:20px;margin-bottom:20px}
+h2{color:#7b251d;margin-top:0}
+label{display:block;font-weight:bold;margin-top:13px}
+input,select,textarea{width:100%;padding:11px;margin-top:7px;border:1px solid #d8c6ad;border-radius:7px}
+button{background:#7b251d;color:white;border:0;padding:11px 16px;border-radius:7px;margin:5px;cursor:pointer}
+.reject{background:#9c3028}
+.info{padding:12px;border-bottom:1px solid #eee5d8}
+.status{font-weight:bold;color:#91651e}
+.note{font-size:13px;color:#76645a}
+footer{background:#501b18;color:white;text-align:center;padding:20px;margin-top:30px}
+@media(max-width:600px){nav a{display:inline-block;margin:5px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Admin Pandit Profile Review</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="admin-dashboard.html">Dashboard</a>
+<a href="admin-pandit-management.html">Pandit Management</a>
+<a href="admin-booking-management.html">Bookings</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Search Pandit Profile</h2>
+<label>Enter Pandit Registration ID</label>
+<input id="panditId" placeholder="Example: P001">
+<button onclick="loadProfile()">View Profile</button>
+<p class="note">Abhi sample profile available hai. Real profiles backend se load hongi.</p>
+</div>
+
+<div id="profile" style="display:none">
+
+<div class="panel">
+<h2>Basic Information</h2>
+<div class="info"><b>Name:</b> Demo Pandit Ji</div>
+<div class="info"><b>Registration ID:</b> P001</div>
+<div class="info"><b>City:</b> Mumbai</div>
+<div class="info"><b>Experience:</b> 8 Years</div>
+<div class="info"><b>Languages:</b> Hindi, Sanskrit, Marathi</div>
+<div class="info"><b>Service Area:</b> Mumbai and nearby areas</div>
+</div>
+
+<div class="panel">
+<h2>Professional Information</h2>
+<div class="info">Specialisation: Satyanarayan Puja, Griha Pravesh, Rudrabhishek</div>
+<div class="info">Training / Qualification: Submitted information pending review</div>
+<div class="info">Self-decided service fee: ₹3,000 (sample)</div>
+<div class="info">Previous bookings: 25 (sample)</div>
+<div class="info">Customer rating: 4.8/5 (sample)</div>
+</div>
+
+<div class="panel">
+<h2>Document Verification</h2>
+<div class="info">Identity document: Submitted - Demo</div>
+<div class="info">Address proof: Submitted - Demo</div>
+<div class="info">Professional details: Submitted - Demo</div>
+<p class="note">Actual private documents sirf authorized Admin secure system mein dekhega. Public profile par documents expose nahi honge.</p>
+</div>
+
+<div class="panel">
+<h2>Admin Review Checklist</h2>
+<label><input type="checkbox" class="check"> Identity information checked</label>
+<label><input type="checkbox" class="check"> Contact information checked</label>
+<label><input type="checkbox" class="check"> Professional experience reviewed</label>
+<label><input type="checkbox" class="check"> Submitted documents reviewed</label>
+<label><input type="checkbox" class="check"> Service details reviewed</label>
+
+<label>Admin Remarks</label>
+<textarea id="remarks" rows="4" placeholder="Verification observations..."></textarea>
+
+<button onclick="decision('Verified')">Approve Profile</button>
+<button class="reject" onclick="decision('Rejected')">Reject Profile</button>
+
+<p id="result" class="status">Review Pending</p>
+</div>
+
+</div>
+</div>
+
+<footer>
+<p>© 2027 VEDACHARYA</p>
+<p>Tradition • Trust • Togetherness</p>
+</footer>
+
+<script>
+function loadProfile(){
+ const id=document.getElementById("panditId").value.trim();
+ if(id!=="P001"){
+ alert("Demo mein sirf P001 profile available hai.");
+ return;
+ }
+ document.getElementById("profile").style.display="block";
+}
+
+function decision(status){
+ const checks=[...document.querySelectorAll(".check")];
+ if(!checks.every(c=>c.checked)){
+ alert("Please sabhi verification checklist complete karein.");
+ return;
+ }
+
+ const remarks=document.getElementById("remarks").value.trim();
+ if(!remarks){
+ alert("Admin remarks likhna zaroori hai.");
+ return;
+ }
+
+ if(!confirm("Kya aap profile ko "+status+" karna chahte hain?"))return;
+
+ document.getElementById("result").textContent=
+ "Demo Review Decision: "+status+" | "+remarks;
+}
+</script>
+
+</body>
+</html>
