@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Pandit Profile | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#501b18;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:27px 15px}
+header h1{margin:0}
+header p{color:#ffe8bd}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:#fff4dc;text-decoration:none;margin:7px 10px;font-size:14px}
+main{max-width:850px;margin:28px auto;padding:0 15px}
+.panel{background:white;border-radius:14px;padding:23px;margin-bottom:20px;box-shadow:0 4px 15px #501b1812}
+h2{color:#7b251d;margin-top:0}
+label{display:block;margin-top:13px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 12px;border:1px solid #d8c5a8;border-radius:8px;font-family:inherit}
+button{background:#7b251d;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;font-family:inherit}
+.note{background:#fff4dc;padding:13px;border-left:4px solid #d59a36;border-radius:7px;line-height:1.5}
+footer{text-align:center;background:#501b18;color:#fff4dc;padding:18px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Pandit Profile Management</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="pandit-dashboard.html">Dashboard</a>
+<a href="pandit-profile.html">My Profile</a>
+<a href="pandit-schedule.html">Schedule</a>
+<a href="pandit-help.html">Help</a>
+</nav>
+
+<main>
+
+<section class="panel">
+<h2>Edit Your Profile</h2>
+<p>Apni professional details updated rakhein, taki Yajman aapki profile aur experience samajh sakein.</p>
+<div class="note">
+<strong>Note:</strong> Yeh frontend demo hai. Abhi details save nahi hongi. Real profile updates backend aur verification process se connect honge.
+</div>
+</section>
+
+<section class="panel">
+<h2>Personal Information</h2>
+
+<form onsubmit="event.preventDefault();alert('Demo only: Profile changes have not been saved.');">
+
+<label>Full Name</label>
+<input type="text" placeholder="Enter your full name" required>
+
+<label>Mobile Number</label>
+<input type="tel" placeholder="Registered mobile number" required>
+
+<label>Email Address</label>
+<input type="email" placeholder="Enter email address">
+
+<label>City</label>
+<input type="text" placeholder="Enter your city" required>
+
+<label>State</label>
+<input type="text" placeholder="Enter your state">
+
+<label>Profile Introduction</label>
+<textarea rows="4" placeholder="Introduce yourself and your professional background"></textarea>
+
+<h2>Professional Information</h2>
+
+<label>Years of Experience</label>
+<select>
+<option value="">Select experience</option>
+<option>0–2 Years</option>
+<option>3–5 Years</option>
+<option>6–10 Years</option>
+<option>11–20 Years</option>
+<option>20+ Years</option>
+</select>
+
+<label>Languages Known</label>
+<input type="text" placeholder="Hindi, Sanskrit, Marathi etc.">
+
+<label>Specialization</label>
+<input type="text" placeholder="Example: Vedic Puja, Havan, Sanskar">
+
+<label>Education / Vedic Qualification</label>
+<textarea rows="3" placeholder="Enter your relevant qualifications"></textarea>
+
+<label>Other Puja Services</label>
+<textarea rows="3" placeholder="List the Puja services you perform"></textarea>
+
+<h2>Work Preferences</h2>
+
+<label>Preferred Work Location</label>
+<input type="text" placeholder="Cities or areas where you provide services">
+
+<label>Preferred Venue</label>
+<select>
+<option>Home and Temple</option>
+<option>Home Only</option>
+<option>Temple Only</option>
+<option>Other Venues</option>
+</select>
+
+<label>Additional Information</label>
+<textarea rows="3" placeholder="Any additional professional information"></textarea>
+
+<button type="submit">Submit Profile Update (Demo)</button>
+
+</form>
+</section>
+
+<section class="panel">
+<h2>Verification Reminder</h2>
+<ul>
+<li>Apni details accurate rakhein.</li>
+<li>Qualification aur experience ki information sahi dein.</li>
+<li>Required documents official verification process ke through submit karein.</li>
+<li>Important profile changes approval ke baad public profile par reflect honge.</li>
+</ul>
+<a href="pandit-verification-status.html">Check Verification Status</a>
+</section>
+
+</main>
+
+<footer>
+<p>© 2027 VEDACHARYA. All Rights Reserved.</p>
+<p>Bringing Yajmans and Pandits Together.</p>
+</footer>
+
+</body>
+</html>
