@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pandit Settlement | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#38231e;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:25px 12px}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.panel{background:white;border:1px solid #ead9bd;border-radius:13px;padding:20px;margin-bottom:20px}
+h2{color:#7b251d;margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fff8eb;border:1px solid #ead9bd;padding:16px;border-radius:10px}
+.amount{font-size:23px;font-weight:bold;color:#7b251d;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px 8px;border-bottom:1px solid #ead9bd;text-align:left}
+th{background:#fff5e5;color:#501b18}
+.status{font-weight:bold;color:#9a681b}
+.small{font-size:13px;color:#76645a}
+@media(max-width:650px){
+.cards{grid-template-columns:1fr}
+.table-wrap{overflow-x:auto}
+nav a{display:inline-block;margin:5px}
+}
+footer{background:#501b18;color:white;text-align:center;padding:20px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Pandit Payment & Settlement Dashboard</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="pandit-dashboard.html">Dashboard</a>
+<a href="pandit-earnings.html">Earnings</a>
+<a href="pandit-profile.html">Profile</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>My Settlement Overview</h2>
+<p>Namaste Pandit Ji! Yahan aap apni Puja service fees aur settlement details dekh sakte hain.</p>
+<p class="small">Neeche diye gaye amounts demo data hain, real bank balance ya payment status nahi.</p>
+
+<div class="cards">
+<div class="card">
+<div>Total Service Fees</div>
+<div class="amount">₹15,000</div>
+</div>
+<div class="card">
+<div>VEDACHARYA Commission</div>
+<div class="amount">₹1,050</div>
+</div>
+<div class="card">
+<div>Estimated Pandit Share</div>
+<div class="amount">₹13,950</div>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Booking-wise Settlement</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Booking ID</th>
+<th>Puja</th>
+<th>Service Fee</th>
+<th>Commission</th>
+<th>Estimated Share</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VEDA1001</td>
+<td>Satyanarayan Puja</td>
+<td>₹3,000</td>
+<td>₹210 (7%)</td>
+<td>₹2,790</td>
+<td class="status">Pending</td>
+</tr>
+<tr>
+<td>VEDA1002</td>
+<td>Griha Pravesh</td>
+<td>₹5,000</td>
+<td>₹350 (7%)</td>
+<td>₹4,650</td>
+<td class="status">Completed</td>
+</tr>
+<tr>
+<td>VEDA1003</td>
+<td>Rudrabhishek</td>
+<td>₹7,000</td>
+<td>₹350 (5%)</td>
+<td>₹6,650</td>
+<td class="status">Pending</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="panel">
+<h2>Settlement Process</h2>
+<ol>
+<li>Yajman approved payment provider ke through payment karta hai.</li>
+<li>Booking aur Puja completion verify hoti hai.</li>
+<li>Applicable commission settlement calculation mein apply hota hai.</li>
+<li>Payment provider ke supported process se Pandit ka agreed share settle hota hai.</li>
+<li>Settlement reference aur status dashboard mein update hota hai.</li>
+</ol>
+<p class="small">Actual settlement timeline, gateway charges, taxes aur deductions provider agreement ke hisaab se honge.</p>
+</div>
+
+<div class="panel">
+<h2>Important Information</h2>
+<ul>
+<li>Commission sirf Pandit ki Puja service fee par calculate hoga.</li>
+<li>Alag se itemised samagri aur travel charges par commission nahi lagega.</li>
+<li>Multi-Pandit booking mein har Pandit ka agreed fee alag record hoga.</li>
+<li>Main Pandit doosre Pandit ka payment bina authorization control nahi karega.</li>
+<li>Final settlement payment provider ke records ke according hoga.</li>
+</ul>
+</div>
+
+</div>
+
+<footer>
+<p>© 2027 VEDACHARYA</p>
+<p>Tradition • Trust • Togetherness</p>
+</footer>
+
+</body>
+</html>
