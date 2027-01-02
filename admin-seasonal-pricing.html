@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seasonal Pricing | VEDACHARYA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#38231e;font-family:Georgia,serif}
+header{background:linear-gradient(120deg,#7b251d,#a64b20);color:white;text-align:center;padding:25px 12px}
+nav{background:#501b18;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.container{max-width:900px;margin:25px auto;padding:15px}
+.panel{background:white;border:1px solid #ead9bd;border-radius:13px;padding:20px;margin-bottom:20px}
+h2{color:#7b251d;margin-top:0}
+label{display:block;font-weight:bold;margin-top:13px}
+input,select{width:100%;padding:12px;margin-top:7px;border:1px solid #d8c6ad;border-radius:7px;background:#fffdf9}
+button{background:#7b251d;color:white;border:0;border-radius:7px;padding:12px 17px;margin-top:17px;cursor:pointer}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:15px}
+.toggle input{width:auto}
+.record{border:1px solid #ead9bd;border-radius:9px;padding:15px;margin-top:12px}
+.status{font-weight:bold;color:#287344}
+.note{font-size:13px;color:#76645a}
+footer{background:#501b18;color:white;text-align:center;padding:20px;margin-top:30px}
+@media(max-width:550px){nav a{display:inline-block;margin:5px}.container{padding:10px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VEDACHARYA</h1>
+<p>Admin Seasonal Pricing Management</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="admin-dashboard.html">Admin Dashboard</a>
+<a href="admin-booking-management.html">Bookings</a>
+<a href="pricing-availability.html">Pricing</a>
+</nav>
+
+<div class="container">
+
+<div class="panel">
+<h2>Seasonal Pricing Control</h2>
+<p>
+Festival aur special occasions ke dauran demand badhne par
+VEDACHARYA recommended price range update kar sakta hai.
+</p>
+<p class="note">
+Ye recommended guidance hogi, mandatory Pandit pricing nahi.
+Pandit apni actual service fee khud decide karega.
+</p>
+</div>
+
+<div class="panel">
+<h2>Create Seasonal Pricing</h2>
+
+<label>Season / Festival Name</label>
+<select id="season">
+<option value="">Select Season</option>
+<option>Navratri</option>
+<option>Shravan Month</option>
+<option>Pitru Paksha</option>
+<option>Diwali</option>
+<option>Wedding Season</option>
+<option>Other Special Occasion</option>
+</select>
+
+<label>Puja Name</label>
+<select id="puja">
+<option value="">Select Puja</option>
+<option>Satyanarayan Puja</option>
+<option>Griha Pravesh Puja</option>
+<option>Rudrabhishek</option>
+<option>Navgraha Shanti</option>
+<option>Durga Puja</option>
+<option>Wedding Puja</option>
+<option>All Pujas</option>
+</select>
+
+<label>Season Start Date</label>
+<input type="date" id="start">
+
+<label>Season End Date</label>
+<input type="date" id="end">
+
+<label>Normal Recommended Minimum (₹)</label>
+<input type="number" id="normalMin" min="0" placeholder="Example: 2000">
+
+<label>Normal Recommended Maximum (₹)</label>
+<input type="number" id="normalMax" min="0" placeholder="Example: 3000">
+
+<label>Seasonal Recommended Minimum (₹)</label>
+<input type="number" id="seasonMin" min="0" placeholder="Example: 2500">
+
+<label>Seasonal Recommended Maximum (₹)</label>
+<input type="number" id="seasonMax" min="0" placeholder="Example: 3500">
+
+<div class="toggle">
+<input type="checkbox" id="active" checked>
+<label for="active" style="margin:0">Enable Seasonal Recommendation</label>
+</div>
+
+<button onclick="savePricing()">Save Seasonal Pricing</button>
+</div>
+
+<div class="panel">
+<h2>Seasonal Pricing Records</h2>
+<div id="records">
+<p class="note">Abhi koi seasonal pricing record nahi hai.</p>
+</div>
+</div>
+
+<div class="panel">
+<h2>VEDACHARYA Pricing Rules</h2>
+<ul>
+<li>Pandit apni actual Puja service fee khud set karega.</li>
+<li>Seasonal recommended range sirf guidance hogi.</li>
+<li>Platform Pandit ki fee automatically increase nahi karega.</li>
+<li>Yajman ko actual Pandit fee booking se pehle dikhayi jayegi.</li>
+<li>Confirmed booking ka agreed price bina Yajman ki permission change nahi hoga.</li>
+<li>Seasonal pricing ke kaaran commission percentage automatically change nahi hoga.</li>
+<li>Samagri aur travel charges separately itemised rahenge.</li>
+</ul>
+</div>
+
+</div>
+
+<footer>
+<p>© 2027 VEDACHARYA</p>
+<p>Tradition • Trust • Togetherness</p>
+</footer>
+
+<script>
+let records=[];
+
+function savePricing(){
+ const season=document.getElementById("season").value;
+ const puja=document.getElementById("puja").value;
+ const start=document.getElementById("start").value;
+ const end=document.getElementById("end").value;
+
+ const normalMin=Number(document.getElementById("normalMin").value);
+ const normalMax=Number(document.getElementById("normalMax").value);
+ const seasonMin=Number(document.getElementById("seasonMin").value);
+ const seasonMax=Number(document.getElementById("seasonMax").value);
+ const active=document.getElementById("active").checked;
+
+ if(!season||!puja||!start||!end||
+ document.getElementById("normalMin").value===""||
+ document.getElementById("normalMax").value===""||
+ document.getElementById("seasonMin").value===""||
+ document.getElementById("seasonMax").value===""){
+ alert("Please sabhi details bharein.");
+ return;
+ }
+
+ if(end<start||normalMin<0||seasonMin<0||
+ normalMax<normalMin||seasonMax<seasonMin){
+ alert("Please valid dates aur price ranges enter karein.");
+ return;
+ }
+
+ records.push({
+ season,puja,start,end,normalMin,normalMax,
+ seasonMin,seasonMax,active
+ });
+
+ render();
+
+ alert("Demo seasonal pricing record save ho gaya.");
+
+}
+
+function render(){
+ const container=document.getElementById("records");
+ container.innerHTML="";
+
+ records.forEach((r,index)=>{
+ const div=document.createElement("div");
+ div.className="record";
+
+ const title=document.createElement("h3");
+ title.textContent=r.season+" - "+r.puja;
+
+ const dates=document.createElement("p");
+ dates.textContent="Dates: "+r.start+" to "+r.end;
+
+ const normal=document.createElement("p");
+ normal.textContent="Normal recommendation: ₹"+
+ r.normalMin+" - ₹"+r.normalMax;
+
+ const seasonal=document.createElement("p");
+ seasonal.textContent="Seasonal recommendation: ₹"+
+ r.seasonMin+" - ₹"+r.seasonMax;
+
+ const status=document.createElement("p");
+ status.className="status";
+ status.textContent=r.active?"Enabled":"Disabled";
+
+ const toggle=document.createElement("button");
+ toggle.textContent=r.active?"Disable":"Enable";
+ toggle.onclick=()=>{
+ r.active=!r.active;
+ render();
+ };
+
+ const remove=document.createElement("button");
+ remove.textContent="Remove";
+ remove.onclick=()=>{
+ records.splice(index,1);
+ render();
+ };
+
+ div.append(title,dates,normal,seasonal,status,toggle,remove);
+ container.appendChild(div);
+ });
+}
+</script>
+
+</body>
+</html>
